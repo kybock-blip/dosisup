@@ -22,6 +22,9 @@ function getDefaultLine(profiles: Profile[], currentUserId: string): string[] {
   return [director?.id, chair?.id].filter((v): v is string => Boolean(v));
 }
 
+const INPUT_CLS =
+  'mt-1.5 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none';
+
 export default function NewDocumentForm({ currentUserId, profiles }: Props) {
   const router = useRouter();
   const [type, setType] = useState<DocType>('expense');
@@ -149,20 +152,25 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 rounded-xl border border-stone-200 bg-white p-6">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-7 border border-rule bg-surface p-6 sm:p-8"
+    >
       {/* 양식 선택 */}
       <div>
-        <label className="block text-sm font-medium text-stone-700">결재 양식</label>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <label className="block font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+          01 · 결재 양식
+        </label>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
           {(Object.keys(DOC_TYPE_LABEL) as DocType[]).map((k) => (
             <button
               type="button"
               key={k}
               onClick={() => setType(k)}
-              className={`rounded-md px-3.5 py-1.5 text-sm ${
+              className={`border px-4 py-2 text-sm transition-colors ${
                 type === k
-                  ? 'bg-emerald-800 font-medium text-white'
-                  : 'border border-stone-300 text-stone-700 hover:bg-stone-50'
+                  ? 'border-forest bg-forest font-semibold text-surface'
+                  : 'border-rule bg-paper text-ink hover:border-ink'
               }`}
             >
               {DOC_TYPE_LABEL[k]}
@@ -172,29 +180,39 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
       </div>
 
       {/* 결재선 */}
-      <div className="rounded-lg border border-stone-200 bg-stone-50 p-4">
+      <div className="border border-rule bg-paper p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-semibold text-stone-800">결재선 (순서대로 결재)</span>
+          <span className="font-mono text-xs font-semibold tracking-wider text-ink uppercase">
+            02 · 결재선 (순서대로 결재)
+          </span>
           <button
             type="button"
             onClick={applyPreset}
-            className="rounded border border-emerald-700 px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-50"
+            className="border border-forest bg-surface px-3 py-1 font-mono text-xs font-medium text-forest transition-colors hover:bg-forest-soft"
           >
             기본 결재선 적용 (국장 → 이사장)
           </button>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="rounded bg-stone-200 px-2.5 py-1 text-xs text-stone-700">기안자 (본인)</span>
+        <div className="mt-3.5 flex flex-wrap items-center gap-2">
+          <span className="border border-rule bg-recess px-2.5 py-1 font-mono text-xs text-ink">
+            기안자 (본인)
+          </span>
           {approvers.map((id, idx) => {
             const p = profiles.find((m) => m.id === id);
             return (
-              <span key={id} className="flex items-center gap-1.5 rounded bg-emerald-100 px-2.5 py-1 text-xs text-emerald-900">
-                <span>→ {idx + 1}. {p?.name} ({p?.position})</span>
+              <span
+                key={id}
+                className="flex items-center gap-2 border border-forest/40 bg-forest-soft px-2.5 py-1 font-mono text-xs text-forest"
+              >
+                <span>
+                  → {idx + 1}. {p?.name} ({p?.position})
+                </span>
                 <button
                   type="button"
+                  aria-label={`${p?.name ?? '결재자'} 제거`}
                   onClick={() => setApprovers(approvers.filter((x) => x !== id))}
-                  className="text-emerald-700 hover:text-red-600"
+                  className="text-forest hover:text-crimson"
                 >
                   ×
                 </button>
@@ -203,11 +221,12 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
           })}
         </div>
 
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3.5 flex flex-wrap gap-2">
           <select
             value={pickId}
+            aria-label="결재자 선택"
             onChange={(e) => setPickId(e.target.value)}
-            className="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm"
+            className="border border-rule bg-surface px-3 py-1.5 text-sm text-ink focus:border-forest focus:outline-none"
           >
             <option value="">결재자 추가 선택...</option>
             {profiles
@@ -221,7 +240,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
           <button
             type="button"
             onClick={addApprover}
-            className="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm hover:bg-stone-100"
+            className="border border-ink bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-ink transition-colors hover:bg-recess"
           >
             추가
           </button>
@@ -230,64 +249,67 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
 
       {/* 제목 */}
       <div>
-        <label className="block text-sm font-medium text-stone-700">제목</label>
+        <label htmlFor="doc-title" className="block font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+          03 · 제목
+        </label>
         <input
+          id="doc-title"
           type="text"
           required
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={`[${DOC_TYPE_LABEL[type]}] 제목을 입력하세요`}
-          className="mt-1 w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+          className={INPUT_CLS}
         />
       </div>
 
       {/* 양식별 입력 필드 */}
       {type === 'expense' && (
-        <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-3">
+        <div className="space-y-5 border-t border-rule pt-6">
+          <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="block text-xs font-medium text-stone-600">지급처</label>
+              <label className="block font-mono text-xs text-muted">지급처</label>
               <input
                 type="text"
                 required
                 value={payee}
                 onChange={(e) => setPayee(e.target.value)}
-                className="mt-1 w-full rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+                className={INPUT_CLS}
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-stone-600">입금 계좌 / 결제수단</label>
+              <label className="block font-mono text-xs text-muted">입금 계좌 / 결제수단</label>
               <input
                 type="text"
                 value={account}
                 onChange={(e) => setAccount(e.target.value)}
                 placeholder="은행 계좌번호 또는 법인카드"
-                className="mt-1 w-full rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+                className={INPUT_CLS}
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-stone-600">집행예정일</label>
+              <label className="block font-mono text-xs text-muted">집행예정일</label>
               <input
                 type="date"
                 value={payDate}
                 onChange={(e) => setPayDate(e.target.value)}
-                className="mt-1 w-full rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+                className={INPUT_CLS}
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between">
-              <label className="text-sm font-medium text-stone-700">지출 내역</label>
+              <label className="font-mono text-xs font-semibold text-muted uppercase">지출 내역</label>
               <button
                 type="button"
                 onClick={() => setItems([...items, { item: '', amount: 0, note: '' }])}
-                className="text-xs font-medium text-emerald-800 hover:underline"
+                className="font-mono text-xs font-semibold text-forest underline-offset-4 hover:underline"
               >
                 + 행 추가
               </button>
             </div>
-            <div className="mt-2 space-y-2">
+            <div className="mt-2.5 space-y-2">
               {items.map((row, idx) => (
                 <div key={idx} className="grid grid-cols-12 gap-2">
                   <input
@@ -299,7 +321,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                       next[idx].item = e.target.value;
                       setItems(next);
                     }}
-                    className="col-span-5 rounded border border-stone-300 px-2.5 py-1.5 text-sm"
+                    className="col-span-5 border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
                   />
                   <input
                     type="number"
@@ -311,7 +333,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                       next[idx].amount = Number(e.target.value);
                       setItems(next);
                     }}
-                    className="col-span-3 rounded border border-stone-300 px-2.5 py-1.5 text-sm"
+                    className="col-span-3 border border-rule bg-paper px-3 py-1.5 font-mono text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
                   />
                   <input
                     placeholder="비고"
@@ -321,20 +343,20 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                       next[idx].note = e.target.value;
                       setItems(next);
                     }}
-                    className="col-span-3 rounded border border-stone-300 px-2.5 py-1.5 text-sm"
+                    className="col-span-3 border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
                   />
                   <button
                     type="button"
                     disabled={items.length === 1}
                     onClick={() => setItems(items.filter((_, i) => i !== idx))}
-                    className="col-span-1 text-xs text-stone-400 hover:text-red-600 disabled:opacity-30"
+                    className="col-span-1 font-mono text-xs text-muted hover:text-crimson disabled:opacity-30"
                   >
                     삭제
                   </button>
                 </div>
               ))}
             </div>
-            <p className="mt-2 text-right text-sm font-semibold text-emerald-900">
+            <p className="mt-3 text-right font-mono text-sm font-semibold text-forest tabular-nums">
               합계: {formatKRW(totalAmount)}
             </p>
           </div>
@@ -342,87 +364,87 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
       )}
 
       {type === 'proposal' && (
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-4 border-t border-rule pt-6 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-medium text-stone-600">사업명</label>
+            <label className="block font-mono text-xs text-muted">사업명</label>
             <input
               type="text"
               required
               value={projectName}
               onChange={(e) => setProjectName(e.target.value)}
-              className="mt-1 w-full rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+              className={INPUT_CLS}
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-600">소요예산 (원)</label>
+            <label className="block font-mono text-xs text-muted">소요예산 (원)</label>
             <input
               type="number"
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
-              className="mt-1 w-full rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+              className={INPUT_CLS}
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-600">추진일정</label>
+            <label className="block font-mono text-xs text-muted">추진일정</label>
             <input
               type="text"
               value={schedule}
               onChange={(e) => setSchedule(e.target.value)}
               placeholder="예: 2026.12 ~ 2027.02"
-              className="mt-1 w-full rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+              className={INPUT_CLS}
             />
           </div>
         </div>
       )}
 
       {type === 'trip' && (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-4 border-t border-rule pt-6 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-medium text-stone-600">출장 시작일</label>
+            <label className="block font-mono text-xs text-muted">출장 시작일</label>
             <input
               type="date"
               required
               value={tripStart}
               onChange={(e) => setTripStart(e.target.value)}
-              className="mt-1 w-full rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+              className={INPUT_CLS}
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-600">출장 종료일</label>
+            <label className="block font-mono text-xs text-muted">출장 종료일</label>
             <input
               type="date"
               required
               value={tripEnd}
               onChange={(e) => setTripEnd(e.target.value)}
-              className="mt-1 w-full rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+              className={INPUT_CLS}
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-600">출장지</label>
+            <label className="block font-mono text-xs text-muted">출장지</label>
             <input
               type="text"
               required
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
-              className="mt-1 w-full rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+              className={INPUT_CLS}
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-stone-600">동행자 / 여비(원)</label>
-            <div className="mt-1 flex gap-2">
+            <label className="block font-mono text-xs text-muted">동행자 / 여비(원)</label>
+            <div className="mt-1.5 flex gap-2">
               <input
                 type="text"
                 placeholder="동행자"
                 value={companions}
                 onChange={(e) => setCompanions(e.target.value)}
-                className="w-1/2 rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+                className="w-1/2 border border-rule bg-paper px-3 py-2 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
               />
               <input
                 type="number"
                 placeholder="여비(원)"
                 value={tripExpense}
                 onChange={(e) => setTripExpense(e.target.value)}
-                className="w-1/2 rounded-md border border-stone-300 px-3 py-1.5 text-sm"
+                className="w-1/2 border border-rule bg-paper px-3 py-2 font-mono text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
               />
             </div>
           </div>
@@ -430,43 +452,51 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
       )}
 
       {/* 본문 */}
-      <div>
-        <label className="block text-sm font-medium text-stone-700">
-          {type === 'trip' ? '출장 목적 및 결과 요약' : '상세 내용'}
+      <div className="border-t border-rule pt-6">
+        <label htmlFor="doc-content" className="block font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+          04 · {type === 'trip' ? '출장 목적 및 결과 요약' : '상세 내용'}
         </label>
         <textarea
+          id="doc-content"
           rows={6}
           required={type !== 'expense'}
           value={content}
           onChange={(e) => setContent(e.target.value)}
-          className="mt-1 w-full rounded-md border border-stone-300 px-3 py-2 text-sm"
+          className={INPUT_CLS}
         />
       </div>
 
       {/* 첨부파일 */}
       <div>
-        <label className="block text-sm font-medium text-stone-700">첨부파일 (영수증·증빙 등, 선택)</label>
+        <label htmlFor="doc-file" className="block font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+          05 · 첨부파일 (영수증·증빙 등, 선택)
+        </label>
         <input
+          id="doc-file"
           type="file"
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          className="mt-1 block text-sm text-stone-600"
+          className="mt-2 block text-sm text-muted file:mr-3 file:border file:border-rule file:bg-paper file:px-3 file:py-1.5 file:font-mono file:text-xs file:text-ink hover:file:border-ink"
         />
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && (
+        <p role="alert" className="border-l-2 border-crimson bg-crimson-soft px-3.5 py-2.5 text-sm text-crimson">
+          {error}
+        </p>
+      )}
 
-      <div className="flex justify-end gap-2">
+      <div className="flex justify-end gap-2.5 border-t border-rule pt-5">
         <button
           type="button"
           onClick={() => router.back()}
-          className="rounded-md border border-stone-300 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
+          className="border border-rule bg-paper px-5 py-2 text-sm text-ink transition-colors hover:border-ink"
         >
           취소
         </button>
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-md bg-emerald-800 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="border border-forest bg-forest px-6 py-2 text-sm font-semibold text-surface transition-colors hover:bg-forest-hover disabled:opacity-50"
         >
           {submitting ? '상신 중...' : '결재 상신'}
         </button>

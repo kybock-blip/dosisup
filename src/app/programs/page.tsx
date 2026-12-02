@@ -34,25 +34,25 @@ const ANNUAL_PROGRAMS = [
 ];
 
 const QUARTERS = [
-  { q: '1분기', plan: '법인 설립 및 운영체계 정비, 회원 모집·분과 구성, 연간 세부계획 확정' },
-  { q: '2분기', plan: '전문가 세미나 개최, 생활권 수목·도시숲 조사기획, 교육 콘텐츠 개발' },
-  { q: '3분기', plan: '현장 조사·교육·시민참여 프로그램 운영, 공공협력 및 공모사업 추진' },
-  { q: '4분기', plan: '사업성과 평가, 결과보고서 발간, 차년도 사업계획 및 예산 편성' },
+  { code: 'Q1', q: '1분기', plan: '법인 설립 및 운영체계 정비, 회원 모집·분과 구성, 연간 세부계획 확정' },
+  { code: 'Q2', q: '2분기', plan: '전문가 세미나 개최, 생활권 수목·도시숲 조사기획, 교육 콘텐츠 개발' },
+  { code: 'Q3', q: '3분기', plan: '현장 조사·교육·시민참여 프로그램 운영, 공공협력 및 공모사업 추진' },
+  { code: 'Q4', q: '4분기', plan: '사업성과 평가, 결과보고서 발간, 차년도 사업계획 및 예산 편성' },
 ];
 
 const ROADMAP = [
   {
-    year: '2027년',
+    year: '2027',
     goal: '설립 및 기반 구축',
     desc: '산림전문가 협력체계 구축, 회원 50명 및 분과 운영, 생활권 수목 조사·시민 산림교육 시범 추진',
   },
   {
-    year: '2028년',
+    year: '2028',
     goal: '전문분야별 사업 안정화',
     desc: '도시숲·생활권 수목 조사 확대, 전문인력 교육 정례화, 지자체·학교 협력기관 확대',
   },
   {
-    year: '2029년',
+    year: '2029',
     goal: '전국 단위 협력체계 확대',
     desc: '지역 네트워크 구축, 학술연구·정책 제안 고도화, 산림교육 콘텐츠 전국 확산',
   },
@@ -61,44 +61,75 @@ const ROADMAP = [
 export default function ProgramsPage() {
   return (
     <PublicShell active="/programs">
-      <section className="border-b border-stone-200 bg-emerald-900 py-10 text-white">
-        <div className="mx-auto max-w-5xl px-4">
-          <p className="text-xs text-emerald-200">PROGRAMS & ROADMAP</p>
-          <h1 className="mt-1 text-2xl font-bold sm:text-3xl">주요사업 안내</h1>
-          <p className="mt-2 text-sm text-emerald-100">
+      <section className="border-b-2 border-rule-strong bg-surface/80 py-12">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className="font-mono text-xs tracking-widest text-forest uppercase">
+            02 / PROGRAMS &amp; ROADMAP
+          </p>
+          <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            주요사업 안내
+          </h1>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
             정관 제4조 목적사업과 2027~2029년 사업계획에 따른 핵심 공익사업입니다.
           </p>
         </div>
       </section>
 
-      <main className="mx-auto max-w-5xl space-y-12 px-4 py-10">
+      <main className="mx-auto max-w-6xl space-y-20 px-5 pt-14 sm:px-8">
         {/* 6대 중점 사업 */}
         <section>
-          <h2 className="text-xl font-bold text-emerald-950">6대 중점 추진사업</h2>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <div className="border-b border-rule-strong pb-3">
+            <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
+              SECTION 01 · SIX CORE INITIATIVES
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-ink">6대 중점 추진사업</h2>
+          </div>
+
+          <div className="mt-6 grid border-b border-l border-rule md:grid-cols-2">
             {ANNUAL_PROGRAMS.map((p, idx) => (
-              <div key={p.name} className="rounded-xl border border-stone-200 bg-white p-5">
-                <div className="flex items-center gap-2">
-                  <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-900">
-                    사업 0{idx + 1}
-                  </span>
-                  <h3 className="font-bold text-stone-900">{p.name}</h3>
+              <div
+                key={p.name}
+                className="flex flex-col justify-between border-t border-r border-rule bg-surface p-6"
+              >
+                <div>
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-xs font-semibold text-forest">
+                      사업 0{idx + 1}
+                    </span>
+                    <h3 className="font-serif text-lg font-bold text-ink">{p.name}</h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/90">{p.detail}</p>
                 </div>
-                <p className="mt-3 text-sm text-stone-700">{p.detail}</p>
-                <p className="mt-2 text-xs text-stone-500">추진 방법: {p.method}</p>
+                <p className="mt-5 border-t border-rule pt-3 font-mono text-xs text-muted">
+                  추진 방법 · {p.method}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* 분기별 추진 일정 */}
-        <section className="rounded-xl border border-stone-200 bg-white p-6">
-          <h2 className="text-xl font-bold text-emerald-950">연간 사업 추진 일정 (2027년)</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section>
+          <div className="border-b border-rule-strong pb-3">
+            <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
+              SECTION 02 · ANNUAL SCHEDULE
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-ink">
+              연간 사업 추진 일정 (2027년)
+            </h2>
+          </div>
+
+          <div className="mt-6 grid border-b border-l border-rule sm:grid-cols-2 lg:grid-cols-4">
             {QUARTERS.map((item) => (
-              <div key={item.q} className="rounded-lg border border-stone-200 bg-stone-50 p-4">
-                <span className="text-xs font-bold text-emerald-800">{item.q}</span>
-                <p className="mt-2 text-sm leading-relaxed text-stone-700">{item.plan}</p>
+              <div
+                key={item.code}
+                className="border-t-2 border-t-forest border-r border-r-rule bg-surface p-5"
+              >
+                <div className="flex items-baseline justify-between">
+                  <span className="font-mono text-lg font-semibold text-forest">{item.code}</span>
+                  <span className="font-mono text-xs text-muted">{item.q}</span>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-ink/90">{item.plan}</p>
               </div>
             ))}
           </div>
@@ -106,13 +137,26 @@ export default function ProgramsPage() {
 
         {/* 중기 로드맵 */}
         <section id="roadmap">
-          <h2 className="text-xl font-bold text-emerald-950">2027~2029 중기 발전 로드맵</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {ROADMAP.map((r) => (
-              <div key={r.year} className="rounded-xl border border-emerald-200 bg-white p-5">
-                <p className="text-xs font-bold text-emerald-700">{r.year}</p>
-                <h3 className="mt-1 text-base font-bold text-emerald-950">{r.goal}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">{r.desc}</p>
+          <div className="border-b border-rule-strong pb-3">
+            <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
+              SECTION 03 · 3-YEAR ROADMAP
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-ink">
+              2027~2029 중기 발전 로드맵
+            </h2>
+          </div>
+
+          <div className="mt-6 grid border-b border-l border-rule md:grid-cols-3">
+            {ROADMAP.map((r, i) => (
+              <div key={r.year} className="border-t border-r border-rule bg-surface p-6">
+                <div className="flex items-baseline justify-between border-b border-rule pb-3">
+                  <span className="font-serif text-3xl font-bold text-forest tabular-nums">
+                    {r.year}
+                  </span>
+                  <span className="font-mono text-[11px] text-muted">PHASE 0{i + 1}</span>
+                </div>
+                <h3 className="mt-4 font-serif text-base font-bold text-ink">{r.goal}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">{r.desc}</p>
               </div>
             ))}
           </div>

@@ -17,10 +17,10 @@ export const STATUS_LABEL: Record<DocStatus | StepStatus, string> = {
 };
 
 export const STATUS_BADGE: Record<DocStatus | StepStatus, string> = {
-  pending: 'bg-amber-100 text-amber-800',
-  waiting: 'bg-gray-100 text-gray-600',
-  approved: 'bg-emerald-100 text-emerald-800',
-  rejected: 'bg-red-100 text-red-800',
+  pending: 'border border-earth/30 bg-earth-soft text-earth',
+  waiting: 'border border-rule bg-recess text-muted',
+  approved: 'border border-forest/30 bg-forest-soft text-forest',
+  rejected: 'border border-crimson/30 bg-crimson-soft text-crimson',
 };
 
 export interface Profile {

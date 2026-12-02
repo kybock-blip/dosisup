@@ -23,32 +23,54 @@ export default async function IntranetLayout({ children }: { children: React.Rea
   }
 
   return (
-    <div className="min-h-screen bg-stone-50">
-      <header className="no-print border-b border-stone-200 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-5">
-            <Link href="/intranet" className="font-bold text-emerald-900">
-              한국도시숲진흥협회 전자결재
+    <div className="min-h-screen">
+      <header className="no-print sticky top-0 z-20 border-b border-rule bg-paper/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/intranet" className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-7 w-7 items-center justify-center border border-ink bg-forest font-serif text-xs font-semibold text-surface"
+              >
+                林
+              </span>
+              <span className="font-serif text-base font-bold text-ink">
+                전자결재
+              </span>
+              <span className="hidden font-mono text-[10px] tracking-wider text-muted uppercase sm:inline">
+                KUFPA INTRANET
+              </span>
             </Link>
-            <nav className="flex items-center gap-4 text-sm text-stone-700">
-              <Link href="/intranet" className="hover:text-emerald-700">결재함</Link>
-              <Link href="/intranet/new" className="font-medium text-emerald-800 hover:underline">
+
+            <nav aria-label="전자결재 메뉴" className="flex items-center gap-5 text-sm">
+              <Link href="/intranet" className="text-ink hover:text-forest">
+                결재함
+              </Link>
+              <Link
+                href="/intranet/new"
+                className="font-semibold text-forest underline-offset-4 hover:underline"
+              >
                 + 기안 작성
               </Link>
               {profile?.role === 'admin' && (
-                <Link href="/intranet/admin" className="hover:text-emerald-700">관리</Link>
+                <Link href="/intranet/admin" className="text-ink hover:text-forest">
+                  관리
+                </Link>
               )}
-              <Link href="/" className="text-stone-400 hover:text-stone-600">홈페이지</Link>
+              <Link href="/" className="font-mono text-xs text-muted hover:text-ink">
+                홈페이지 ↗
+              </Link>
             </nav>
           </div>
-          <div className="flex items-center gap-3 text-sm">
-            <span className="text-stone-600">
-              {profile?.name ?? user.email} ({profile?.position ?? '담당자'})
+
+          <div className="flex items-center gap-3 text-xs">
+            <span className="font-mono text-muted">
+              {profile?.name ?? user.email} · {profile?.position ?? '담당자'}
             </span>
             <form action={signOut}>
               <button
                 type="submit"
-                className="rounded border border-stone-300 px-2.5 py-1 text-xs text-stone-600 hover:bg-stone-100"
+                className="border border-rule bg-surface px-3 py-1 font-mono text-xs text-ink transition-colors hover:border-ink hover:bg-recess"
               >
                 로그아웃
               </button>
@@ -57,7 +79,7 @@ export default async function IntranetLayout({ children }: { children: React.Rea
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+      <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8">{children}</main>
     </div>
   );
 }

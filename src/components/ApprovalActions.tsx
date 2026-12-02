@@ -39,29 +39,35 @@ export default function ApprovalActions({ docId, canAct }: Props) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-md border border-stone-300 bg-white px-4 py-1.5 text-sm text-stone-700 hover:bg-stone-100"
+          className="border border-ink bg-surface px-4 py-1.5 font-mono text-xs font-medium text-ink transition-colors hover:bg-recess"
         >
           A4 인쇄 / PDF 저장
         </button>
       </div>
 
       {canAct && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-          <p className="text-sm font-semibold text-emerald-950">결재 처리 (본인 차례)</p>
+        <div className="border border-rule border-l-4 border-l-forest bg-forest-soft/60 p-5">
+          <p className="font-mono text-xs font-semibold tracking-wider text-forest uppercase">
+            APPROVAL ACTION · 본인 결재 차례
+          </p>
           <textarea
             rows={2}
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="결재 의견 또는 반려 사유 (선택)"
-            className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm"
+            className="mt-3 w-full border border-rule bg-surface px-3.5 py-2 text-sm text-ink focus:border-forest focus:outline-none"
           />
-          {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+          {error && (
+            <p role="alert" className="mt-2 text-xs text-crimson">
+              {error}
+            </p>
+          )}
           <div className="mt-3 flex justify-end gap-2">
             <button
               type="button"
               disabled={loading}
               onClick={() => act('rejected')}
-              className="rounded-md border border-red-300 bg-white px-4 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
+              className="border border-crimson bg-surface px-4 py-1.5 text-sm font-medium text-crimson transition-colors hover:bg-crimson-soft disabled:opacity-50"
             >
               반려
             </button>
@@ -69,7 +75,7 @@ export default function ApprovalActions({ docId, canAct }: Props) {
               type="button"
               disabled={loading}
               onClick={() => act('approved')}
-              className="rounded-md bg-emerald-800 px-5 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="border border-forest bg-forest px-5 py-1.5 text-sm font-semibold text-surface transition-colors hover:bg-forest-hover disabled:opacity-50"
             >
               {loading ? '처리 중...' : '승인'}
             </button>

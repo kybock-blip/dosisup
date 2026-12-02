@@ -1,11 +1,62 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #f3f2ec;
+  --color-surface: #faf9f5;
+  --color-recess: #eae8df;
+  --color-ink: #161a16;
+  --color-muted: #5b615a;
+  --color-rule: #d4d2c7;
+  --color-rule-strong: #161a16;
+  --color-forest: #1d4231;
+  --color-forest-hover: #132e22;
+  --color-forest-soft: #e4ece6;
+  --color-earth: #8a5a2b;
+  --color-earth-soft: #f3eadf;
+  --color-crimson: #9e2a2b;
+  --color-crimson-soft: #f7e6e6;
+
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+  --font-serif: "Noto Serif KR", "Batang", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    background-image:
+      linear-gradient(to right, rgba(22, 26, 22, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22, 26, 22, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;
   }
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
   }
   .print-sheet {

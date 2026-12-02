@@ -59,32 +59,58 @@ export default async function IntranetDashboard({
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-stone-200 bg-white p-4">
-          <p className="text-xs text-stone-500">내 결재 대기</p>
-          <p className="mt-1 text-2xl font-bold text-emerald-800">{todoCount}건</p>
+    <div className="space-y-8">
+      {/* KPI 대장 */}
+      <div className="grid border-t-2 border-t-rule-strong border-b border-l border-rule bg-surface sm:grid-cols-3">
+        <div className="border-r border-rule p-5">
+          <p className="font-mono text-[11px] tracking-wider text-muted uppercase">
+            01 · ACTION REQUIRED
+          </p>
+          <div className="mt-2 flex items-baseline justify-between">
+            <span className="text-sm font-medium text-ink">내 결재 대기</span>
+            <span className="font-serif text-3xl font-bold text-forest tabular-nums">
+              {todoCount}
+              <span className="ml-0.5 font-sans text-sm font-normal text-muted">건</span>
+            </span>
+          </div>
         </div>
-        <div className="rounded-xl border border-stone-200 bg-white p-4">
-          <p className="text-xs text-stone-500">전체 진행중</p>
-          <p className="mt-1 text-2xl font-bold text-amber-700">{pendingCount}건</p>
+        <div className="border-t border-r border-rule p-5 sm:border-t-0">
+          <p className="font-mono text-[11px] tracking-wider text-muted uppercase">
+            02 · IN PROGRESS
+          </p>
+          <div className="mt-2 flex items-baseline justify-between">
+            <span className="text-sm font-medium text-ink">전체 진행중</span>
+            <span className="font-serif text-3xl font-bold text-earth tabular-nums">
+              {pendingCount}
+              <span className="ml-0.5 font-sans text-sm font-normal text-muted">건</span>
+            </span>
+          </div>
         </div>
-        <div className="rounded-xl border border-stone-200 bg-white p-4">
-          <p className="text-xs text-stone-500">완료 / 반려</p>
-          <p className="mt-1 text-2xl font-bold text-stone-700">{doneCount}건</p>
+        <div className="border-t border-r border-rule p-5 sm:border-t-0">
+          <p className="font-mono text-[11px] tracking-wider text-muted uppercase">
+            03 · ARCHIVED
+          </p>
+          <div className="mt-2 flex items-baseline justify-between">
+            <span className="text-sm font-medium text-ink">완료 / 반려</span>
+            <span className="font-serif text-3xl font-bold text-ink tabular-nums">
+              {doneCount}
+              <span className="ml-0.5 font-sans text-sm font-normal text-muted">건</span>
+            </span>
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+      {/* 필터 탭 & 기안 버튼 */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-3">
+        <div className="flex flex-wrap gap-1">
           {tabs.map((t) => (
             <Link
               key={t.key}
               href={`/intranet?tab=${t.key}`}
-              className={`rounded-md px-3 py-1.5 text-sm ${
+              className={`border px-3.5 py-1.5 text-sm transition-colors ${
                 tab === t.key
-                  ? 'bg-emerald-800 font-medium text-white'
-                  : 'border border-stone-200 bg-white text-stone-700 hover:bg-stone-100'
+                  ? 'border-forest bg-forest font-medium text-surface'
+                  : 'border-rule bg-surface text-muted hover:border-ink hover:text-ink'
               }`}
             >
               {t.label}
@@ -93,57 +119,63 @@ export default async function IntranetDashboard({
         </div>
         <Link
           href="/intranet/new"
-          className="rounded-md bg-emerald-800 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
+          className="border border-ink bg-ink px-4 py-1.5 font-mono text-xs font-medium text-surface transition-colors hover:border-forest hover:bg-forest"
         >
           + 새 기안 작성
         </Link>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
+      {/* 결재 문서 테이블 */}
+      <div className="overflow-x-auto border border-rule bg-surface">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead className="border-b border-rule-strong bg-recess font-mono text-xs text-muted">
             <tr>
-              <th className="px-4 py-3">문서번호</th>
-              <th className="px-4 py-3">양식</th>
-              <th className="px-4 py-3">제목</th>
-              <th className="px-4 py-3">기안자</th>
-              <th className="px-4 py-3">상태</th>
-              <th className="px-4 py-3">기안일</th>
+              <th className="px-4 py-3 font-semibold">문서번호</th>
+              <th className="px-4 py-3 font-semibold">양식</th>
+              <th className="px-4 py-3 font-semibold">제목</th>
+              <th className="px-4 py-3 font-semibold">기안자</th>
+              <th className="px-4 py-3 font-semibold">상태</th>
+              <th className="px-4 py-3 font-semibold">기안일</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-100">
+          <tbody className="divide-y divide-rule">
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-stone-400">
+                <td colSpan={6} className="px-4 py-12 text-center text-sm text-muted">
                   해당하는 결재 문서가 없습니다.
                 </td>
               </tr>
             ) : (
               filtered.map((doc) => (
-                <tr key={doc.id} className="hover:bg-stone-50">
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-stone-500">
+                <tr key={doc.id} className="transition-colors hover:bg-paper">
+                  <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-muted tabular-nums">
                     {doc.doc_no}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3">{DOC_TYPE_LABEL[doc.type]}</td>
-                  <td className="px-4 py-3 font-medium">
-                    <Link href={`/intranet/docs/${doc.id}`} className="hover:text-emerald-800 hover:underline">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-xs font-medium text-ink">
+                    {DOC_TYPE_LABEL[doc.type]}
+                  </td>
+                  <td className="px-4 py-3.5 font-medium text-ink">
+                    <Link
+                      href={`/intranet/docs/${doc.id}`}
+                      className="underline-offset-4 hover:text-forest hover:underline"
+                    >
                       {doc.title}
                     </Link>
                     {isMyTurn(doc, userId) && (
-                      <span className="ml-2 rounded bg-emerald-700 px-1.5 py-0.5 text-[10px] text-white">
+                      <span className="ml-2 inline-block border border-forest bg-forest px-1.5 py-0.5 font-mono text-[10px] font-medium text-surface">
                         결재차례
                       </span>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-stone-600">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-muted">
                     {doc.author?.name ?? '-'}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3">
-                    <span className={`rounded px-2 py-0.5 text-xs font-medium ${STATUS_BADGE[doc.status]}`}>
+                  <td className="whitespace-nowrap px-4 py-3.5">
+                    <span className={`inline-block px-2 py-0.5 font-mono text-[11px] font-medium ${STATUS_BADGE[doc.status]}`}>
                       {STATUS_LABEL[doc.status]}
                     </span>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-xs text-stone-400">
+                  <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-muted tabular-nums">
                     {formatDate(doc.created_at)}
                   </td>
                 </tr>

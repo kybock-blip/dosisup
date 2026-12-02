@@ -53,38 +53,44 @@ export default async function AdminPage() {
   }
 
   return (
-    <div className="space-y-8">
-      <section className="rounded-xl border border-stone-200 bg-white p-6">
-        <h1 className="text-lg font-bold text-emerald-950">임직원 직책·권한 관리</h1>
-        <p className="mt-1 text-xs text-stone-500">
+    <div className="space-y-10">
+      <section className="border border-rule border-t-2 border-t-rule-strong bg-surface p-6 sm:p-8">
+        <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
+          ADMIN · PERSONNEL &amp; ROLES
+        </p>
+        <h1 className="mt-1 font-serif text-xl font-bold text-ink">임직원 직책·권한 관리</h1>
+        <p className="mt-1.5 text-xs text-muted">
           직책에 &quot;국장&quot;, &quot;이사장&quot;을 입력하면 기안 시 기본 결재선(국장 → 이사장)으로 자동 선택됩니다.
         </p>
-        <div className="mt-4 divide-y divide-stone-100">
+        <div className="mt-6 divide-y divide-rule">
           {((profiles ?? []) as Profile[]).map((m) => (
-            <form key={m.id} action={updateMember} className="flex flex-wrap items-center gap-2 py-2.5">
+            <form key={m.id} action={updateMember} className="flex flex-wrap items-center gap-2.5 py-3">
               <input type="hidden" name="id" value={m.id} />
               <input
                 name="name"
+                aria-label="이름"
                 defaultValue={m.name}
-                className="w-32 rounded border border-stone-300 px-2.5 py-1 text-sm"
+                className="w-32 border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
               />
               <input
                 name="position"
+                aria-label="직책"
                 defaultValue={m.position}
                 placeholder="직책 (담당자/국장/이사장)"
-                className="w-36 rounded border border-stone-300 px-2.5 py-1 text-sm"
+                className="w-40 border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
               />
               <select
                 name="role"
+                aria-label="권한"
                 defaultValue={m.role}
-                className="rounded border border-stone-300 px-2.5 py-1 text-sm"
+                className="border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
               >
                 <option value="member">일반</option>
                 <option value="admin">관리자</option>
               </select>
               <button
                 type="submit"
-                className="rounded bg-emerald-800 px-3 py-1 text-xs font-medium text-white hover:bg-emerald-700"
+                className="border border-forest bg-forest px-3.5 py-1.5 font-mono text-xs font-medium text-surface transition-colors hover:bg-forest-hover"
               >
                 저장
               </button>
@@ -93,39 +99,48 @@ export default async function AdminPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-stone-200 bg-white p-6">
-        <h2 className="text-lg font-bold text-emerald-950">홈페이지 공지사항 관리</h2>
-        <form action={addNotice} className="mt-4 space-y-3">
+      <section className="border border-rule border-t-2 border-t-rule-strong bg-surface p-6 sm:p-8">
+        <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
+          ADMIN · PUBLIC NOTICES
+        </p>
+        <h2 className="mt-1 font-serif text-xl font-bold text-ink">홈페이지 공지사항 관리</h2>
+        <form action={addNotice} className="mt-5 space-y-3">
           <input
             name="title"
             required
             placeholder="공지 제목"
-            className="w-full rounded border border-stone-300 px-3 py-2 text-sm"
+            className="w-full border border-rule bg-paper px-3.5 py-2 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
           />
           <textarea
             name="content"
             required
             rows={4}
             placeholder="공지 내용"
-            className="w-full rounded border border-stone-300 px-3 py-2 text-sm"
+            className="w-full border border-rule bg-paper px-3.5 py-2 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
           />
           <button
             type="submit"
-            className="rounded bg-emerald-800 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
+            className="border border-forest bg-forest px-5 py-2 text-sm font-medium text-surface transition-colors hover:bg-forest-hover"
           >
             공지 등록
           </button>
         </form>
 
-        <ul className="mt-6 divide-y divide-stone-100 text-sm">
+        <ul className="mt-8 divide-y divide-rule border-t border-rule text-sm">
           {(notices ?? []).map((n) => (
-            <li key={n.id} className="flex items-center justify-between py-2.5">
-              <span>
-                {n.title} <span className="ml-2 text-xs text-stone-400">{formatDate(n.created_at)}</span>
-              </span>
+            <li key={n.id} className="flex items-center justify-between gap-4 py-3">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-muted tabular-nums">
+                  {formatDate(n.created_at)}
+                </span>
+                <span className="font-medium text-ink">{n.title}</span>
+              </div>
               <form action={deleteNotice}>
                 <input type="hidden" name="id" value={n.id} />
-                <button type="submit" className="text-xs text-red-600 hover:underline">
+                <button
+                  type="submit"
+                  className="font-mono text-xs text-crimson underline-offset-4 hover:underline"
+                >
                   삭제
                 </button>
               </form>
