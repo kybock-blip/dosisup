@@ -23,7 +23,7 @@ function getDefaultLine(profiles: Profile[], currentUserId: string): string[] {
 }
 
 const INPUT_CLS =
-  'mt-1.5 w-full border border-rule bg-paper px-3 py-2 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none';
+  'mt-1.5 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
 
 export default function NewDocumentForm({ currentUserId, profiles }: Props) {
   const router = useRouter();
@@ -154,24 +154,24 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-7 border border-rule bg-surface p-6 sm:p-8"
+      className="space-y-7 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8"
     >
       {/* 양식 선택 */}
       <div>
-        <label className="block font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+        <span className="block text-xs font-bold tracking-wider text-sol-forest uppercase">
           01 · 결재 양식
-        </label>
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
+        </span>
+        <div className="mt-2.5 flex flex-wrap gap-2">
           {(Object.keys(DOC_TYPE_LABEL) as DocType[]).map((k) => (
             <button
               type="button"
               key={k}
               aria-pressed={type === k}
               onClick={() => setType(k)}
-              className={`border px-4 py-2 text-sm transition-colors ${
+              className={`rounded-full px-4 py-2 text-sm transition-all duration-[350ms] ease-[var(--ease-sol)] ${
                 type === k
-                  ? 'border-forest bg-forest font-semibold text-surface'
-                  : 'border-rule bg-paper text-ink hover:border-ink'
+                  ? 'bg-sol-forest font-semibold text-sol-surface'
+                  : 'border border-sol-border bg-sol-bg text-sol-deep hover:border-sol-forest'
               }`}
             >
               {DOC_TYPE_LABEL[k]}
@@ -181,22 +181,22 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
       </div>
 
       {/* 결재선 */}
-      <div className="border border-rule bg-paper p-5">
+      <div className="rounded-2xl border border-sol-mint/70 bg-sol-bg/80 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-xs font-semibold tracking-wider text-ink uppercase">
+          <span className="text-xs font-bold tracking-wider text-sol-forest uppercase">
             02 · 결재선 (순서대로 결재)
           </span>
           <button
             type="button"
             onClick={applyPreset}
-            className="border border-forest bg-surface px-3 py-1 font-mono text-xs font-medium text-forest transition-colors hover:bg-forest-soft"
+            className="rounded-full border border-sol-forest bg-sol-surface px-3.5 py-1 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-recess"
           >
             기본 결재선 적용 (국장 → 이사장)
           </button>
         </div>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-2">
-          <span className="border border-rule bg-recess px-2.5 py-1 font-mono text-xs text-ink">
+          <span className="rounded-full bg-sol-recess px-3 py-1 text-xs font-medium text-sol-deep">
             기안자 (본인)
           </span>
           {approvers.map((id, idx) => {
@@ -204,7 +204,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             return (
               <span
                 key={id}
-                className="flex items-center gap-2 border border-forest/40 bg-forest-soft px-2.5 py-1 font-mono text-xs text-forest"
+                className="flex items-center gap-2 rounded-full border border-sol-forest/30 bg-sol-mint/35 px-3 py-1 text-xs font-semibold text-sol-deep"
               >
                 <span>
                   → {idx + 1}. {p?.name} ({p?.position})
@@ -213,7 +213,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                   type="button"
                   aria-label={`${p?.name ?? '결재자'} 제거`}
                   onClick={() => setApprovers(approvers.filter((x) => x !== id))}
-                  className="text-forest hover:text-crimson"
+                  className="text-sol-forest hover:text-sol-crimson"
                 >
                   ×
                 </button>
@@ -227,7 +227,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             value={pickId}
             aria-label="결재자 선택"
             onChange={(e) => setPickId(e.target.value)}
-            className="border border-rule bg-surface px-3 py-1.5 text-sm text-ink focus:border-forest focus:outline-none"
+            className="rounded-xl border border-sol-border bg-sol-surface px-3.5 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:outline-none"
           >
             <option value="">결재자 추가 선택...</option>
             {profiles
@@ -241,7 +241,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
           <button
             type="button"
             onClick={addApprover}
-            className="border border-ink bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-ink transition-colors hover:bg-recess"
+            className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
           >
             추가
           </button>
@@ -250,7 +250,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
 
       {/* 제목 */}
       <div>
-        <label htmlFor="doc-title" className="block font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+        <label htmlFor="doc-title" className="block text-xs font-bold tracking-wider text-sol-forest uppercase">
           03 · 제목
         </label>
         <input
@@ -266,10 +266,10 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
 
       {/* 양식별 입력 필드 */}
       {type === 'expense' && (
-        <div className="space-y-5 border-t border-rule pt-6">
+        <div className="space-y-5 border-t border-sol-border pt-6">
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="exp-payee" className="block font-mono text-xs text-muted">지급처</label>
+              <label htmlFor="exp-payee" className="block text-xs font-semibold text-sol-muted">지급처</label>
               <input
                 id="exp-payee"
                 type="text"
@@ -280,7 +280,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
               />
             </div>
             <div>
-              <label htmlFor="exp-account" className="block font-mono text-xs text-muted">입금 계좌 / 결제수단</label>
+              <label htmlFor="exp-account" className="block text-xs font-semibold text-sol-muted">입금 계좌 / 결제수단</label>
               <input
                 id="exp-account"
                 type="text"
@@ -291,7 +291,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
               />
             </div>
             <div>
-              <label htmlFor="exp-date" className="block font-mono text-xs text-muted">집행예정일</label>
+              <label htmlFor="exp-date" className="block text-xs font-semibold text-sol-muted">집행예정일</label>
               <input
                 id="exp-date"
                 type="date"
@@ -304,18 +304,21 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
 
           <div>
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-semibold text-muted uppercase">지출 내역</span>
+              <span className="text-xs font-bold text-sol-forest uppercase">지출 내역</span>
               <button
                 type="button"
                 onClick={() => setItems([...items, { item: '', amount: 0, note: '' }])}
-                className="font-mono text-xs font-semibold text-forest underline-offset-4 hover:underline"
+                className="text-xs font-semibold text-sol-forest underline-offset-4 hover:underline"
               >
                 + 행 추가
               </button>
             </div>
             <div className="mt-2.5 space-y-2.5">
               {items.map((row, idx) => (
-                <div key={idx} className="grid grid-cols-1 gap-2 border border-rule/60 p-2 sm:grid-cols-12 sm:border-0 sm:p-0">
+                <div
+                  key={idx}
+                  className="grid grid-cols-1 gap-2 rounded-xl border border-sol-border/70 p-2.5 sm:grid-cols-12 sm:border-0 sm:p-0"
+                >
                   <input
                     aria-label={`항목명 ${idx + 1}`}
                     placeholder="항목명"
@@ -326,7 +329,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                       next[idx].item = e.target.value;
                       setItems(next);
                     }}
-                    className="border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none sm:col-span-5"
+                    className="rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none sm:col-span-5"
                   />
                   <input
                     aria-label={`금액(원) ${idx + 1}`}
@@ -339,7 +342,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                       next[idx].amount = Number(e.target.value);
                       setItems(next);
                     }}
-                    className="border border-rule bg-paper px-3 py-1.5 font-mono text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none sm:col-span-3"
+                    className="rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 font-mono text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none sm:col-span-3"
                   />
                   <input
                     aria-label={`비고 ${idx + 1}`}
@@ -350,20 +353,20 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                       next[idx].note = e.target.value;
                       setItems(next);
                     }}
-                    className="border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none sm:col-span-3"
+                    className="rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none sm:col-span-3"
                   />
                   <button
                     type="button"
                     disabled={items.length === 1}
                     onClick={() => setItems(items.filter((_, i) => i !== idx))}
-                    className="py-1 text-right font-mono text-xs text-muted hover:text-crimson disabled:opacity-30 sm:col-span-1 sm:text-center"
+                    className="py-1 text-right text-xs font-medium text-sol-muted hover:text-sol-crimson disabled:opacity-30 sm:col-span-1 sm:text-center"
                   >
                     삭제
                   </button>
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-right font-mono text-sm font-semibold text-forest tabular-nums">
+            <p className="mt-3 text-right font-mono text-sm font-bold text-sol-forest tabular-nums">
               합계: {formatKRW(totalAmount)}
             </p>
           </div>
@@ -371,9 +374,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
       )}
 
       {type === 'proposal' && (
-        <div className="grid gap-4 border-t border-rule pt-6 sm:grid-cols-3">
+        <div className="grid gap-4 border-t border-sol-border pt-6 sm:grid-cols-3">
           <div>
-            <label htmlFor="prop-name" className="block font-mono text-xs text-muted">사업명</label>
+            <label htmlFor="prop-name" className="block text-xs font-semibold text-sol-muted">사업명</label>
             <input
               id="prop-name"
               type="text"
@@ -384,7 +387,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <label htmlFor="prop-budget" className="block font-mono text-xs text-muted">소요예산 (원)</label>
+            <label htmlFor="prop-budget" className="block text-xs font-semibold text-sol-muted">소요예산 (원)</label>
             <input
               id="prop-budget"
               type="number"
@@ -394,7 +397,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <label htmlFor="prop-schedule" className="block font-mono text-xs text-muted">추진일정</label>
+            <label htmlFor="prop-schedule" className="block text-xs font-semibold text-sol-muted">추진일정</label>
             <input
               id="prop-schedule"
               type="text"
@@ -408,9 +411,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
       )}
 
       {type === 'trip' && (
-        <div className="grid gap-4 border-t border-rule pt-6 sm:grid-cols-2">
+        <div className="grid gap-4 border-t border-sol-border pt-6 sm:grid-cols-2">
           <div>
-            <label htmlFor="trip-start" className="block font-mono text-xs text-muted">출장 시작일</label>
+            <label htmlFor="trip-start" className="block text-xs font-semibold text-sol-muted">출장 시작일</label>
             <input
               id="trip-start"
               type="date"
@@ -421,7 +424,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <label htmlFor="trip-end" className="block font-mono text-xs text-muted">출장 종료일</label>
+            <label htmlFor="trip-end" className="block text-xs font-semibold text-sol-muted">출장 종료일</label>
             <input
               id="trip-end"
               type="date"
@@ -432,7 +435,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <label htmlFor="trip-dest" className="block font-mono text-xs text-muted">출장지</label>
+            <label htmlFor="trip-dest" className="block text-xs font-semibold text-sol-muted">출장지</label>
             <input
               id="trip-dest"
               type="text"
@@ -443,7 +446,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <span className="block font-mono text-xs text-muted">동행자 / 여비(원)</span>
+            <span className="block text-xs font-semibold text-sol-muted">동행자 / 여비(원)</span>
             <div className="mt-1.5 flex gap-2">
               <input
                 aria-label="동행자"
@@ -451,7 +454,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                 placeholder="동행자"
                 value={companions}
                 onChange={(e) => setCompanions(e.target.value)}
-                className="w-1/2 border border-rule bg-paper px-3 py-2 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
+                className="w-1/2 rounded-xl border border-sol-border bg-sol-bg px-3 py-2 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
               />
               <input
                 aria-label="여비(원)"
@@ -459,7 +462,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                 placeholder="여비(원)"
                 value={tripExpense}
                 onChange={(e) => setTripExpense(e.target.value)}
-                className="w-1/2 border border-rule bg-paper px-3 py-2 font-mono text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
+                className="w-1/2 rounded-xl border border-sol-border bg-sol-bg px-3 py-2 font-mono text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
               />
             </div>
           </div>
@@ -467,8 +470,8 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
       )}
 
       {/* 본문 */}
-      <div className="border-t border-rule pt-6">
-        <label htmlFor="doc-content" className="block font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+      <div className="border-t border-sol-border pt-6">
+        <label htmlFor="doc-content" className="block text-xs font-bold tracking-wider text-sol-forest uppercase">
           04 · {type === 'trip' ? '출장 목적 및 결과 요약' : '상세 내용'}
         </label>
         <textarea
@@ -483,35 +486,35 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
 
       {/* 첨부파일 */}
       <div>
-        <label htmlFor="doc-file" className="block font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+        <label htmlFor="doc-file" className="block text-xs font-bold tracking-wider text-sol-forest uppercase">
           05 · 첨부파일 (영수증·증빙 등, 선택)
         </label>
         <input
           id="doc-file"
           type="file"
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          className="mt-2 block text-sm text-muted file:mr-3 file:border file:border-rule file:bg-paper file:px-3 file:py-1.5 file:font-mono file:text-xs file:text-ink hover:file:border-ink"
+          className="mt-2 block text-sm text-sol-muted file:mr-3 file:rounded-full file:border file:border-sol-border file:bg-sol-recess file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-sol-forest hover:file:bg-sol-mint/50"
         />
       </div>
 
       {error && (
-        <p role="alert" className="border-l-2 border-crimson bg-crimson-soft px-3.5 py-2.5 text-sm text-crimson">
+        <p role="alert" className="rounded-2xl border border-sol-crimson/30 bg-sol-crimson-soft px-4 py-2.5 text-sm text-sol-crimson">
           {error}
         </p>
       )}
 
-      <div className="flex justify-end gap-2.5 border-t border-rule pt-5">
+      <div className="flex justify-end gap-2.5 border-t border-sol-border pt-5">
         <button
           type="button"
           onClick={() => router.back()}
-          className="border border-rule bg-paper px-5 py-2 text-sm text-ink transition-colors hover:border-ink"
+          className="rounded-full border border-sol-border bg-sol-bg px-5 py-2 text-sm font-medium text-sol-deep transition-colors hover:border-sol-forest"
         >
           취소
         </button>
         <button
           type="submit"
           disabled={submitting}
-          className="border border-forest bg-forest px-6 py-2 text-sm font-semibold text-surface transition-colors hover:bg-forest-hover disabled:opacity-50"
+          className="rounded-full bg-sol-forest px-6 py-2 text-sm font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep disabled:opacity-50"
         >
           {submitting ? '상신 중...' : '결재 상신'}
         </button>

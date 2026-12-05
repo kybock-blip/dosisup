@@ -61,47 +61,45 @@ const ROADMAP = [
 export default function ProgramsPage() {
   return (
     <PublicShell active="/programs">
-      <section className="border-b-2 border-rule-strong bg-surface/80 py-12">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="font-mono text-xs tracking-widest text-forest uppercase">
-            02 / PROGRAMS &amp; ROADMAP
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      <main className="mx-auto max-w-6xl space-y-14 px-5 pt-8 sm:px-8 sm:pt-10">
+        <section className="relative overflow-hidden rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-10">
+          <div className="inline-flex items-center gap-2 rounded-full bg-sol-surface px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-sol-forest ring-1 ring-sol-border">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
+            PROGRAMS &amp; ROADMAP
+          </div>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-sol-deep sm:text-4xl">
             주요사업 안내
           </h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
+          <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
             정관 제4조 목적사업과 2027~2029년 사업계획에 따른 핵심 공익사업입니다.
           </p>
-        </div>
-      </section>
+        </section>
 
-      <main className="mx-auto max-w-6xl space-y-20 px-5 pt-14 sm:px-8">
         {/* 6대 중점 사업 */}
         <section>
-          <div className="border-b border-rule-strong pb-3">
-            <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
-              SECTION 01 · SIX CORE INITIATIVES
-            </p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-ink">6대 중점 추진사업</h2>
-          </div>
+          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+            SIX CORE INITIATIVES
+          </p>
+          <h2 className="mt-1 text-2xl font-bold text-sol-deep">6대 중점 추진사업</h2>
 
-          <div className="mt-6 grid border-b border-l border-rule md:grid-cols-2">
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
             {ANNUAL_PROGRAMS.map((p, idx) => (
               <div
                 key={p.name}
-                className="flex flex-col justify-between border-t border-r border-rule bg-surface p-6"
+                className="flex flex-col justify-between rounded-2xl border border-sol-border bg-sol-surface p-6 transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5 hover:border-sol-forest/60"
               >
                 <div>
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-semibold text-forest">
+                  <div className="flex items-center gap-2.5">
+                    <span className="rounded-full bg-sol-recess px-3 py-0.5 font-[family-name:var(--font-display)] text-xs font-bold text-sol-forest">
                       사업 0{idx + 1}
                     </span>
-                    <h3 className="font-serif text-lg font-bold text-ink">{p.name}</h3>
+                    <h3 className="text-lg font-bold text-sol-deep">{p.name}</h3>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/90">{p.detail}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-sol-deep/90">{p.detail}</p>
                 </div>
-                <p className="mt-5 border-t border-rule pt-3 font-mono text-xs text-muted">
-                  추진 방법 · {p.method}
+                <p className="mt-4 rounded-xl bg-sol-bg px-3.5 py-2 text-xs text-sol-muted">
+                  <span className="font-semibold text-sol-forest">추진 방법 · </span>
+                  {p.method}
                 </p>
               </div>
             ))}
@@ -109,27 +107,25 @@ export default function ProgramsPage() {
         </section>
 
         {/* 분기별 추진 일정 */}
-        <section>
-          <div className="border-b border-rule-strong pb-3">
-            <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
-              SECTION 02 · ANNUAL SCHEDULE
-            </p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-ink">
-              연간 사업 추진 일정 (2027년)
-            </h2>
-          </div>
+        <section className="rounded-3xl border border-sol-border bg-sol-surface p-7">
+          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+            ANNUAL SCHEDULE
+          </p>
+          <h2 className="mt-1 text-2xl font-bold text-sol-deep">연간 사업 추진 일정 (2027년)</h2>
 
-          <div className="mt-6 grid border-b border-l border-rule sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {QUARTERS.map((item) => (
               <div
                 key={item.code}
-                className="border-t-2 border-t-forest border-r border-r-rule bg-surface p-5"
+                className="rounded-2xl border border-sol-mint/70 bg-sol-bg/80 p-5"
               >
-                <div className="flex items-baseline justify-between">
-                  <span className="font-mono text-lg font-semibold text-forest">{item.code}</span>
-                  <span className="font-mono text-xs text-muted">{item.q}</span>
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-sol-forest px-3 py-0.5 font-[family-name:var(--font-display)] text-xs font-bold text-sol-sun">
+                    {item.code}
+                  </span>
+                  <span className="text-xs font-semibold text-sol-muted">{item.q}</span>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-ink/90">{item.plan}</p>
+                <p className="mt-3.5 text-sm leading-relaxed text-sol-deep/90">{item.plan}</p>
               </div>
             ))}
           </div>
@@ -137,26 +133,27 @@ export default function ProgramsPage() {
 
         {/* 중기 로드맵 */}
         <section id="roadmap">
-          <div className="border-b border-rule-strong pb-3">
-            <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
-              SECTION 03 · 3-YEAR ROADMAP
-            </p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-ink">
-              2027~2029 중기 발전 로드맵
-            </h2>
-          </div>
+          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+            3-YEAR ROADMAP
+          </p>
+          <h2 className="mt-1 text-2xl font-bold text-sol-deep">2027~2029 중기 발전 로드맵</h2>
 
-          <div className="mt-6 grid border-b border-l border-rule md:grid-cols-3">
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
             {ROADMAP.map((r, i) => (
-              <div key={r.year} className="border-t border-r border-rule bg-surface p-6">
-                <div className="flex items-baseline justify-between border-b border-rule pb-3">
-                  <span className="font-serif text-3xl font-bold text-forest tabular-nums">
+              <div
+                key={r.year}
+                className="rounded-3xl border border-sol-mint bg-sol-surface p-6 transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5"
+              >
+                <div className="flex items-baseline justify-between border-b border-sol-border pb-3">
+                  <span className="font-[family-name:var(--font-display)] text-3xl font-bold text-sol-forest tabular-nums">
                     {r.year}
                   </span>
-                  <span className="font-mono text-[11px] text-muted">PHASE 0{i + 1}</span>
+                  <span className="rounded-full bg-sol-sun-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sol-amber">
+                    PHASE 0{i + 1}
+                  </span>
                 </div>
-                <h3 className="mt-4 font-serif text-base font-bold text-ink">{r.goal}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted">{r.desc}</p>
+                <h3 className="mt-4 text-base font-bold text-sol-deep">{r.goal}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-sol-muted">{r.desc}</p>
               </div>
             ))}
           </div>

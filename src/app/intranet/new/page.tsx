@@ -14,14 +14,14 @@ export default async function NewDocumentPage() {
 
   return (
     <div className="space-y-6">
-      <div className="border-b-2 border-rule-strong pb-3">
-        <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
+      <div>
+        <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
           NEW APPROVAL DRAFT
         </p>
-        <h1 className="mt-1 font-serif text-2xl font-bold text-ink">새 기안 작성</h1>
+        <h1 className="mt-1 text-2xl font-bold text-sol-deep">새 기안 작성</h1>
       </div>
       {error && (
-        <p role="alert" className="border-l-2 border-crimson bg-crimson-soft p-3 text-sm text-crimson">
+        <p role="alert" className="rounded-2xl border border-sol-crimson/30 bg-sol-crimson-soft p-3.5 text-sm text-sol-crimson">
           임직원 목록 조회 오류: {error.message}
         </p>
       )}

@@ -39,27 +39,30 @@ export default function ApprovalActions({ docId, canAct }: Props) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="border border-ink bg-surface px-4 py-1.5 font-mono text-xs font-medium text-ink transition-colors hover:bg-recess"
+          className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
         >
           A4 인쇄 / PDF 저장
         </button>
       </div>
 
       {canAct && (
-        <div className="border border-rule border-l-4 border-l-forest bg-forest-soft/60 p-5">
-          <p className="font-mono text-xs font-semibold tracking-wider text-forest uppercase">
-            APPROVAL ACTION · 본인 결재 차례
-          </p>
+        <div className="rounded-2xl border border-sol-mint bg-gradient-to-r from-sol-recess/80 to-sol-sun-soft/50 p-5">
+          <div className="flex items-center gap-2">
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-sol-sun" />
+            <p className="text-xs font-bold tracking-wider text-sol-forest uppercase">
+              결재 처리 · 본인 결재 차례
+            </p>
+          </div>
           <textarea
             aria-label="결재 의견 또는 반려 사유"
             rows={2}
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="결재 의견 또는 반려 사유 (선택)"
-            className="mt-3 w-full border border-rule bg-surface px-3.5 py-2 text-sm text-ink focus:border-forest focus:outline-none"
+            className="mt-3 w-full rounded-xl border border-sol-border bg-sol-surface px-3.5 py-2 text-sm text-sol-deep focus:border-sol-forest focus:outline-none"
           />
           {error && (
-            <p role="alert" className="mt-2 text-xs text-crimson">
+            <p role="alert" className="mt-2 text-xs text-sol-crimson">
               {error}
             </p>
           )}
@@ -68,7 +71,7 @@ export default function ApprovalActions({ docId, canAct }: Props) {
               type="button"
               disabled={loading}
               onClick={() => act('rejected')}
-              className="border border-crimson bg-surface px-4 py-1.5 text-sm font-medium text-crimson transition-colors hover:bg-crimson-soft disabled:opacity-50"
+              className="rounded-full border border-sol-crimson bg-sol-surface px-5 py-1.5 text-sm font-semibold text-sol-crimson transition-colors hover:bg-sol-crimson-soft disabled:opacity-50"
             >
               반려
             </button>
@@ -76,7 +79,7 @@ export default function ApprovalActions({ docId, canAct }: Props) {
               type="button"
               disabled={loading}
               onClick={() => act('approved')}
-              className="border border-forest bg-forest px-5 py-1.5 text-sm font-semibold text-surface transition-colors hover:bg-forest-hover disabled:opacity-50"
+              className="rounded-full bg-sol-forest px-6 py-1.5 text-sm font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
             >
               {loading ? '처리 중...' : '승인'}
             </button>

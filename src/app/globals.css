@@ -1,42 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f3f2ec;
-  --color-surface: #faf9f5;
-  --color-recess: #eae8df;
-  --color-ink: #161a16;
-  --color-muted: #5b615a;
-  --color-rule: #d4d2c7;
-  --color-rule-strong: #161a16;
-  --color-forest: #1d4231;
-  --color-forest-hover: #132e22;
-  --color-forest-soft: #e4ece6;
-  --color-earth: #8a5a2b;
-  --color-earth-soft: #f3eadf;
-  --color-crimson: #9e2a2b;
-  --color-crimson-soft: #f7e6e6;
+  /* #34 Solarpunk — design-isms official palette + AA-safe ink extensions */
+  --color-sol-bg: #f0f4ef;
+  --color-sol-surface: #fafdf9;
+  --color-sol-recess: #e0e9e2;
+  --color-sol-forest: #2d6a4f;
+  --color-sol-deep: #1b4332;
+  --color-sol-mint: #95d5b2;
+  --color-sol-sun: #ffd60a;
+  --color-sol-sun-soft: #fff6cc;
+  --color-sol-muted: #4d6b5d;
+  --color-sol-border: #c5d6cc;
+  --color-sol-amber: #8a5a10;
+  --color-sol-crimson: #9e2a2b;
+  --color-sol-crimson-soft: #fbeaea;
 
   --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
-  --font-serif: "Noto Serif KR", "Batang", Georgia, serif;
+  --font-display: "Outfit", "Pretendard Variable", "Pretendard", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-sol: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 @layer base {
   html {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-sol-bg);
+    color: var(--color-sol-deep);
     font-family: var(--font-sans);
+    letter-spacing: -0.01em;
     word-break: keep-all;
     overflow-wrap: break-word;
   }
 
   body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-sol-bg);
+    color: var(--color-sol-deep);
     background-image:
-      linear-gradient(to right, rgba(22, 26, 22, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(22, 26, 22, 0.03) 1px, transparent 1px);
-    background-size: 48px 48px;
+      radial-gradient(circle at 12% 0%, rgba(149, 213, 178, 0.26) 0%, transparent 42%),
+      radial-gradient(circle at 88% 8%, rgba(255, 214, 10, 0.14) 0%, transparent 36%);
+    background-attachment: fixed;
   }
 
   a:focus-visible,
@@ -45,7 +48,7 @@
   select:focus-visible,
   textarea:focus-visible,
   summary:focus-visible {
-    outline: 2px solid var(--color-forest);
+    outline: 2px solid var(--color-sol-forest);
     outline-offset: 2px;
   }
 }
@@ -62,6 +65,7 @@
   .print-sheet {
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     max-width: 100% !important;
