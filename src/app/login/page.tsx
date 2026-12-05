@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase-browser';
+import { KufpaLockup } from '@/components/KufpaLogo';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -32,12 +33,9 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center px-5 py-12">
       <div className="w-full max-w-md rounded-3xl border border-sol-mint bg-sol-surface p-8 shadow-[0_16px_40px_-24px_rgba(27,67,50,0.3)]">
         <div className="border-b border-sol-border pb-5">
-          <div className="inline-flex items-center gap-2 rounded-full bg-sol-recess px-3 py-1 font-[family-name:var(--font-display)] text-[11px] font-bold text-sol-forest">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
-            KUFPA INTRANET
-          </div>
-          <h1 className="mt-3 text-2xl font-bold text-sol-deep">한국도시숲진흥협회</h1>
-          <p className="mt-1 text-sm text-sol-muted">임직원 전자결재 시스템 로그인</p>
+          <KufpaLockup variant="color" lang="en" size="sm" />
+          <h1 className="sr-only">사단법인 한국도시숲진흥협회 임직원 전자결재 로그인</h1>
+          <p className="mt-3 text-sm text-sol-muted">임직원 전자결재 시스템 로그인</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5">

@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import { KufpaSymbol } from '@/components/KufpaLogo';
 
 const NAV = [
   { href: '/about', label: '협회소개' },
+  { href: '/ci', label: 'CI 소개' },
   { href: '/programs', label: '주요사업' },
   { href: '/membership', label: '회원·공지' },
 ];
@@ -27,22 +29,9 @@ export default function PublicShell({
           <Link href="/" className="group flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-sol-forest text-sol-surface shadow-sm transition-transform duration-[350ms] ease-[var(--ease-sol)] group-hover:scale-105"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-sol-border bg-sol-surface p-1.5 shadow-sm transition-transform duration-[350ms] ease-[var(--ease-sol)] group-hover:scale-105"
             >
-              <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none">
-                <circle cx="19.5" cy="8.5" r="3.2" fill="#FFD60A" />
-                <path
-                  d="M7 21C7 13.5 12.2 8.5 20.5 8.5C19.5 16 14.8 21 7 21Z"
-                  fill="#95D5B2"
-                  fillOpacity="0.9"
-                />
-                <path
-                  d="M7 21C10.5 17 14 14.2 18.5 11.2"
-                  stroke="#1B4332"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <KufpaSymbol variant="color" className="h-full w-full" />
             </span>
             <div>
               <div className="text-[15px] font-bold tracking-tight text-sol-deep">
@@ -112,6 +101,9 @@ export default function PublicShell({
               <div className="flex flex-wrap gap-4 font-medium text-sol-deep">
                 <Link href="/about" className="hover:text-sol-forest hover:underline underline-offset-4">
                   정관·조직
+                </Link>
+                <Link href="/ci" className="hover:text-sol-forest hover:underline underline-offset-4">
+                  CI 소개
                 </Link>
                 <Link href="/programs" className="hover:text-sol-forest hover:underline underline-offset-4">
                   사업계획

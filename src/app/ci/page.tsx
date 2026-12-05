@@ -1,0 +1,309 @@
+import type { Metadata } from 'next';
+import PublicShell from '@/components/PublicShell';
+import { KufpaLockup, KufpaSymbol, type LogoVariant } from '@/components/KufpaLogo';
+
+export const metadata: Metadata = {
+  title: 'CI 소개 | 사단법인 한국도시숲진흥협회',
+  description: '사단법인 한국도시숲진흥협회의 공식 상징(심볼·시그니처)과 색상·서체·사용 규정 안내',
+};
+
+const COLOR_SWATCHES = [
+  { name: '메인 그린', hex: '#1F5C3A', rgb: 'RGB 31 92 58', text: '#FFFFFF', border: false },
+  { name: '리프 그린', hex: '#2E7D4F', rgb: 'RGB 46 125 79', text: '#FFFFFF', border: false },
+  { name: '민트 그린', hex: '#5BA777', rgb: 'RGB 91 167 119', text: '#0F2A1A', border: false },
+  { name: '라이트 그린', hex: '#8FC9A3', rgb: 'RGB 143 201 163', text: '#0F2A1A', border: false },
+  { name: '페일 그린', hex: '#E8F3EC', rgb: 'RGB 232 243 236', text: '#0F2A1A', border: true },
+  { name: '어스 브라운', hex: '#6B4E2E', rgb: 'RGB 107 78 46', text: '#FFFFFF', border: false },
+];
+
+const COLOR_VERSIONS: { variant: LogoVariant; bg: string; cap: string }[] = [
+  { variant: 'color', bg: '#FFFFFF', cap: '컬러. 흰색 또는 밝은 배경의 기본 버전' },
+  { variant: 'reverse', bg: '#1F5C3A', cap: '반전. 메인 그린 배경에 사용' },
+  { variant: 'mono', bg: '#FFFFFF', cap: '단색 녹색. 1도 인쇄, 도장, 각인' },
+  { variant: 'black', bg: '#FFFFFF', cap: '흑백. 흑백 인쇄, 팩스, 신문 광고' },
+  { variant: 'white', bg: '#3B4A41', cap: '흰색. 사진이나 어두운 배경 위' },
+];
+
+export default function CiPage() {
+  return (
+    <PublicShell active="/ci">
+      <main className="mx-auto max-w-6xl space-y-12 px-5 pt-8 sm:px-8 sm:pt-10">
+        {/* 히어로 */}
+        <section className="rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-10">
+          <div className="inline-flex items-center gap-2 rounded-full bg-sol-surface px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-sol-forest ring-1 ring-sol-border">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
+            CORPORATE IDENTITY
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-sol-border bg-white px-6 py-8 sm:px-9 sm:py-10">
+            <KufpaLockup variant="color" layout="horizontal" lang="en" size="lg" />
+          </div>
+
+          <h1 className="mt-7 text-3xl font-bold tracking-tight text-sol-deep sm:text-4xl">
+            도시 한가운데에 숲을 세웁니다
+          </h1>
+          <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
+            사단법인 한국도시숲진흥협회의 상징과 사용 규정을 소개합니다. 협회의 이름으로 제작하는
+            모든 홍보물과 홈페이지에 아래 기준을 따라 주세요.
+          </p>
+        </section>
+
+        {/* 1. 심볼 */}
+        <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
+          <h2 className="text-xl font-bold text-sol-deep">심볼</h2>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid min-h-[210px] place-items-center rounded-2xl border border-sol-border bg-white p-8">
+              <KufpaSymbol variant="color" className="h-36 w-36" label="협회 심볼" />
+            </div>
+            <div className="flex flex-col justify-center rounded-2xl border border-sol-border bg-sol-surface p-6">
+              <h3 className="text-base font-bold text-sol-deep">건물이자 나무</h3>
+              <p className="mt-2 text-sm leading-relaxed text-sol-deep/90">
+                세 개의 둥근 기둥은 도시의 건물이면서 한 그루씩 선 나무입니다. 도시와 숲이 따로가
+                아니라 하나라는 뜻을 담았습니다.
+              </p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-sol-muted">
+                <li>서로 다른 높이는 숲이 층층이 자라고 도시와 함께 성장하는 모습입니다.</li>
+                <li>아래의 가로선은 도시의 땅에 뿌리내린 협회의 기반입니다.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. 시그니처 */}
+        <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
+          <h2 className="text-xl font-bold text-sol-deep">시그니처</h2>
+          <div>
+            <p className="text-sm text-sol-muted">
+              심볼과 협회명을 묶은 형태입니다. 공간에 따라 아래 네 가지 중에서 고르세요.
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <div className="grid min-h-[160px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
+                  <KufpaLockup variant="color" layout="horizontal" lang="en" />
+                </div>
+                <p className="mt-2 text-xs text-sol-muted">
+                  가로형 국영문. 홈페이지 상단, 공문서 머리글, 이메일 서명의 기본형
+                </p>
+              </div>
+              <div>
+                <div className="grid min-h-[160px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
+                  <KufpaLockup variant="color" layout="horizontal" lang="ko" />
+                </div>
+                <p className="mt-2 text-xs text-sol-muted">가로형 국문. 좁은 공간이나 국내 전용 자료</p>
+              </div>
+              <div>
+                <div className="grid min-h-[190px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
+                  <KufpaLockup variant="color" layout="vertical" lang="en" />
+                </div>
+                <p className="mt-2 text-xs text-sol-muted">세로형 국영문. 현수막, 표지, 명판</p>
+              </div>
+              <div>
+                <div className="grid min-h-[190px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
+                  <KufpaLockup variant="color" layout="vertical" lang="ko" />
+                </div>
+                <p className="mt-2 text-xs text-sol-muted">세로형 국문. 정사각형에 가까운 공간</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. 색상 */}
+        <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
+          <h2 className="text-xl font-bold text-sol-deep">색상</h2>
+          <div>
+            <p className="text-sm text-sol-muted">
+              숲을 닮은 녹색 다섯 가지와 땅을 뜻하는 갈색 한 가지입니다. 협회명 글자와 제목에는
+              메인 그린을 씁니다.
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-3">
+              {COLOR_SWATCHES.map((sw) => (
+                <div
+                  key={sw.hex}
+                  className="flex min-h-[112px] flex-col justify-end rounded-2xl p-3.5 text-xs leading-relaxed"
+                  style={{
+                    backgroundColor: sw.hex,
+                    color: sw.text,
+                    border: sw.border ? '1px solid #cfe0d5' : undefined,
+                  }}
+                >
+                  <strong className="text-sm font-bold">{sw.name}</strong>
+                  <span className="font-mono">{sw.hex}</span>
+                  <span className="font-mono opacity-85">{sw.rgb}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-sol-muted">
+              인쇄용 CMYK 값은 인쇄소에서 색상을 확인한 뒤 확정합니다.
+            </p>
+          </div>
+        </section>
+
+        {/* 4. 서체 */}
+        <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
+          <h2 className="text-xl font-bold text-sol-deep">서체</h2>
+          <div>
+            <p className="text-sm text-sol-muted">
+              협회의 공식 서체는 Pretendard입니다. 협회명은 Bold, 보조 문구와 본문은 Regular를 씁니다.
+            </p>
+            <div className="mt-4 rounded-2xl border border-sol-border bg-white p-7 text-2xl leading-snug text-[#14261c]">
+              <div className="font-bold">한국도시숲진흥협회</div>
+              <div className="mt-1 font-semibold">도시와 숲이 하나가 되는 일</div>
+              <div className="mt-1 font-normal">
+                Korea Urban Forest Promotion Association 0123456789
+              </div>
+            </div>
+            <p className="mt-2.5 text-xs text-sol-muted">
+              Pretendard는 SIL Open Font License 1.1로 배포되는 서체입니다. 홈페이지에는 웹폰트로
+              적용하세요.
+            </p>
+          </div>
+        </section>
+
+        {/* 5. 색상 버전 */}
+        <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
+          <h2 className="text-xl font-bold text-sol-deep">색상 버전</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {COLOR_VERSIONS.map((item) => (
+              <div key={item.variant}>
+                <div
+                  className="grid min-h-[150px] place-items-center rounded-2xl border border-sol-border p-6"
+                  style={{ backgroundColor: item.bg }}
+                >
+                  <KufpaLockup variant={item.variant} layout="horizontal" lang="en" />
+                </div>
+                <p className="mt-2 text-xs text-sol-muted">{item.cap}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. 여백과 크기 */}
+        <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
+          <h2 className="text-xl font-bold text-sol-deep">여백과 크기</h2>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid min-h-[180px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
+              <div className="border border-dashed border-[#1F5C3A] p-6">
+                <KufpaLockup variant="color" layout="horizontal" lang="en" size="sm" />
+              </div>
+            </div>
+            <div className="rounded-2xl border border-sol-border bg-sol-surface p-6">
+              <h3 className="text-base font-bold text-sol-deep">최소 여백</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-sol-muted">
+                로고 사방에 심볼 높이의 절반 이상을 비웁니다. 다른 글자나 그림이 이 안으로 들어오면
+                안 됩니다.
+              </p>
+              <h3 className="mt-5 text-base font-bold text-sol-deep">최소 크기</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-sol-muted">
+                <li>가로형: 가로 120px, 인쇄 시 30mm 이상</li>
+                <li>세로형: 가로 80px, 인쇄 시 20mm 이상</li>
+                <li>심볼 단독: 16px, 인쇄 시 5mm 이상</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. 심볼 활용 */}
+        <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
+          <h2 className="text-xl font-bold text-sol-deep">심볼 활용</h2>
+          <div>
+            <p className="text-sm text-sol-muted">
+              작은 공간에는 심볼만 씁니다. 파비콘, SNS 프로필, 앱 아이콘에 적용한 예입니다.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <div className="grid h-24 w-24 place-items-center rounded-[22px] border border-sol-border bg-[#1F5C3A]">
+                <KufpaSymbol variant="reverse" className="h-14 w-14" />
+              </div>
+              <div className="grid h-24 w-24 place-items-center rounded-[22px] border border-sol-border bg-white">
+                <KufpaSymbol variant="color" className="h-14 w-14" />
+              </div>
+              <div className="grid h-24 w-24 place-items-center rounded-full border border-sol-border bg-[#2E7D4F]">
+                <KufpaSymbol variant="reverse" className="h-14 w-14" />
+              </div>
+              <div className="grid h-24 w-24 place-items-center rounded-full border border-sol-border bg-[#E8F3EC]">
+                <KufpaSymbol variant="color" className="h-14 w-14" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. 응용 예시 */}
+        <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
+          <h2 className="text-xl font-bold text-sol-deep">응용 예시</h2>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <div className="flex aspect-[9/5] w-full max-w-[320px] flex-col justify-between rounded-xl border border-sol-border bg-white p-4 text-xs text-[#14261c]">
+                <KufpaLockup variant="color" layout="horizontal" lang="ko" size="xs" />
+                <div className="leading-relaxed">
+                  <strong className="text-sm font-bold">홍길동</strong> 사무국장
+                  <br />
+                  00-0000-0000
+                  <br />
+                  email@example.or.kr
+                </div>
+              </div>
+              <p className="mt-2 text-xs text-sol-muted">명함 앞면</p>
+            </div>
+            <div>
+              <div className="flex aspect-[9/5] w-full max-w-[320px] items-center justify-center rounded-xl border border-[#1F5C3A] bg-[#1F5C3A] p-4">
+                <KufpaLockup variant="reverse" layout="vertical" lang="en" size="xs" />
+              </div>
+              <p className="mt-2 text-xs text-sol-muted">명함 뒷면</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 9. 사용 금지 */}
+        <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
+          <h2 className="text-xl font-bold text-sol-deep">사용 금지</h2>
+          <div>
+            <p className="text-sm text-sol-muted">로고의 모양과 색을 임의로 바꾸지 마세요.</p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <div className="relative grid min-h-[150px] place-items-center overflow-hidden rounded-2xl border border-sol-border bg-white p-6">
+                  <span aria-hidden="true" className="absolute top-2.5 right-3.5 font-bold text-sol-crimson">
+                    ✕
+                  </span>
+                  <div className="scale-x-[1.3]">
+                    <KufpaLockup variant="color" layout="horizontal" lang="ko" size="sm" />
+                  </div>
+                </div>
+                <p className="mt-2 text-xs text-sol-muted">비율을 늘리거나 줄이기</p>
+              </div>
+              <div>
+                <div className="relative grid min-h-[150px] place-items-center overflow-hidden rounded-2xl border border-sol-border bg-white p-6">
+                  <span aria-hidden="true" className="absolute top-2.5 right-3.5 font-bold text-sol-crimson">
+                    ✕
+                  </span>
+                  <div className="hue-rotate-[160deg]">
+                    <KufpaLockup variant="color" layout="horizontal" lang="ko" size="sm" />
+                  </div>
+                </div>
+                <p className="mt-2 text-xs text-sol-muted">정해진 색 외의 색으로 바꾸기</p>
+              </div>
+              <div>
+                <div className="relative grid min-h-[150px] place-items-center overflow-hidden rounded-2xl border border-sol-border bg-white p-6">
+                  <span aria-hidden="true" className="absolute top-2.5 right-3.5 font-bold text-sol-crimson">
+                    ✕
+                  </span>
+                  <div className="-rotate-10 drop-shadow-[4px_4px_3px_rgba(0,0,0,0.45)]">
+                    <KufpaLockup variant="color" layout="horizontal" lang="ko" size="sm" />
+                  </div>
+                </div>
+                <p className="mt-2 text-xs text-sol-muted">기울이거나 그림자 넣기</p>
+              </div>
+              <div>
+                <div className="relative grid min-h-[150px] place-items-center overflow-hidden rounded-2xl border border-[#5BA777] bg-[#5BA777] p-6">
+                  <span aria-hidden="true" className="absolute top-2.5 right-3.5 font-bold text-sol-crimson">
+                    ✕
+                  </span>
+                  <KufpaLockup variant="color" layout="horizontal" lang="ko" size="sm" />
+                </div>
+                <p className="mt-2 text-xs text-sol-muted">배경과 대비가 부족한 곳에 놓기</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </PublicShell>
+  );
+}

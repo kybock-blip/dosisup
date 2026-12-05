@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase-server';
+import { KufpaSymbol } from '@/components/KufpaLogo';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,9 +31,9 @@ export default async function IntranetLayout({ children }: { children: React.Rea
             <Link href="/intranet" className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sol-forest text-xs font-bold text-sol-sun"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sol-forest p-1.5"
               >
-                숲
+                <KufpaSymbol variant="reverse" className="h-full w-full" />
               </span>
               <span className="text-base font-bold text-sol-deep">전자결재</span>
               <span className="hidden rounded-full bg-sol-recess px-2.5 py-0.5 font-[family-name:var(--font-display)] text-[10px] font-semibold text-sol-forest sm:inline">

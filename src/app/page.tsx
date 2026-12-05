@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
+import { KufpaLockup } from '@/components/KufpaLogo';
 import { createClient, hasSupabaseEnv } from '@/lib/supabase-server';
 import { formatDate } from '@/lib/types';
 
@@ -109,9 +110,15 @@ export default async function HomePage() {
 
           <div className="relative grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-sol-mint/40 bg-sol-deep/45 px-3.5 py-1 text-xs font-medium text-sol-mint backdrop-blur-sm">
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
-                기후위기 대응 · 탄소중립 · 생활권 산림복지
+              <div className="mb-5 inline-flex rounded-2xl border border-sol-mint/30 bg-sol-deep/35 px-4 py-3 backdrop-blur-sm">
+                <KufpaLockup variant="reverse" lang="en" size="sm" />
+              </div>
+
+              <div className="block">
+                <div className="inline-flex items-center gap-2 rounded-full border border-sol-mint/40 bg-sol-deep/45 px-3.5 py-1 text-xs font-medium text-sol-mint backdrop-blur-sm">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
+                  기후위기 대응 · 탄소중립 · 생활권 산림복지
+                </div>
               </div>
 
               <h1 className="mt-5 text-3xl leading-[1.24] font-bold tracking-tight text-sol-surface sm:text-[44px]">
@@ -325,6 +332,15 @@ export default async function HomePage() {
                     className="flex items-center justify-between text-sol-deep transition-colors hover:text-sol-forest"
                   >
                     <span>정관 주요 내용 및 비영리 원칙</span>
+                    <span className="font-mono text-xs text-sol-forest">→</span>
+                  </Link>
+                </li>
+                <li className="py-2.5">
+                  <Link
+                    href="/ci"
+                    className="flex items-center justify-between text-sol-deep transition-colors hover:text-sol-forest"
+                  >
+                    <span>협회 공식 CI 및 로고 사용 규정</span>
                     <span className="font-mono text-xs text-sol-forest">→</span>
                   </Link>
                 </li>
