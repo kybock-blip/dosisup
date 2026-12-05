@@ -166,6 +166,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             <button
               type="button"
               key={k}
+              aria-pressed={type === k}
               onClick={() => setType(k)}
               className={`border px-4 py-2 text-sm transition-colors ${
                 type === k
@@ -268,8 +269,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
         <div className="space-y-5 border-t border-rule pt-6">
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="block font-mono text-xs text-muted">지급처</label>
+              <label htmlFor="exp-payee" className="block font-mono text-xs text-muted">지급처</label>
               <input
+                id="exp-payee"
                 type="text"
                 required
                 value={payee}
@@ -278,8 +280,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
               />
             </div>
             <div>
-              <label className="block font-mono text-xs text-muted">입금 계좌 / 결제수단</label>
+              <label htmlFor="exp-account" className="block font-mono text-xs text-muted">입금 계좌 / 결제수단</label>
               <input
+                id="exp-account"
                 type="text"
                 value={account}
                 onChange={(e) => setAccount(e.target.value)}
@@ -288,8 +291,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
               />
             </div>
             <div>
-              <label className="block font-mono text-xs text-muted">집행예정일</label>
+              <label htmlFor="exp-date" className="block font-mono text-xs text-muted">집행예정일</label>
               <input
+                id="exp-date"
                 type="date"
                 value={payDate}
                 onChange={(e) => setPayDate(e.target.value)}
@@ -300,7 +304,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
 
           <div>
             <div className="flex items-center justify-between">
-              <label className="font-mono text-xs font-semibold text-muted uppercase">지출 내역</label>
+              <span className="font-mono text-xs font-semibold text-muted uppercase">지출 내역</span>
               <button
                 type="button"
                 onClick={() => setItems([...items, { item: '', amount: 0, note: '' }])}
@@ -309,10 +313,11 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                 + 행 추가
               </button>
             </div>
-            <div className="mt-2.5 space-y-2">
+            <div className="mt-2.5 space-y-2.5">
               {items.map((row, idx) => (
-                <div key={idx} className="grid grid-cols-12 gap-2">
+                <div key={idx} className="grid grid-cols-1 gap-2 border border-rule/60 p-2 sm:grid-cols-12 sm:border-0 sm:p-0">
                   <input
+                    aria-label={`항목명 ${idx + 1}`}
                     placeholder="항목명"
                     required
                     value={row.item}
@@ -321,9 +326,10 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                       next[idx].item = e.target.value;
                       setItems(next);
                     }}
-                    className="col-span-5 border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
+                    className="border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none sm:col-span-5"
                   />
                   <input
+                    aria-label={`금액(원) ${idx + 1}`}
                     type="number"
                     placeholder="금액(원)"
                     required
@@ -333,9 +339,10 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                       next[idx].amount = Number(e.target.value);
                       setItems(next);
                     }}
-                    className="col-span-3 border border-rule bg-paper px-3 py-1.5 font-mono text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
+                    className="border border-rule bg-paper px-3 py-1.5 font-mono text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none sm:col-span-3"
                   />
                   <input
+                    aria-label={`비고 ${idx + 1}`}
                     placeholder="비고"
                     value={row.note}
                     onChange={(e) => {
@@ -343,13 +350,13 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                       next[idx].note = e.target.value;
                       setItems(next);
                     }}
-                    className="col-span-3 border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
+                    className="border border-rule bg-paper px-3 py-1.5 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none sm:col-span-3"
                   />
                   <button
                     type="button"
                     disabled={items.length === 1}
                     onClick={() => setItems(items.filter((_, i) => i !== idx))}
-                    className="col-span-1 font-mono text-xs text-muted hover:text-crimson disabled:opacity-30"
+                    className="py-1 text-right font-mono text-xs text-muted hover:text-crimson disabled:opacity-30 sm:col-span-1 sm:text-center"
                   >
                     삭제
                   </button>
@@ -366,8 +373,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
       {type === 'proposal' && (
         <div className="grid gap-4 border-t border-rule pt-6 sm:grid-cols-3">
           <div>
-            <label className="block font-mono text-xs text-muted">사업명</label>
+            <label htmlFor="prop-name" className="block font-mono text-xs text-muted">사업명</label>
             <input
+              id="prop-name"
               type="text"
               required
               value={projectName}
@@ -376,8 +384,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <label className="block font-mono text-xs text-muted">소요예산 (원)</label>
+            <label htmlFor="prop-budget" className="block font-mono text-xs text-muted">소요예산 (원)</label>
             <input
+              id="prop-budget"
               type="number"
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
@@ -385,8 +394,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <label className="block font-mono text-xs text-muted">추진일정</label>
+            <label htmlFor="prop-schedule" className="block font-mono text-xs text-muted">추진일정</label>
             <input
+              id="prop-schedule"
               type="text"
               value={schedule}
               onChange={(e) => setSchedule(e.target.value)}
@@ -400,8 +410,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
       {type === 'trip' && (
         <div className="grid gap-4 border-t border-rule pt-6 sm:grid-cols-2">
           <div>
-            <label className="block font-mono text-xs text-muted">출장 시작일</label>
+            <label htmlFor="trip-start" className="block font-mono text-xs text-muted">출장 시작일</label>
             <input
+              id="trip-start"
               type="date"
               required
               value={tripStart}
@@ -410,8 +421,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <label className="block font-mono text-xs text-muted">출장 종료일</label>
+            <label htmlFor="trip-end" className="block font-mono text-xs text-muted">출장 종료일</label>
             <input
+              id="trip-end"
               type="date"
               required
               value={tripEnd}
@@ -420,8 +432,9 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <label className="block font-mono text-xs text-muted">출장지</label>
+            <label htmlFor="trip-dest" className="block font-mono text-xs text-muted">출장지</label>
             <input
+              id="trip-dest"
               type="text"
               required
               value={destination}
@@ -430,9 +443,10 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
             />
           </div>
           <div>
-            <label className="block font-mono text-xs text-muted">동행자 / 여비(원)</label>
+            <span className="block font-mono text-xs text-muted">동행자 / 여비(원)</span>
             <div className="mt-1.5 flex gap-2">
               <input
+                aria-label="동행자"
                 type="text"
                 placeholder="동행자"
                 value={companions}
@@ -440,6 +454,7 @@ export default function NewDocumentForm({ currentUserId, profiles }: Props) {
                 className="w-1/2 border border-rule bg-paper px-3 py-2 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
               />
               <input
+                aria-label="여비(원)"
                 type="number"
                 placeholder="여비(원)"
                 value={tripExpense}

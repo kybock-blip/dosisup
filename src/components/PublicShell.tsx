@@ -15,6 +15,12 @@ export default function PublicShell({
 }) {
   return (
     <div className="flex min-h-screen flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:border focus:border-ink focus:bg-surface focus:px-3 focus:py-1.5 focus:text-xs focus:font-semibold focus:text-ink"
+      >
+        본문 바로가기
+      </a>
       <header className="sticky top-0 z-20 border-b border-rule bg-paper/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <Link href="/" className="group flex items-center gap-3">
@@ -41,17 +47,15 @@ export default function PublicShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative py-1 transition-colors ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`border-b-2 py-1 transition-colors ${
                     isActive
-                      ? 'font-semibold text-forest'
-                      : 'text-muted hover:text-ink'
+                      ? 'border-forest font-semibold text-forest'
+                      : 'border-transparent text-muted hover:text-ink'
                   }`}
                 >
                   <span className="mr-1.5 font-mono text-[11px] opacity-65">{item.code}</span>
                   {item.label}
-                  {isActive && (
-                    <span className="absolute right-0 -bottom-[15px] left-0 h-[2px] bg-forest" />
-                  )}
                 </Link>
               );
             })}
@@ -65,7 +69,7 @@ export default function PublicShell({
         </div>
       </header>
 
-      <div className="flex-1">{children}</div>
+      <div id="main-content" className="flex-1">{children}</div>
 
       <footer className="mt-20 border-t-2 border-rule-strong bg-surface text-xs text-muted">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">

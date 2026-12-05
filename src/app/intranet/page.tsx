@@ -60,6 +60,13 @@ export default async function IntranetDashboard({
 
   return (
     <div className="space-y-8">
+      <div className="border-b-2 border-rule-strong pb-3">
+        <p className="font-mono text-[11px] tracking-wider text-forest uppercase">
+          APPROVAL INBOX
+        </p>
+        <h1 className="mt-1 font-serif text-2xl font-bold text-ink">전자결재함</h1>
+      </div>
+
       {/* KPI 대장 */}
       <div className="grid border-t-2 border-t-rule-strong border-b border-l border-rule bg-surface sm:grid-cols-3">
         <div className="border-r border-rule p-5">

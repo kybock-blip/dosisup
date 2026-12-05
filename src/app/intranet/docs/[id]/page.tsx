@@ -139,7 +139,7 @@ export default async function DocumentDetailPage({
           <dt className="font-mono text-xs text-muted">기안일</dt>
           <dd className="font-mono text-xs text-ink tabular-nums">{formatDate(doc.created_at)}</dd>
           <dt className="font-mono text-xs text-muted">제목</dt>
-          <dd className="col-span-3 font-serif text-base font-bold text-ink">{doc.title}</dd>
+          <dd className="col-span-1 font-serif text-base font-bold text-ink sm:col-span-3">{doc.title}</dd>
         </dl>
 
         {/* 양식별 상세 */}

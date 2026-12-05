@@ -51,6 +51,7 @@ export default function ApprovalActions({ docId, canAct }: Props) {
             APPROVAL ACTION · 본인 결재 차례
           </p>
           <textarea
+            aria-label="결재 의견 또는 반려 사유"
             rows={2}
             value={comment}
             onChange={(e) => setComment(e.target.value)}

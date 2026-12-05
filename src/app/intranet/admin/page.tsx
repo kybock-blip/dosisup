@@ -107,12 +107,14 @@ export default async function AdminPage() {
         <form action={addNotice} className="mt-5 space-y-3">
           <input
             name="title"
+            aria-label="공지 제목"
             required
             placeholder="공지 제목"
             className="w-full border border-rule bg-paper px-3.5 py-2 text-sm text-ink focus:border-forest focus:bg-surface focus:outline-none"
           />
           <textarea
             name="content"
+            aria-label="공지 내용"
             required
             rows={4}
             placeholder="공지 내용"
