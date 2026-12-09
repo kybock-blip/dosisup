@@ -14,7 +14,7 @@ interface NoticeItem {
 }
 
 const HIGHLIGHTS = [
-  { label: '설립 근거', value: '도시숲법', desc: '비영리 공익 사단법인' },
+  { label: '설립 근거', value: '민법 제32조', desc: '산림청 소관 비영리 사단법인' },
   { label: '전문 인력', value: '5대 분야', desc: '나무의사·수목치료·숲해설·산림치유·유아숲' },
   { label: '운영 목표', value: '회원 50+', desc: '전문가 네트워크·분과 운영' },
   { label: '투명 경영', value: '공익 환원', desc: '총회·이사회·회계감사 체계' },
@@ -37,7 +37,7 @@ const CORE_PROGRAMS = [
     code: '03',
     tag: 'TRAINING',
     title: '전문인력 역량강화 교육',
-    desc: '수목 진단·안전 관리 기술 세미나, 보수교육 및 현장 사례 워크숍',
+    desc: '수목관리·산림교육 기술 세미나, 역량강화 교육 및 현장 사례 워크숍 (관계 법령 허용 범위)',
   },
   {
     code: '04',
@@ -131,7 +131,7 @@ export default async function HomePage() {
               <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-sol-bg/90 sm:text-base">
                 사단법인 한국도시숲진흥협회는 나무의사, 수목치료기술자, 숲해설가, 산림치유지도사,
                 유아숲지도사 등 산림 분야 전문가들이 협력하여 도시숲·생활숲·가로수의 보전과
-                산림복지 증진을 실현하는 비영리 공익법인입니다.
+                산림복지 증진을 실현하기 위해 설립을 추진 중인 비영리 사단법인입니다.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -164,7 +164,7 @@ export default async function HomePage() {
                     OUR IMPACT
                   </span>
                   <span className="rounded-full bg-sol-sun-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sol-amber">
-                    EST. 2027
+                    2027 설립 예정
                   </span>
                 </div>
                 <dl className="mt-4 grid grid-cols-2 gap-3">
@@ -195,7 +195,7 @@ export default async function HomePage() {
               </p>
               <h2 className="mt-1 text-2xl font-bold text-sol-deep sm:text-3xl">주요 목적사업</h2>
               <p className="mt-1.5 text-sm text-sol-muted">
-                정관 및 연간 사업계획에 따라 6대 핵심 공익사업을 추진합니다.
+                정관 제4조 목적사업 중 2027년 6대 중점 공익사업을 추진합니다.
               </p>
             </div>
             <Link

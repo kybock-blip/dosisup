@@ -13,8 +13,8 @@ const ANNUAL_PROGRAMS = [
   },
   {
     name: '산림 전문인력 역량강화',
-    detail: '나무의사·수목치료기술자·숲해설가 대상 수목관리·산림교육 세미나 및 워크숍',
-    method: '전문가 강의, 보수교육, 현장 사례 공유',
+    detail: '나무의사·수목치료기술자·숲해설가 등 대상 수목관리·산림교육 세미나 및 워크숍',
+    method: '전문가 강의, 현장 사례 공유 (관계 법령 및 자격 요건 준수 범위)',
   },
   {
     name: '숲해설·시민 산림교육',
@@ -71,7 +71,7 @@ export default function ProgramsPage() {
             주요사업 안내
           </h1>
           <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
-            정관 제4조 목적사업과 2027~2029년 사업계획에 따른 핵심 공익사업입니다.
+            정관 제4조 목적사업 중 2027~2029년 사업계획에 따른 6대 중점 공익사업입니다.
           </p>
         </section>
 
@@ -104,6 +104,9 @@ export default function ProgramsPage() {
               </div>
             ))}
           </div>
+          <p className="mt-4 text-xs text-sol-muted">
+            ※ 모든 사업은 관계 법령이 허용하는 범위와 실제 인력·재원·자격 요건을 갖춘 범위 내에서 추진합니다.
+          </p>
         </section>
 
         {/* 분기별 추진 일정 */}
@@ -157,6 +160,9 @@ export default function ProgramsPage() {
               </div>
             ))}
           </div>
+          <p className="mt-4 text-xs text-sol-muted">
+            ※ 2028~2029년 계획은 중기 방향(안)이며, 각 해당 연도에 별도 사업계획 및 예산으로 구체화합니다.
+          </p>
         </section>
       </main>
     </PublicShell>

@@ -43,8 +43,8 @@ export default function CiPage() {
             도시 한가운데에 숲을 세웁니다
           </h1>
           <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
-            사단법인 한국도시숲진흥협회의 상징과 사용 규정을 소개합니다. 협회의 이름으로 제작하는
-            모든 홍보물과 홈페이지에 아래 기준을 따라 주세요.
+            사단법인 한국도시숲진흥협회의 상징(안)과 로고 사용 기준을 소개합니다. 협회의 이름으로 제작하는
+            홍보물과 공식 문서의 로고 적용 시 아래 기준을 참고해 주세요.
           </p>
         </section>
 
@@ -112,8 +112,9 @@ export default function CiPage() {
           <h2 className="text-xl font-bold text-sol-deep">색상</h2>
           <div>
             <p className="text-sm text-sol-muted">
-              숲을 닮은 녹색 다섯 가지와 땅을 뜻하는 갈색 한 가지입니다. 협회명 글자와 제목에는
-              메인 그린을 씁니다.
+              숲을 닮은 녹색 다섯 가지와 땅을 뜻하는 갈색 한 가지입니다. 로고의 협회명 워드마크와
+              공식 인쇄물 제목에는 메인 그린(#1F5C3A)을 기본으로 하며, 웹 UI에서는 접근성과 대비를
+              고려한 확장 그린 팔레트를 병행합니다.
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-3">
               {COLOR_SWATCHES.map((sw) => (

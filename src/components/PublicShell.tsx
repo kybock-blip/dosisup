@@ -88,8 +88,12 @@ export default function PublicShell({
                   <dd>경기도 수원시 (법인 설립 허가 후 상세 도로명주소 공지)</dd>
                 </div>
                 <div className="flex flex-wrap gap-x-2">
-                  <dt className="font-semibold text-sol-forest">근거 법령</dt>
-                  <dd>「도시숲 등의 조성 및 관리에 관한 법률」에 따른 비영리 사단법인</dd>
+                  <dt className="font-semibold text-sol-forest">설립 근거</dt>
+                  <dd>「민법」 제32조에 따른 비영리 사단법인 (산림청 소관)</dd>
+                </div>
+                <div className="flex flex-wrap gap-x-2">
+                  <dt className="font-semibold text-sol-forest">관련 법령</dt>
+                  <dd>「도시숲 등의 조성 및 관리에 관한 법률」</dd>
                 </div>
               </dl>
               <p className="pt-1 text-[11px] text-sol-muted/90">
@@ -116,7 +120,7 @@ export default function PublicShell({
                 </Link>
               </div>
               <p className="font-mono text-[11px] text-sol-muted">
-                © {new Date().getFullYear()} KUFPA. All rights reserved.
+                © {new Date().getFullYear()} KUFPA (설립 추진 중). All rights reserved.
               </p>
             </div>
           </div>

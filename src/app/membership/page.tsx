@@ -51,23 +51,34 @@ export default async function MembershipPage() {
             <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
               ELIGIBILITY
             </p>
-            <h2 className="mt-1 text-xl font-bold text-sol-deep">회원 가입 대상</h2>
+            <h2 className="mt-1 text-xl font-bold text-sol-deep">회원 구분 및 자격</h2>
             <p className="mt-2.5 text-sm leading-relaxed text-sol-muted">
-              협회의 설립 목적에 찬동하고 도시숲 보전·관리 및 산림복지 활동에 참여하고자 하는
-              전문가 및 개인·단체
+              정관 제5조·제6조에 따라 협회의 목적에 찬동하는 개인 및 단체를 4종으로 구분합니다.
             </p>
             <ul className="mt-5 space-y-2.5 text-sm text-sol-deep/90">
               <li className="flex items-start gap-2.5">
                 <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-forest" />
-                <span>나무의사, 수목치료기술자, 수목진료 및 조경·산림 관련 전문가</span>
+                <span>
+                  <strong className="font-semibold text-sol-deep">정회원</strong>: 전문정회원(나무의사·수목치료기술자·숲해설가·유아숲지도사·산림치유지도사 및 관련 전문가)과 일반정회원(협회 목적에 찬성하는 개인·단체)
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-forest" />
-                <span>숲해설가, 산림치유지도사, 유아숲지도사 등 산림교육 전문가</span>
+                <span>
+                  <strong className="font-semibold text-sol-deep">준회원</strong>: 협회의 목적에 찬성하고 사업에 참여하고자 하는 개인·단체 (이사회 인정)
+                </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-forest" />
-                <span>도시숲·기후변화·생태보전 분야 연구자, 교육자 및 일반 회원</span>
+                <span>
+                  <strong className="font-semibold text-sol-deep">특별회원</strong>: 협회 발전을 위해 재정적·기술적·행정적으로 협력하거나 후원하는 개인·단체 (이사회 인정)
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-forest" />
+                <span>
+                  <strong className="font-semibold text-sol-deep">명예회원</strong>: 도시숲·산림환경·수목관리·산림교육 또는 협회 발전에 현저한 공로가 있어 이사회 의결로 추대된 자
+                </span>
               </li>
             </ul>
           </div>
@@ -88,10 +99,17 @@ export default async function MembershipPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-sun" />
-                <span>총회 의결권 및 협회 발간 연구·교육자료 공유</span>
+                <span>총회 의결권·선거권 및 피선거권 행사 (정회원 한정, 정관 제8·10·25조)</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-sun" />
+                <span>협회 발간 연구·교육자료 공유 및 운영 건의·정보 열람</span>
               </li>
             </ul>
-            <p className="mt-5 rounded-2xl border border-sol-amber/25 bg-sol-sun-soft px-4 py-3 text-xs leading-relaxed text-sol-deep">
+            <p className="mt-5 rounded-2xl border border-sol-border bg-sol-bg px-4 py-3 text-xs leading-relaxed text-sol-deep">
+              가입 절차 및 문의: 가입신청서 제출 후 이사회 승인을 거쳐 확정됩니다(정관 제9조). 상세 신청 양식과 공식 연락처는 법인 설립 허가 완료 후 공지사항을 통해 안내합니다.
+            </p>
+            <p className="mt-3 rounded-2xl border border-sol-amber/25 bg-sol-sun-soft px-4 py-3 text-xs leading-relaxed text-sol-deep">
               회비 및 후원금은 전액 협회 목적사업에 사용되며 총회·감사를 통해 투명하게 공개됩니다.
             </p>
           </div>

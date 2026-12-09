@@ -1,11 +1,11 @@
 import PublicShell from '@/components/PublicShell';
 
 const ORG_UNITS = [
-  { name: '총회', members: '정회원 (50명 예정)', role: '사업계획·예산·결산·임원 선임 등 법인 최고 의결기구' },
-  { name: '이사회', members: '회장·부회장·일반이사 (10명)', role: '목적사업 집행 및 법인 운영 중요사항 심의·의결' },
-  { name: '감사', members: '감사 (2명)', role: '법인 업무 집행 및 재정·회계 감사' },
-  { name: '사무국', members: '사무국장·상근직원', role: '법인 행정, 회계, 회원관리 및 사업 실무 운영' },
-  { name: '전문위원회', members: '수목관리·도시숲·산림교육 등', role: '분야별 전문 검토, 자문 및 연구·교육사업 수행' },
+  { name: '총회', members: '정회원 (창립 50명 예정)', role: '정관 변경·임원 선출·사업계획·예산·결산 등 최고 의결기구 (회장 의장)' },
+  { name: '이사회', members: '회장·이사장·부회장·이사 (5~15명)', role: '업무 집행·사업계획·예산안 편성·회원 승인 등 최고 집행기관 (이사장 의장)' },
+  { name: '감사', members: '감사 (2명 이내)', role: '법인 회계 및 업무 전반 감사, 총회 보고' },
+  { name: '사무국', members: '사무국장·직원 (채용 예정)', role: '이사장 지휘·감독 아래 행정·회계·회원관리 및 사업 실무 운영' },
+  { name: '위원회', members: '상설·특별위원회 (8개 분야 등)', role: '교육홍보·학술연구·도시숲등정책·수목관리·산림교육·인력양성·국제협력·윤리 분야 자문 및 사업 수행' },
 ];
 
 const EXPECTED_EFFECTS = [
@@ -52,7 +52,7 @@ export default function AboutPage() {
                 수목치료기술자, 숲해설가, 산림치유지도사, 유아숲지도사</strong> 등 산림 분야
                 전문가들이 자발적으로 참여해 전문역량을 결집하고, 「도시숲 등의 조성 및 관리에
                 관한 법률」에 따른 도시숲의 보전·관리, 전문인력 육성, 산림환경교육, 학술연구 및
-                공공협력 사업을 수행하기 위해 설립되는 비영리 공익법인입니다.
+                공공협력 사업을 수행하기 위해 설립을 추진 중인 비영리 사단법인입니다.
               </p>
             </div>
           </div>
@@ -96,11 +96,11 @@ export default function AboutPage() {
               </div>
               <div className="h-6 w-0.5 bg-sol-mint" />
               <div className="flex flex-wrap justify-center gap-4">
-                <div className="w-60 rounded-2xl border-2 border-sol-forest bg-sol-recess py-3 font-semibold text-sol-deep">
-                  이사회 (회장·부회장·이사 10명)
+                <div className="w-72 rounded-2xl border-2 border-sol-forest bg-sol-recess px-4 py-3 font-semibold text-sol-deep">
+                  이사회 (회장·이사장·부회장·이사 5~15명)
                 </div>
                 <div className="w-44 rounded-2xl border border-sol-amber/40 bg-sol-sun-soft py-3 font-semibold text-sol-amber">
-                  감사 (2명)
+                  감사 (2명 이내)
                 </div>
               </div>
               <div className="h-6 w-0.5 bg-sol-mint" />
@@ -108,8 +108,8 @@ export default function AboutPage() {
                 <div className="w-56 rounded-2xl border border-sol-border bg-sol-bg py-3 font-medium text-sol-deep">
                   사무국 (사무국장·직원)
                 </div>
-                <div className="w-56 rounded-2xl border border-sol-border bg-sol-bg py-3 font-medium text-sol-deep">
-                  전문위원회 (수목·도시숲·교육)
+                <div className="w-64 rounded-2xl border border-sol-border bg-sol-bg px-4 py-3 font-medium text-sol-deep">
+                  상설·특별위원회 (정책·수목·교육 등)
                 </div>
               </div>
             </div>
@@ -154,14 +154,22 @@ export default function AboutPage() {
               <div className="py-3.5">
                 <dt className="text-xs font-bold text-sol-forest">제3조 (주사무소 및 지부)</dt>
                 <dd className="mt-1 leading-relaxed text-sol-muted">
-                  주사무소는 경기도에 두며, 필요 시 이사회 의결로 국내외 지부 설치 가능
+                  주사무소는 경기도에 두며, 필요 시 이사회 의결로 국내외 지부 또는 사무소 설치 가능
+                </dd>
+              </div>
+              <div className="py-3.5">
+                <dt className="text-xs font-bold text-sol-forest">제14·18·19조 (임원 및 운영)</dt>
+                <dd className="mt-1 leading-relaxed text-sol-muted">
+                  회장(협회 대표·총회 의장)과 이사장(업무 총괄·이사회 의장·사무국 지휘)을 중심으로
+                  부회장(5명 이내)·이사(5~15명)·감사(2명 이내)를 둠
                 </dd>
               </div>
               <div className="py-3.5 last:pb-0">
-                <dt className="text-xs font-bold text-sol-forest">비영리·투명 운영 원칙</dt>
+                <dt className="text-xs font-bold text-sol-forest">제43·51·54조 (재원 및 비영리 원칙)</dt>
                 <dd className="mt-1 leading-relaxed text-sol-muted">
-                  회비·후원금·보조금·연구위탁 수입으로 재원을 조달하며, 잉여금은 회원에게
-                  배분하지 않고 전액 목적사업에 사용
+                  입회비·회비, 후원금·보조금, 교육·연구·위탁 및 법령 범위 내 수익사업 수입으로
+                  재원을 조달하며, 잉여금은 이월·기본재산 편입하고 해산 시 잔여재산도 회원에게
+                  분배하지 않음
                 </dd>
               </div>
             </dl>
