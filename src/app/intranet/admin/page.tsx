@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { createClient } from '@/lib/supabase-server';
+import { createAdminClient, createClient, hasAdminEnv } from '@/lib/supabase-server';
+import AdminMemberManager, { type MemberRow } from '@/components/AdminMemberManager';
 import { formatDate, type Profile } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -16,19 +17,26 @@ export default async function AdminPage() {
     supabase.from('notices').select('id, title, created_at').order('created_at', { ascending: false }),
   ]);
 
-  async function updateMember(formData: FormData) {
-    'use server';
-    const sb = await createClient();
-    await sb
-      .from('profiles')
-      .update({
-        name: String(formData.get('name') ?? ''),
-        position: String(formData.get('position') ?? '담당자'),
-        role: String(formData.get('role') ?? 'member'),
-      })
-      .eq('id', String(formData.get('id')));
-    revalidatePath('/intranet/admin');
+  const emailById = new Map<string, string>();
+  const hasAdminKey = hasAdminEnv();
+  if (hasAdminKey) {
+    try {
+      const admin = createAdminClient();
+      if (admin) {
+        const { data: userList } = await admin.auth.admin.listUsers({ perPage: 200 });
+        for (const u of userList?.users ?? []) {
+          if (u.email) emailById.set(u.id, u.email);
+        }
+      }
+    } catch {
+      // 잘못된 서비스 키 등으로 조회 실패 시에도 화면은 정상 표시
+    }
   }
+
+  const members: MemberRow[] = ((profiles ?? []) as Profile[]).map((p) => ({
+    ...p,
+    email: emailById.get(p.id),
+  }));
 
   async function addNotice(formData: FormData) {
     'use server';
@@ -54,50 +62,11 @@ export default async function AdminPage() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-        <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-          PERSONNEL &amp; ROLES
-        </p>
-        <h1 className="mt-1 text-xl font-bold text-sol-deep">임직원 직책·권한 관리</h1>
-        <p className="mt-1.5 text-xs text-sol-muted">
-          직책에 &quot;국장&quot;, &quot;이사장&quot;을 입력하면 기안 시 기본 결재선(국장 → 이사장)으로 자동 선택됩니다.
-        </p>
-        <div className="mt-6 divide-y divide-sol-border">
-          {((profiles ?? []) as Profile[]).map((m) => (
-            <form key={m.id} action={updateMember} className="flex flex-wrap items-center gap-2.5 py-3">
-              <input type="hidden" name="id" value={m.id} />
-              <input
-                name="name"
-                aria-label="이름"
-                defaultValue={m.name}
-                className="w-32 rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
-              />
-              <input
-                name="position"
-                aria-label="직책"
-                defaultValue={m.position}
-                placeholder="직책 (담당자/국장/이사장)"
-                className="w-40 rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
-              />
-              <select
-                name="role"
-                aria-label="권한"
-                defaultValue={m.role}
-                className="rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
-              >
-                <option value="member">일반</option>
-                <option value="admin">관리자</option>
-              </select>
-              <button
-                type="submit"
-                className="rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
-              >
-                저장
-              </button>
-            </form>
-          ))}
-        </div>
-      </section>
+      <AdminMemberManager
+        members={members}
+        currentUserId={user!.id}
+        hasAdminKey={hasAdminKey}
+      />
 
       <section className="rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
         <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">

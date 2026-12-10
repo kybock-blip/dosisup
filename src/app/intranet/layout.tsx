@@ -75,6 +75,12 @@ export default async function IntranetLayout({ children }: { children: React.Rea
             <span className="font-medium text-sol-muted">
               {profile?.name ?? user.email} ({profile?.position ?? '담당자'})
             </span>
+            <Link
+              href="/intranet/password"
+              className="rounded-full border border-sol-border bg-sol-surface px-3.5 py-1 text-xs font-medium text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
+            >
+              비밀번호 변경
+            </Link>
             <form action={signOut}>
               <button
                 type="submit"
