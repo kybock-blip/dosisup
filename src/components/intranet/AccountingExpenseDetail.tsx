@@ -114,7 +114,7 @@ export function AccountingExpenseDetail({
         </p>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-sol-border">
-          <table className="w-full border-collapse text-left text-xs">
+          <table className="w-full min-w-[640px] border-collapse text-left text-xs">
             <thead className="border-b border-sol-border bg-sol-recess/80 text-sol-muted">
               <tr>
                 <th className="px-3.5 py-3 font-semibold">문서번호</th>

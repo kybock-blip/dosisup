@@ -107,12 +107,12 @@ export default async function IntranetDashboard({
       </div>
 
       {/* 필터 탭 */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
         {tabs.map((t) => (
           <Link
             key={t.key}
             href={`/intranet?tab=${t.key}`}
-            className={`rounded-full px-4 py-1.5 text-sm transition-all duration-[350ms] ease-[var(--ease-sol)] ${
+            className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition-all duration-[350ms] ease-[var(--ease-sol)] ${
               tab === t.key
                 ? 'bg-sol-forest font-semibold text-sol-surface'
                 : 'border border-sol-border bg-sol-surface text-sol-muted hover:border-sol-forest hover:text-sol-deep'
@@ -123,8 +123,56 @@ export default async function IntranetDashboard({
         ))}
       </div>
 
-      {/* 결재 문서 테이블 */}
-      <div className="overflow-x-auto rounded-2xl border border-sol-border bg-sol-surface">
+      {/* 모바일 카드 목록 */}
+      <div className="space-y-3 md:hidden">
+        {filtered.length === 0 ? (
+          <div className="rounded-2xl border border-sol-border bg-sol-surface px-4 py-10 text-center text-sm text-sol-muted">
+            해당하는 결재 문서가 없습니다.
+          </div>
+        ) : (
+          filtered.map((doc) => (
+            <Link
+              key={doc.id}
+              href={`/intranet/docs/${doc.id}`}
+              className="block rounded-2xl border border-sol-border bg-sol-surface p-4 transition-colors hover:border-sol-forest"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-semibold text-sol-forest">
+                    {DOC_TYPE_LABEL[doc.type] ?? doc.type}
+                  </span>
+                  <span className="font-mono text-sol-muted tabular-nums">{doc.doc_no}</span>
+                </div>
+                <span
+                  className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STATUS_BADGE[doc.status]}`}
+                >
+                  {STATUS_LABEL[doc.status]}
+                </span>
+              </div>
+              <p className="mt-2 font-medium text-sol-deep">{doc.title}</p>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-sol-muted">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span>{doc.author?.name ?? '-'}</span>
+                  {isMyTurn(doc, userId) && (
+                    <span className="rounded-full bg-sol-sun px-2 py-0.5 text-[10px] font-bold text-sol-deep">
+                      결재차례
+                    </span>
+                  )}
+                  {doc.status === 'revision' && doc.author_id === userId && (
+                    <span className="rounded-full bg-sol-sun-soft px-2 py-0.5 text-[10px] font-bold text-sol-amber">
+                      재상신 필요
+                    </span>
+                  )}
+                </div>
+                <span className="font-mono tabular-nums">{formatDate(doc.created_at)}</span>
+              </div>
+            </Link>
+          ))
+        )}
+      </div>
+
+      {/* 데스크톱 결재 문서 테이블 */}
+      <div className="hidden overflow-x-auto rounded-2xl border border-sol-border bg-sol-surface md:block">
         <table className="w-full border-collapse text-left text-sm">
           <thead className="border-b border-sol-border bg-sol-recess/80 text-xs text-sol-muted">
             <tr>

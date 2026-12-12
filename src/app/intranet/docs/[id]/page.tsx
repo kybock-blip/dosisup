@@ -113,12 +113,14 @@ export default async function DocumentDetailPage({
         canEditRevision={canEditRevision}
       />
 
-      <OfficialDocSheet
-        doc={doc}
-        lines={lines}
-        profileMap={profileMap}
-        references={references}
-      />
+      <div className="overflow-x-auto pb-1 print:overflow-visible print:pb-0">
+        <OfficialDocSheet
+          doc={doc}
+          lines={lines}
+          profileMap={profileMap}
+          references={references}
+        />
+      </div>
 
       <DocAuxPanels
         resolvedAttachments={resolvedAttachments}

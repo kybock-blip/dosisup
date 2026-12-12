@@ -244,10 +244,13 @@ export default function AdminAccountingManager({
           <p className="mt-0.5 text-xs text-sol-muted">
             카테고리를 클릭하면 아래에서 해당 항목의 승인 완료 지출결의서 상세 내역을 확인할 수 있습니다.
           </p>
+          <p className="mt-1 text-[11px] text-sol-muted md:hidden">
+            ← 표를 좌우로 밀어 전체 열을 확인할 수 있습니다 →
+          </p>
         </div>
 
         <div className="overflow-x-auto rounded-2xl border border-sol-border">
-          <table className="w-full border-collapse text-left text-xs">
+          <table className="w-full min-w-[760px] border-collapse text-left text-xs">
             <thead className="border-b border-sol-border bg-sol-recess/80 text-sol-muted">
               <tr>
                 <th className="px-3.5 py-3 font-semibold">사업 카테고리</th>
@@ -361,9 +364,9 @@ export default function AdminAccountingManager({
         {/* 신규 예산 카테고리 추가 */}
         <form
           onSubmit={handleAddCategory}
-          className="flex flex-wrap items-end gap-2 rounded-2xl border border-sol-border bg-sol-bg/70 p-4"
+          className="flex flex-col gap-2 rounded-2xl border border-sol-border bg-sol-bg/70 p-4 sm:flex-row sm:flex-wrap sm:items-end"
         >
-          <div className="min-w-[200px] flex-1">
+          <div className="w-full sm:min-w-[200px] sm:flex-1">
             <label htmlFor="new-b-cat" className="block text-xs font-semibold text-sol-muted">
               새 사업·예산 항목 추가
             </label>
@@ -376,7 +379,7 @@ export default function AdminAccountingManager({
               className={`mt-1 w-full bg-sol-surface ${INPUT_CLS}`}
             />
           </div>
-          <div>
+          <div className="w-full sm:w-auto">
             <label htmlFor="new-b-amt" className="block text-xs font-semibold text-sol-muted">
               예산액 (원)
             </label>
@@ -387,10 +390,10 @@ export default function AdminAccountingManager({
               value={newAmount}
               onChange={(e) => setNewAmount(e.target.value)}
               placeholder="0"
-              className={`mt-1 w-36 bg-sol-surface font-mono ${INPUT_CLS}`}
+              className={`mt-1 w-full bg-sol-surface font-mono sm:w-36 ${INPUT_CLS}`}
             />
           </div>
-          <div>
+          <div className="w-full sm:w-auto">
             <label htmlFor="new-b-note" className="block text-xs font-semibold text-sol-muted">
               비고
             </label>
@@ -400,13 +403,13 @@ export default function AdminAccountingManager({
               value={newNote}
               onChange={(e) => setNewNote(e.target.value)}
               placeholder="메모"
-              className={`mt-1 w-40 bg-sol-surface ${INPUT_CLS}`}
+              className={`mt-1 w-full bg-sol-surface sm:w-40 ${INPUT_CLS}`}
             />
           </div>
           <button
             type="submit"
             disabled={isPending || !budgetsTableReady}
-            className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface hover:bg-sol-deep disabled:opacity-50"
+            className="w-full rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface hover:bg-sol-deep disabled:opacity-50 sm:w-auto"
           >
             + 항목 추가
           </button>

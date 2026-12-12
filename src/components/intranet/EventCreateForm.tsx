@@ -149,7 +149,7 @@ export function EventCreateForm({
         <div className="flex items-end sm:col-span-2">
           <label
             htmlFor="ev-poster-file"
-            className={`cursor-pointer rounded-full border border-sol-forest bg-sol-recess px-4 py-2 text-xs font-semibold text-sol-forest hover:bg-sol-mint/40 ${
+            className={`w-full cursor-pointer rounded-full border border-sol-forest bg-sol-recess px-4 py-2 text-center text-xs font-semibold text-sol-forest hover:bg-sol-mint/40 sm:w-auto ${
               uploadingPoster ? 'pointer-events-none opacity-50' : ''
             }`}
           >

@@ -37,9 +37,9 @@ export default async function IntranetLayout({ children }: { children: React.Rea
   return (
     <div className="min-h-screen">
       <header className="no-print sticky top-0 z-20 border-b border-sol-border bg-sol-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/intranet" className="flex items-center gap-2.5">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2.5 px-4 py-3 sm:px-8 sm:py-3.5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+            <Link href="/intranet" className="flex shrink-0 items-center gap-2.5">
               <span
                 aria-hidden="true"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sol-forest p-1.5"
@@ -52,16 +52,19 @@ export default async function IntranetLayout({ children }: { children: React.Rea
               </span>
             </Link>
 
-            <nav aria-label="전자결재 메뉴" className="flex flex-wrap items-center gap-2 text-sm font-medium">
+            <nav
+              aria-label="전자결재 메뉴"
+              className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 text-sm font-medium sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-0"
+            >
               <Link
                 href="/intranet"
-                className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
               >
                 결재함
               </Link>
               <Link
                 href="/intranet/new"
-                className="rounded-full bg-sol-sun px-3.5 py-1 text-xs font-bold text-sol-deep transition-colors hover:bg-[#ffe14a]"
+                className="shrink-0 whitespace-nowrap rounded-full bg-sol-sun px-3.5 py-1 text-xs font-bold text-sol-deep transition-colors hover:bg-[#ffe14a]"
               >
                 + 기안 작성
               </Link>
@@ -69,37 +72,37 @@ export default async function IntranetLayout({ children }: { children: React.Rea
                 <>
                   <Link
                     href="/intranet/admin"
-                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
                   >
                     관리
                   </Link>
                   <Link
                     href="/intranet/admin/boards"
-                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
                   >
                     게시판 관리
                   </Link>
                   <Link
                     href="/intranet/admin/events"
-                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
                   >
                     교육·행사
                   </Link>
                   <Link
                     href="/intranet/admin/members"
-                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
                   >
                     회원 관리
                   </Link>
                   <Link
                     href="/intranet/admin/accounting"
-                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
                   >
                     회계·예산
                   </Link>
                   <Link
                     href="/intranet/admin/site"
-                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
                   >
                     홈페이지 편집
                   </Link>
@@ -107,14 +110,14 @@ export default async function IntranetLayout({ children }: { children: React.Rea
               )}
               <Link
                 href="/"
-                className="rounded-full px-3 py-1 text-xs text-sol-muted hover:text-sol-forest"
+                className="shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs text-sol-muted hover:text-sol-forest"
               >
                 홈페이지 ↗
               </Link>
             </nav>
           </div>
 
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs sm:gap-3">
             <span className="font-medium text-sol-muted">
               {profile?.name ?? user.email} ({profile?.position ?? '담당자'})
             </span>
@@ -136,7 +139,7 @@ export default async function IntranetLayout({ children }: { children: React.Rea
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 print:m-0 print:max-w-none print:p-0">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-8 print:m-0 print:max-w-none print:p-0">{children}</main>
     </div>
   );
 }

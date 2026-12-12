@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   approvePendingMemberAction,
@@ -37,6 +38,7 @@ export default function AdminMembersDirectory({
 }: Props) {
   const router = useRouter();
   const [tab, setTab] = useState<'all' | 'pending' | 'general' | 'staff'>('all');
+  const [query, setQuery] = useState('');
   const [feedback, setFeedback] = useState<MemberDirResult | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -44,7 +46,7 @@ export default function AdminMembersDirectory({
   const generalMembers = members.filter((m) => !m.is_staff);
   const staffMembers = members.filter((m) => m.is_staff);
 
-  const visibleList =
+  const tabList =
     tab === 'pending'
       ? pendingMembers
       : tab === 'general'
@@ -52,6 +54,15 @@ export default function AdminMembersDirectory({
       : tab === 'staff'
       ? staffMembers
       : members;
+
+  const q = query.trim().toLowerCase();
+  const visibleList = q
+    ? tabList.filter((m) =>
+        [m.name, m.email ?? '', m.phone, m.division, m.specialty, m.position].some((v) =>
+          v.toLowerCase().includes(q),
+        ),
+      )
+    : tabList;
 
   const divisionCounts = MEMBER_DIVISIONS.map((div) => ({
     name: div,
@@ -89,7 +100,7 @@ export default function AdminMembersDirectory({
       )}
 
       {/* 5대 분과별 현황 */}
-      <section className="grid gap-3 sm:grid-cols-5">
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {divisionCounts.map((d) => (
           <div key={d.name} className="rounded-2xl border border-sol-border bg-sol-surface p-4">
             <p className="text-[11px] font-semibold text-sol-muted">{d.name}</p>
@@ -114,27 +125,46 @@ export default function AdminMembersDirectory({
         </p>
       )}
 
-      {/* 필터 탭 */}
-      <div className="flex flex-wrap gap-2">
-        {[
-          { key: 'all' as const, label: `전체 (${members.length})` },
-          { key: 'pending' as const, label: `승인 대기 (${pendingMembers.length})` },
-          { key: 'general' as const, label: `일반회원 (${generalMembers.length})` },
-          { key: 'staff' as const, label: `임직원 (${staffMembers.length})` },
-        ].map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => setTab(t.key)}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
-              tab === t.key
-                ? 'bg-sol-forest text-sol-surface'
-                : 'border border-sol-border bg-sol-surface text-sol-muted hover:border-sol-forest'
-            }`}
+      {/* 필터 탭 & 검색 */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-2">
+          {[
+            { key: 'all' as const, label: `전체 (${members.length})` },
+            { key: 'pending' as const, label: `승인 대기 (${pendingMembers.length})` },
+            { key: 'general' as const, label: `일반회원 (${generalMembers.length})` },
+            { key: 'staff' as const, label: `임직원 (${staffMembers.length})` },
+          ].map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              onClick={() => setTab(t.key)}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                tab === t.key
+                  ? 'bg-sol-forest text-sol-surface'
+                  : 'border border-sol-border bg-sol-surface text-sol-muted hover:border-sol-forest'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            aria-label="회원 검색"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="이름·이메일·연락처·분과 검색"
+            className={`w-full sm:w-56 bg-sol-surface ${INPUT_CLS}`}
+          />
+          <Link
+            href="/intranet/admin#staff-accounts"
+            className="rounded-full border border-sol-border bg-sol-surface px-3.5 py-1.5 text-xs font-semibold text-sol-forest transition-colors hover:border-sol-forest hover:bg-sol-recess"
           >
-            {t.label}
-          </button>
-        ))}
+            임직원 계정 생성·권한 관리 →
+          </Link>
+        </div>
       </div>
 
       {/* 회원 목록 */}
@@ -183,14 +213,17 @@ export default function AdminMembersDirectory({
                     </div>
                   </div>
 
-                  <form action={handleSave} className="flex flex-wrap items-center gap-2">
+                  <form
+                    action={handleSave}
+                    className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
+                  >
                     <input type="hidden" name="id" value={m.id} />
 
                     <select
                       name="member_grade"
                       aria-label="회원 등급"
                       defaultValue={m.member_grade}
-                      className={INPUT_CLS}
+                      className={`w-full sm:w-auto ${INPUT_CLS}`}
                     >
                       {(Object.keys(MEMBER_GRADE_LABEL) as MemberGrade[]).map((g) => (
                         <option key={g} value={g}>
@@ -203,7 +236,7 @@ export default function AdminMembersDirectory({
                       name="division"
                       aria-label="소속 분과"
                       defaultValue={m.division}
-                      className={INPUT_CLS}
+                      className={`w-full sm:w-auto ${INPUT_CLS}`}
                     >
                       <option value="">분과 미지정</option>
                       {MEMBER_DIVISIONS.map((d) => (
@@ -217,7 +250,7 @@ export default function AdminMembersDirectory({
                       name="specialty"
                       aria-label="자격분야"
                       defaultValue={m.specialty}
-                      className={INPUT_CLS}
+                      className={`w-full sm:w-auto ${INPUT_CLS}`}
                     >
                       <option value="">자격분야 미지정</option>
                       {SPECIALTY_OPTIONS.map((s) => (
@@ -231,7 +264,7 @@ export default function AdminMembersDirectory({
                       name="fee_status"
                       aria-label="연회비 상태"
                       defaultValue={m.fee_status}
-                      className={INPUT_CLS}
+                      className={`w-full sm:w-auto ${INPUT_CLS}`}
                     >
                       {(Object.keys(FEE_STATUS_LABEL) as FeeStatus[]).map((f) => (
                         <option key={f} value={f}>

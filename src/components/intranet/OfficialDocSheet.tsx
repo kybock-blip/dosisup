@@ -121,7 +121,7 @@ export function OfficialDocSheet({
       : '';
 
   return (
-    <article className="print-sheet mx-auto flex min-h-[297mm] w-full max-w-[210mm] flex-col justify-between border border-sol-border bg-white px-8 pt-16 pb-10 text-[#111111] shadow-sm sm:px-14 sm:pt-20 sm:pb-12">
+    <article className="print-sheet mx-auto flex min-h-[297mm] w-full min-w-[640px] max-w-[210mm] flex-col justify-between border border-sol-border bg-white px-8 pt-16 pb-10 text-[#111111] shadow-sm sm:min-w-0 sm:px-14 sm:pt-20 sm:pb-12 print:min-w-0">
       {/* 상단(두문 + 본문) */}
       <div>
         {/* 1. 두문: 슬로건 + 심볼 + 기관명 */}

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase-browser';
+import { notifySignupPendingAction } from '@/app/signup/actions';
 import { MEMBER_DIVISIONS, SPECIALTY_OPTIONS } from '@/lib/events-members';
 
 const INPUT_CLS =
@@ -58,6 +59,17 @@ export default function SignupForm() {
     if (signUpErr) {
       setError(`가입 신청 실패: ${signUpErr.message}`);
       return;
+    }
+
+    try {
+      await notifySignupPendingAction({
+        name: name.trim(),
+        email: email.trim(),
+        division,
+        specialty,
+      });
+    } catch {
+      // 알림 실패가 회원가입 흐름을 막지 않음
     }
 
     if (data.session) {

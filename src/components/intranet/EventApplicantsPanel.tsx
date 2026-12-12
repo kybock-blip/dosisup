@@ -71,7 +71,7 @@ export function EventApplicantsPanel({
         </p>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-sol-border">
-          <table className="w-full border-collapse text-left text-xs">
+          <table className="w-full min-w-[720px] border-collapse text-left text-xs">
             <thead className="border-b border-sol-border bg-sol-recess/80 text-sol-muted">
               <tr>
                 <th className="px-3.5 py-3 font-semibold">성명</th>
@@ -97,12 +97,12 @@ export function EventApplicantsPanel({
                   <td className="px-3.5 py-3 font-mono text-sol-muted tabular-nums">
                     {formatDate(r.created_at)}
                   </td>
-                  <td className="px-3.5 py-3">
+                  <td className="whitespace-nowrap px-3.5 py-3">
                     <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${REG_STATUS_BADGE[r.status]}`}>
                       {REG_STATUS_LABEL[r.status]}
                     </span>
                   </td>
-                  <td className="px-3.5 py-3">
+                  <td className="whitespace-nowrap px-3.5 py-3">
                     <div className="flex gap-1.5">
                       {(['applied', 'confirmed', 'cancelled'] as RegistrationStatus[]).map((st) => (
                         <button

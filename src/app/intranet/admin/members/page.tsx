@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { createAdminClient, createClient, hasAdminEnv } from '@/lib/supabase-server';
+import { createClient, fetchUserEmailMap } from '@/lib/supabase-server';
 import AdminMembersDirectory, { type DirectoryMember } from '@/components/AdminMembersDirectory';
 import type { FullProfile } from '@/lib/events-members';
 
@@ -16,25 +16,10 @@ export default async function AdminMembersDirectoryPage() {
   const { data: me } = await supabase.from('profiles').select('role').eq('id', user.id).single();
   if (me?.role !== 'admin') redirect('/intranet');
 
-  const { data: profileRows } = await supabase
-    .from('profiles')
-    .select('*')
-    .order('created_at', { ascending: false });
-
-  const emailById = new Map<string, string>();
-  if (hasAdminEnv()) {
-    try {
-      const admin = createAdminClient();
-      if (admin) {
-        const { data: userList } = await admin.auth.admin.listUsers({ perPage: 300 });
-        for (const u of userList?.users ?? []) {
-          if (u.email) emailById.set(u.id, u.email);
-        }
-      }
-    } catch {
-      // ignore listUsers error
-    }
-  }
+  const [{ data: profileRows }, emailById] = await Promise.all([
+    supabase.from('profiles').select('*').order('created_at', { ascending: false }),
+    fetchUserEmailMap(300),
+  ]);
 
   const rawRows = (profileRows ?? []) as Array<Partial<FullProfile> & { id: string; name: string }>;
   const membersTableReady =

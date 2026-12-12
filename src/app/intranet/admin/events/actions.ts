@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { requireAdmin } from '@/lib/auth';
 import { isSafeHttpUrl } from '@/lib/boards';
 import type { EventStatusOverride, RegistrationStatus } from '@/lib/events-members';
+import { notifyEventRegistration } from '@/lib/notify';
 
 export type AdminEventResult = { ok: boolean; message: string };
 
@@ -119,12 +120,30 @@ export async function updateRegistrationStatusAction(
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
-  const { error } = await me.supabase
+  const { data: updatedReg, error } = await me.supabase
     .from('event_registrations')
     .update({ status })
-    .eq('id', regId);
+    .eq('id', regId)
+    .select('name, email')
+    .maybeSingle();
 
   if (error) return { ok: false, message: `상태 변경 실패: ${error.message}` };
+
+  if (status === 'confirmed' || status === 'cancelled') {
+    const { data: evRow } = await me.supabase
+      .from('events')
+      .select('title')
+      .eq('id', eventId)
+      .maybeSingle();
+
+    await notifyEventRegistration({
+      action: status,
+      eventTitle: evRow?.title || '교육·행사',
+      applicantName: updatedReg?.name || '신청자',
+      email: updatedReg?.email || undefined,
+      actorName: `${me.name} (${me.position})`,
+    });
+  }
 
   revalidateEvents(eventId);
   return { ok: true, message: '신청 상태를 변경했습니다.' };

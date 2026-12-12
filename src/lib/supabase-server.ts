@@ -38,3 +38,21 @@ export function createAdminClient() {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 }
+
+export async function fetchUserEmailMap(perPage = 300): Promise<Map<string, string>> {
+  const emailById = new Map<string, string>();
+  if (!hasAdminEnv()) return emailById;
+
+  try {
+    const admin = createAdminClient();
+    if (!admin) return emailById;
+    const { data: userList } = await admin.auth.admin.listUsers({ perPage });
+    for (const u of userList?.users ?? []) {
+      if (u.email) emailById.set(u.id, u.email);
+    }
+  } catch {
+    // 서비스 키 미설정·오류 시에도 화면은 정상 표시
+  }
+
+  return emailById;
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, useTransition } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   createMemberAction,
@@ -66,15 +67,26 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
   }
 
   return (
-    <section className="space-y-6 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-      <div>
-        <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-          PERSONNEL &amp; ROLES
-        </p>
-        <h1 className="mt-1 text-xl font-bold text-sol-deep">임직원 계정·직책·권한 관리</h1>
-        <p className="mt-1.5 text-xs text-sol-muted">
-          직책에 &quot;국장&quot;, &quot;이사장&quot;을 입력하면 기안 시 기본 결재선(국장 → 이사장)으로 자동 선택됩니다.
-        </p>
+    <section
+      id="staff-accounts"
+      className="space-y-6 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+            PERSONNEL &amp; ROLES
+          </p>
+          <h1 className="mt-1 text-xl font-bold text-sol-deep">임직원 계정·직책·권한 관리</h1>
+          <p className="mt-1.5 text-xs text-sol-muted">
+            직책에 &quot;국장&quot;, &quot;이사장&quot;을 입력하면 기안 시 기본 결재선(국장 → 이사장)으로 자동 선택됩니다.
+          </p>
+        </div>
+        <Link
+          href="/intranet/admin/members"
+          className="rounded-full border border-sol-forest bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-mint/40"
+        >
+          전체 회원·가입승인·분과 관리 →
+        </Link>
       </div>
 
       {feedback && (
@@ -190,11 +202,17 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
         {members.map((m) => {
           const isSelf = m.id === currentUserId;
           return (
-            <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-              <form action={handleUpdate} className="flex flex-wrap items-center gap-2.5">
+            <div
+              key={m.id}
+              className="flex flex-col gap-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+            >
+              <form
+                action={handleUpdate}
+                className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5"
+              >
                 <input type="hidden" name="id" value={m.id} />
                 {m.email && (
-                  <span className="w-48 truncate font-mono text-xs text-sol-muted" title={m.email}>
+                  <span className="w-full truncate font-mono text-xs text-sol-muted sm:w-48" title={m.email}>
                     {m.email}
                   </span>
                 )}
@@ -203,31 +221,33 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
                   aria-label="이름"
                   required
                   defaultValue={m.name}
-                  className={`w-32 ${FIELD_CLS}`}
+                  className={`w-full sm:w-32 ${FIELD_CLS}`}
                 />
                 <input
                   name="position"
                   aria-label="직책"
                   defaultValue={m.position}
                   placeholder="직책 (담당자/국장/이사장)"
-                  className={`w-40 ${FIELD_CLS}`}
+                  className={`w-full sm:w-40 ${FIELD_CLS}`}
                 />
-                <select
-                  name="role"
-                  aria-label="권한"
-                  defaultValue={m.role}
-                  className={FIELD_CLS}
-                >
-                  <option value="member">일반</option>
-                  <option value="admin">관리자</option>
-                </select>
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
-                >
-                  저장
-                </button>
+                <div className="flex items-center gap-2">
+                  <select
+                    name="role"
+                    aria-label="권한"
+                    defaultValue={m.role}
+                    className={`flex-1 sm:flex-none ${FIELD_CLS}`}
+                  >
+                    <option value="member">일반</option>
+                    <option value="admin">관리자</option>
+                  </select>
+                  <button
+                    type="submit"
+                    disabled={isPending}
+                    className="rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
+                  >
+                    저장
+                  </button>
+                </div>
               </form>
 
               {!isSelf && hasAdminKey && (
@@ -235,7 +255,7 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
                   type="button"
                   disabled={isPending}
                   onClick={() => handleDelete(m)}
-                  className="text-xs font-semibold text-sol-crimson underline-offset-4 hover:underline disabled:opacity-50"
+                  className="self-start text-xs font-semibold text-sol-crimson underline-offset-4 hover:underline disabled:opacity-50 sm:self-center"
                 >
                   계정 삭제
                 </button>

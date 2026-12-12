@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { revalidatePath } from 'next/cache';
 import { requireAdmin } from '@/lib/auth';
-import { createAdminClient, createClient, hasAdminEnv } from '@/lib/supabase-server';
+import { createClient, fetchUserEmailMap, hasAdminEnv } from '@/lib/supabase-server';
 import AdminMemberManager, { type MemberRow } from '@/components/AdminMemberManager';
 import { formatDate, type Profile } from '@/lib/types';
 
@@ -14,31 +14,28 @@ export default async function AdminPage() {
   const { data: me } = await supabase.from('profiles').select('role').eq('id', user!.id).single();
   if (me?.role !== 'admin') redirect('/intranet');
 
-  const [{ data: profiles }, { data: notices }] = await Promise.all([
-    supabase.from('profiles').select('id, name, position, role').order('name'),
+  const [profilesRes, { data: notices }, emailById] = await Promise.all([
+    supabase.from('profiles').select('id, name, position, role, is_staff').order('name'),
     supabase.from('notices').select('id, title, created_at').order('created_at', { ascending: false }),
+    fetchUserEmailMap(200),
   ]);
 
-  const emailById = new Map<string, string>();
-  const hasAdminKey = hasAdminEnv();
-  if (hasAdminKey) {
-    try {
-      const admin = createAdminClient();
-      if (admin) {
-        const { data: userList } = await admin.auth.admin.listUsers({ perPage: 200 });
-        for (const u of userList?.users ?? []) {
-          if (u.email) emailById.set(u.id, u.email);
-        }
-      }
-    } catch {
-      // 잘못된 서비스 키 등으로 조회 실패 시에도 화면은 정상 표시
-    }
+  let profileRows = profilesRes.data as Array<Profile & { is_staff?: boolean }> | null;
+  if (profilesRes.error?.message.includes('is_staff')) {
+    const fallback = await supabase.from('profiles').select('id, name, position, role').order('name');
+    profileRows = fallback.data as Array<Profile & { is_staff?: boolean }> | null;
   }
 
-  const members: MemberRow[] = ((profiles ?? []) as Profile[]).map((p) => ({
-    ...p,
-    email: emailById.get(p.id),
-  }));
+  const hasAdminKey = hasAdminEnv();
+  const members: MemberRow[] = (profileRows ?? [])
+    .filter((p) => p.is_staff !== false || p.role === 'admin')
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      position: p.position,
+      role: p.role,
+      email: emailById.get(p.id),
+    }));
 
   async function addNotice(formData: FormData) {
     'use server';

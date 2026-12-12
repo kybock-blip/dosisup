@@ -19,8 +19,8 @@ export async function recordSubmittedLogAction(docId: string, title: string, doc
       action: 'submitted',
       actorName: `${staff.name} (${staff.position})`,
     });
-  } catch {
-    // 마이그레이션 전이거나 알림 실패 시 기안 흐름에 영향 없음
+  } catch (err) {
+    console.error('[intranet/actions] recordSubmittedLogAction 실패:', err);
   }
 }
 
@@ -49,7 +49,7 @@ export async function notifyApprovalAction(
       actorName: `${staff.name} (${staff.position})`,
       comment: comment?.trim() || undefined,
     });
-  } catch {
-    // 알림 실패 시 결재 흐름에 영향 없음
+  } catch (err) {
+    console.error('[intranet/actions] notifyApprovalAction 실패:', err);
   }
 }

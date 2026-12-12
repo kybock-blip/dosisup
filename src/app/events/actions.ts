@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { requireUser } from '@/lib/auth';
 import { createAdminClient, createClient } from '@/lib/supabase-server';
 import { computeEventStatus, type EventRow } from '@/lib/events-members';
+import { notifyEventRegistration } from '@/lib/notify';
 
 export type EventActionResult = { ok: boolean; message: string };
 
@@ -81,6 +82,14 @@ export async function registerForEventAction(formData: FormData): Promise<EventA
     return { ok: false, message: `접수 처리 실패: ${insertErr.message}` };
   }
 
+  await notifyEventRegistration({
+    action: 'registered',
+    eventTitle: (ev as EventRow).title,
+    applicantName: name,
+    phone,
+    email,
+  });
+
   revalidatePath('/events');
   revalidatePath(`/events/${eventId}`);
   revalidatePath('/mypage');
@@ -92,6 +101,13 @@ export async function cancelMyRegistrationAction(regId: string): Promise<EventAc
   const auth = await requireUser();
   if (!auth) return { ok: false, message: '로그인이 필요합니다.' };
 
+  const { data: regRow } = await auth.supabase
+    .from('event_registrations')
+    .select('name, email, event_id')
+    .eq('id', regId)
+    .eq('user_id', auth.userId)
+    .maybeSingle();
+
   const { error } = await auth.supabase
     .from('event_registrations')
     .update({ status: 'cancelled' })
@@ -100,6 +116,21 @@ export async function cancelMyRegistrationAction(regId: string): Promise<EventAc
 
   if (error) {
     return { ok: false, message: `취소 실패: ${error.message}` };
+  }
+
+  if (regRow?.event_id) {
+    const { data: evRow } = await auth.supabase
+      .from('events')
+      .select('title')
+      .eq('id', regRow.event_id)
+      .maybeSingle();
+
+    await notifyEventRegistration({
+      action: 'cancelled',
+      eventTitle: evRow?.title || '교육·행사',
+      applicantName: regRow.name || auth.name,
+      email: regRow.email || auth.email,
+    });
   }
 
   revalidatePath('/events');
