@@ -12,9 +12,9 @@ import {
 export const dynamic = 'force-dynamic';
 
 function isMyTurn(doc: DocumentRow, userId: string): boolean {
-  if (doc.status !== 'pending') return false;
+  if (doc.status !== 'pending' && doc.status !== 'hold') return false;
   const waiting = (doc.approval_lines ?? [])
-    .filter((l: ApprovalLine) => l.status === 'waiting')
+    .filter((l: ApprovalLine) => l.status === 'waiting' || l.status === 'hold')
     .sort((a, b) => a.step_order - b.step_order);
   return waiting[0]?.approver_id === userId;
 }
@@ -26,25 +26,29 @@ export default async function IntranetDashboard({
 }) {
   const { tab = 'all' } = await searchParams;
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   const userId = user!.id;
 
   const { data } = await supabase
     .from('documents')
     .select(
-      'id, doc_no, type, title, author_id, status, created_at, author:profiles!documents_author_id_fkey(name, position), approval_lines(id, step_order, approver_id, status)'
+      '*, author:profiles!documents_author_id_fkey(name, position), approval_lines(id, step_order, approver_id, status)'
     )
     .order('created_at', { ascending: false })
     .limit(100);
 
   const docs = (data ?? []) as unknown as DocumentRow[];
   const todoCount = docs.filter((d) => isMyTurn(d, userId)).length;
-  const pendingCount = docs.filter((d) => d.status === 'pending').length;
-  const doneCount = docs.filter((d) => d.status !== 'pending').length;
+  const pendingCount = docs.filter((d) => d.status === 'pending' || d.status === 'hold').length;
+  const doneCount = docs.filter((d) => d.status === 'approved' || d.status === 'rejected').length;
 
   const filtered = docs.filter((d) => {
     if (tab === 'todo') return isMyTurn(d, userId);
     if (tab === 'mine') return d.author_id === userId;
+    if (tab === 'revision') return d.status === 'revision' || d.status === 'hold';
+    if (tab === 'ref') return (d.reference_ids ?? []).includes(userId);
     if (tab === 'approved') return d.status === 'approved';
     if (tab === 'rejected') return d.status === 'rejected';
     return true;
@@ -54,6 +58,8 @@ export default async function IntranetDashboard({
     { key: 'all', label: `전체 (${docs.length})` },
     { key: 'todo', label: `내 결재 대기 (${todoCount})` },
     { key: 'mine', label: '내 기안' },
+    { key: 'revision', label: '검토·보류' },
+    { key: 'ref', label: '참조' },
     { key: 'approved', label: '승인 완료' },
     { key: 'rejected', label: '반려' },
   ];
@@ -85,7 +91,7 @@ export default async function IntranetDashboard({
           </p>
         </div>
         <div className="rounded-2xl border border-sol-amber/30 bg-sol-surface p-5">
-          <p className="text-xs font-semibold text-sol-amber">전체 진행중</p>
+          <p className="text-xs font-semibold text-sol-amber">진행중 / 보류</p>
           <p className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold text-sol-amber tabular-nums">
             {pendingCount}
             <span className="ml-1 font-sans text-sm font-normal text-sol-muted">건</span>
@@ -144,7 +150,7 @@ export default async function IntranetDashboard({
                     {doc.doc_no}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5 text-xs font-semibold text-sol-forest">
-                    {DOC_TYPE_LABEL[doc.type]}
+                    {DOC_TYPE_LABEL[doc.type] ?? doc.type}
                   </td>
                   <td className="px-4 py-3.5 font-medium text-sol-deep">
                     <Link
@@ -158,12 +164,19 @@ export default async function IntranetDashboard({
                         결재차례
                       </span>
                     )}
+                    {doc.status === 'revision' && doc.author_id === userId && (
+                      <span className="ml-2 inline-block rounded-full bg-sol-sun-soft px-2 py-0.5 text-[10px] font-bold text-sol-amber">
+                        재상신 필요
+                      </span>
+                    )}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5 text-sol-muted">
                     {doc.author?.name ?? '-'}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5">
-                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STATUS_BADGE[doc.status]}`}>
+                    <span
+                      className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STATUS_BADGE[doc.status]}`}
+                    >
                       {STATUS_LABEL[doc.status]}
                     </span>
                   </td>
