@@ -12,9 +12,14 @@ export default async function IntranetLayout({ children }: { children: React.Rea
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('name, position, role')
+    .select('*')
     .eq('id', user.id)
     .single();
+
+  const p = profile as { name?: string; position?: string; role?: string; is_staff?: boolean } | null;
+  if (p && p.is_staff === false && p.role !== 'admin') {
+    redirect('/mypage');
+  }
 
   async function signOut() {
     'use server';
@@ -67,6 +72,18 @@ export default async function IntranetLayout({ children }: { children: React.Rea
                     className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
                   >
                     게시판 관리
+                  </Link>
+                  <Link
+                    href="/intranet/admin/events"
+                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                  >
+                    교육·행사
+                  </Link>
+                  <Link
+                    href="/intranet/admin/members"
+                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                  >
+                    회원 관리
                   </Link>
                   <Link
                     href="/intranet/admin/site"

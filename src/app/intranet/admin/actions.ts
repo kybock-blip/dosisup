@@ -43,17 +43,32 @@ export async function createMemberAction(formData: FormData): Promise<ActionResu
     email,
     password,
     email_confirm: true,
-    user_metadata: { name, position },
+    user_metadata: { name, position, is_staff: true },
   });
 
   if (error || !data.user) {
     return { ok: false, message: `계정 생성 실패: ${error?.message ?? '알 수 없는 오류'}` };
   }
 
-  const { error: profileErr } = await admin
+  let { error: profileErr } = await admin
     .from('profiles')
-    .update({ name, position, role })
+    .update({
+      name,
+      position,
+      role,
+      is_staff: true,
+      member_grade: 'regular',
+      approved_at: new Date().toISOString(),
+    })
     .eq('id', data.user.id);
+
+  if (profileErr && profileErr.message.includes('is_staff')) {
+    const fallbackRes = await admin
+      .from('profiles')
+      .update({ name, position, role })
+      .eq('id', data.user.id);
+    profileErr = fallbackRes.error;
+  }
 
   if (profileErr) {
     return { ok: false, message: `프로필 동기화 실패: ${profileErr.message}` };

@@ -24,6 +24,20 @@ export default async function MembershipPage() {
           <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
             {membership.pageDesc}
           </p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Link
+              href="/signup"
+              className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+            >
+              온라인 회원가입 신청 →
+            </Link>
+            <Link
+              href="/mypage"
+              className="rounded-full border border-sol-forest bg-sol-surface px-5 py-2 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-recess"
+            >
+              회원 마이페이지
+            </Link>
+          </div>
         </section>
 
         {membership.bannerImageUrl && (

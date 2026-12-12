@@ -25,17 +25,43 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-  if (request.nextUrl.pathname.startsWith('/intranet') && !user) {
+  const pathname = request.nextUrl.pathname;
+
+  if (pathname.startsWith('/mypage') && !user) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
+    url.searchParams.set('next', pathname);
     return NextResponse.redirect(url);
+  }
+
+  if (pathname.startsWith('/intranet')) {
+    if (!user) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/login';
+      return NextResponse.redirect(url);
+    }
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    const p = profile as { is_staff?: boolean; role?: string } | null;
+    if (p && p.is_staff === false && p.role !== 'admin') {
+      const url = request.nextUrl.clone();
+      url.pathname = '/mypage';
+      return NextResponse.redirect(url);
+    }
   }
 
   return response;
 }
 
 export const config = {
-  matcher: ['/intranet/:path*', '/login'],
+  matcher: ['/intranet/:path*', '/mypage/:path*', '/login'],
 };

@@ -63,6 +63,44 @@ export default async function AdminPage() {
 
   return (
     <div className="space-y-8">
+      <section className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-sun-soft/60 via-sol-surface to-sol-recess/80 p-6">
+          <div>
+            <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+              EVENTS &amp; TRAINING
+            </p>
+            <h2 className="mt-1 text-lg font-bold text-sol-deep">교육·행사 접수 관리</h2>
+            <p className="mt-1 text-xs text-sol-muted">
+              교육·행사 공고 등록, 신청자 확정·취소 및 엑셀 호환 CSV 다운로드
+            </p>
+          </div>
+          <Link
+            href="/intranet/admin/events"
+            className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+          >
+            교육·행사 관리 →
+          </Link>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-recess/80 via-sol-surface to-sol-sun-soft/50 p-6">
+          <div>
+            <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+              MEMBERS &amp; DIVISIONS
+            </p>
+            <h2 className="mt-1 text-lg font-bold text-sol-deep">회원·분과·가입승인 관리</h2>
+            <p className="mt-1 text-xs text-sol-muted">
+              가입 신청 승인, 정·준·후원·명예회원 등급, 5대 분과 및 연회비 관리
+            </p>
+          </div>
+          <Link
+            href="/intranet/admin/members"
+            className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+          >
+            회원·분과 관리 →
+          </Link>
+        </div>
+      </section>
+
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-sun-soft/60 via-sol-surface to-sol-recess/80 p-6">
         <div>
           <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">

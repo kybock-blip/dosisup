@@ -18,16 +18,41 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
     const supabase = createClient();
-    const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
-    setLoading(false);
+    const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
 
-    if (authError) {
+    if (authError || !authData.user) {
+      setLoading(false);
       setError('이메일 또는 비밀번호를 확인해주세요.');
       return;
     }
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', authData.user.id)
+      .maybeSingle();
+
+    setLoading(false);
+
+    const p = profile as { is_staff?: boolean; role?: string } | null;
+    const isStaff = p
+      ? p.is_staff === undefined
+        ? true
+        : Boolean(p.is_staff) || p.role === 'admin'
+      : false;
+
     const rawNext = new URLSearchParams(window.location.search).get('next') ?? '';
-    const nextPath = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/intranet';
-    router.push(nextPath);
+    const safeNext = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '';
+
+    if (!isStaff) {
+      const target = safeNext && !safeNext.startsWith('/intranet') ? safeNext : '/mypage';
+      router.push(target);
+    } else {
+      router.push(safeNext || '/intranet');
+    }
     router.refresh();
   }
 
@@ -37,7 +62,7 @@ export default function LoginPage() {
         <div className="border-b border-sol-border pb-5">
           <KufpaLockup variant="color" lang="en" size="sm" />
           <h1 className="sr-only">사단법인 한국도시숲진흥협회 임직원 전자결재 로그인</h1>
-          <p className="mt-3 text-sm text-sol-muted">임직원 전자결재 시스템 로그인</p>
+          <p className="mt-3 text-sm text-sol-muted">회원 · 임직원 포털 로그인</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -83,9 +108,12 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 border-t border-sol-border pt-4 text-center">
-          <Link href="/" className="text-xs font-medium text-sol-muted hover:text-sol-forest hover:underline underline-offset-4">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-sol-border pt-4 text-xs">
+          <Link href="/" className="font-medium text-sol-muted hover:text-sol-forest hover:underline underline-offset-4">
             ← 홈페이지로 돌아가기
+          </Link>
+          <Link href="/signup" className="font-semibold text-sol-forest hover:underline underline-offset-4">
+            일반회원 가입하기 →
           </Link>
         </div>
       </div>

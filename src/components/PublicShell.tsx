@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { KufpaSymbol } from '@/components/KufpaLogo';
-import { getActiveBoards } from '@/lib/boards-server';
+import { getActiveBoards, getViewerContext } from '@/lib/boards-server';
 import { getSiteContent, type CommonContent } from '@/lib/site-content';
 
 const NAV = [
   { href: '/about', label: '협회소개' },
   { href: '/ci', label: 'CI 소개' },
   { href: '/programs', label: '주요사업' },
+  { href: '/events', label: '교육·행사' },
   { href: '/boards', label: '게시판' },
   { href: '/membership', label: '회원안내' },
 ];
@@ -20,11 +21,13 @@ export default async function PublicShell({
   common?: CommonContent;
   children: React.ReactNode;
 }) {
-  const [site, boards] = await Promise.all([
+  const [site, boards, viewer] = await Promise.all([
     common ? Promise.resolve(null) : getSiteContent(),
     getActiveBoards(),
+    getViewerContext(),
   ]);
   const c = common ?? site!.common;
+  const isStaff = Boolean(viewer.userId && (viewer.isStaff || viewer.role === 'admin'));
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -57,13 +60,17 @@ export default async function PublicShell({
           <nav aria-label="주 메뉴" className="flex flex-wrap items-center gap-2 text-sm font-medium">
             {NAV.map((item) => {
               const isActive =
-                item.href === '/boards' ? active?.startsWith('/boards') : active === item.href;
+                item.href === '/boards'
+                  ? active?.startsWith('/boards')
+                  : item.href === '/events'
+                  ? active?.startsWith('/events')
+                  : active === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`rounded-full px-4 py-1.5 transition-all duration-[350ms] ease-[var(--ease-sol)] ${
+                  className={`rounded-full px-3.5 py-1.5 transition-all duration-[350ms] ease-[var(--ease-sol)] ${
                     isActive
                       ? 'bg-sol-recess font-semibold text-sol-deep ring-1 ring-sol-mint'
                       : 'text-sol-muted hover:bg-sol-recess/70 hover:text-sol-deep'
@@ -73,12 +80,50 @@ export default async function PublicShell({
                 </Link>
               );
             })}
-            <Link
-              href="/intranet"
-              className="ml-1 rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep"
-            >
-              임직원 전자결재
-            </Link>
+            {viewer.userId ? (
+              <>
+                <Link
+                  href="/mypage"
+                  aria-current={active === '/mypage' ? 'page' : undefined}
+                  className={`ml-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-[350ms] ease-[var(--ease-sol)] ${
+                    active === '/mypage'
+                      ? 'bg-sol-deep text-sol-surface'
+                      : 'border border-sol-forest bg-sol-recess text-sol-forest hover:bg-sol-mint/50'
+                  }`}
+                >
+                  마이페이지
+                </Link>
+                {isStaff && (
+                  <Link
+                    href="/intranet"
+                    className="rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep"
+                  >
+                    임직원 전자결재
+                  </Link>
+                )}
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="ml-1 rounded-full border border-sol-border bg-sol-surface px-3.5 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest"
+                >
+                  로그인
+                </Link>
+                <Link
+                  href="/signup"
+                  className="rounded-full bg-sol-sun px-3.5 py-1.5 text-xs font-bold text-sol-deep transition-colors hover:bg-[#ffe14a]"
+                >
+                  회원가입
+                </Link>
+                <Link
+                  href="/intranet"
+                  className="rounded-full bg-sol-forest px-3.5 py-1.5 text-xs font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep"
+                >
+                  임직원 전자결재
+                </Link>
+              </>
+            )}
           </nav>
         </div>
       </header>
@@ -122,8 +167,14 @@ export default async function PublicShell({
                 <Link href="/programs" className="hover:text-sol-forest hover:underline underline-offset-4">
                   사업계획
                 </Link>
+                <Link href="/events" className="hover:text-sol-forest hover:underline underline-offset-4">
+                  교육·행사
+                </Link>
                 <Link href="/membership" className="hover:text-sol-forest hover:underline underline-offset-4">
                   회원안내
+                </Link>
+                <Link href="/signup" className="hover:text-sol-forest hover:underline underline-offset-4">
+                  회원가입
                 </Link>
                 {boards
                   .filter((b) => b.read_scope === 'public')
