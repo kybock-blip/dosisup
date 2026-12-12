@@ -99,6 +99,24 @@ export default async function AdminPage() {
             회원·분과 관리 →
           </Link>
         </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-recess/80 via-sol-surface to-sol-sun-soft/50 p-6 sm:col-span-2">
+          <div>
+            <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+              ACCOUNTING &amp; BUDGET
+            </p>
+            <h2 className="mt-1 text-lg font-bold text-sol-deep">법인 회계 · 사업비 집행 요약</h2>
+            <p className="mt-1 text-xs text-sol-muted">
+              연도별 예산 편성과 승인 완료된 지출결의서의 사업 카테고리별 집행액·잔액·집행률 집계
+            </p>
+          </div>
+          <Link
+            href="/intranet/admin/accounting"
+            className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+          >
+            회계·예산 보기 →
+          </Link>
+        </div>
       </section>
 
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-sun-soft/60 via-sol-surface to-sol-recess/80 p-6">
