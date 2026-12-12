@@ -130,7 +130,7 @@ export default async function IntranetLayout({ children }: { children: React.Rea
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8">{children}</main>
+      <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 print:m-0 print:max-w-none print:p-0">{children}</main>
     </div>
   );
 }

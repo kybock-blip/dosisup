@@ -88,6 +88,7 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
 
   // 기안서·공문
   const [recipient, setRecipient] = useState(String(initPayload.recipient ?? ''));
+  const [via, setVia] = useState(String(initPayload.via ?? ''));
   const [enforcedDate, setEnforcedDate] = useState(String(initPayload.enforcedDate ?? ''));
   const [docCategory, setDocCategory] = useState(String(initPayload.docCategory ?? '대외 공문'));
 
@@ -254,7 +255,7 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
       };
     }
     if (type === 'official') {
-      return { recipient, enforcedDate, docCategory, content };
+      return { recipient, via, enforcedDate, docCategory, content };
     }
     if (type === 'leave_trip') {
       return {
@@ -781,7 +782,7 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
       )}
 
       {type === 'official' && (
-        <div className="grid gap-4 border-t border-sol-border pt-6 sm:grid-cols-3">
+        <div className="grid gap-4 border-t border-sol-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label htmlFor="off-recipient" className="block text-xs font-semibold text-sol-muted">
               수신처
@@ -792,7 +793,20 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
               required
               value={recipient}
               onChange={(e) => setRecipient(e.target.value)}
-              placeholder="예: 산림청 도시숲경관과 / 전체 회원"
+              placeholder="예: 광명시장(정원도시과장)"
+              className={INPUT_CLS}
+            />
+          </div>
+          <div>
+            <label htmlFor="off-via" className="block text-xs font-semibold text-sol-muted">
+              경유 (선택)
+            </label>
+            <input
+              id="off-via"
+              type="text"
+              value={via}
+              onChange={(e) => setVia(e.target.value)}
+              placeholder="경유 기관/부서 (선택)"
               className={INPUT_CLS}
             />
           </div>
