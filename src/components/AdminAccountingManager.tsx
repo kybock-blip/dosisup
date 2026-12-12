@@ -9,28 +9,16 @@ import {
   upsertBudgetAction,
   type AccountingResult,
 } from '@/app/intranet/admin/accounting/actions';
-import { buildUtf8BomCsv } from '@/lib/events-members';
 import { formatKRW } from '@/lib/types';
+import {
+  AccountingExpenseDetail,
+  downloadSummaryCsv,
+  type ApprovedExpenseSummary,
+  type BudgetRow,
+  type MergedCategoryRow,
+} from './intranet/AccountingExpenseDetail';
 
-export interface BudgetRow {
-  id: string;
-  fiscal_year: number;
-  category: string;
-  budget_amount: number;
-  note: string;
-  sort_order: number;
-}
-
-export interface ApprovedExpenseSummary {
-  id: string;
-  doc_no: string;
-  title: string;
-  category: string;
-  amount: number;
-  payee: string;
-  payDate: string;
-  authorName: string;
-}
+export type { ApprovedExpenseSummary, BudgetRow };
 
 interface Props {
   selectedYear: number;
@@ -38,16 +26,6 @@ interface Props {
   budgets: BudgetRow[];
   expenses: ApprovedExpenseSummary[];
   budgetsTableReady: boolean;
-}
-
-interface MergedCategoryRow {
-  category: string;
-  budgetRow: BudgetRow | null;
-  budgetAmount: number;
-  spentAmount: number;
-  remaining: number;
-  rate: number;
-  docs: ApprovedExpenseSummary[];
 }
 
 const INPUT_CLS =
@@ -68,7 +46,6 @@ export default function AdminAccountingManager({
   const [feedback, setFeedback] = useState<AccountingResult | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  // 카테고리별 예산 + 승인 지출결의서 합산
   const expensesByCategory = new Map<string, ApprovedExpenseSummary[]>();
   for (const ex of expenses) {
     const list = expensesByCategory.get(ex.category) ?? [];
@@ -84,15 +61,13 @@ export default function AdminAccountingManager({
     const docs = expensesByCategory.get(b.category) ?? [];
     const spentAmount = docs.reduce((s, d) => s + d.amount, 0);
     const budgetAmount = Number(b.budget_amount) || 0;
-    const remaining = budgetAmount - spentAmount;
-    const rate = budgetAmount > 0 ? Math.round((spentAmount / budgetAmount) * 1000) / 10 : 0;
     rows.push({
       category: b.category,
       budgetRow: b,
       budgetAmount,
       spentAmount,
-      remaining,
-      rate,
+      remaining: budgetAmount - spentAmount,
+      rate: budgetAmount > 0 ? Math.round((spentAmount / budgetAmount) * 1000) / 10 : 0,
       docs,
     });
   }
@@ -122,12 +97,15 @@ export default function AdminAccountingManager({
     rows[0] ??
     null;
 
-  function handleSaveRow(formData: FormData) {
+  function runAction(fn: () => Promise<AccountingResult>, onSuccess?: () => void) {
     setFeedback(null);
     startTransition(async () => {
-      const res = await upsertBudgetAction(formData);
+      const res = await fn();
       setFeedback(res);
-      if (res.ok) router.refresh();
+      if (res.ok) {
+        onSuccess?.();
+        router.refresh();
+      }
     });
   }
 
@@ -140,81 +118,19 @@ export default function AdminAccountingManager({
     fd.set('budget_amount', newAmount || '0');
     fd.set('note', newNote.trim());
     fd.set('sort_order', String(budgets.length + 1));
-    setFeedback(null);
-    startTransition(async () => {
-      const res = await upsertBudgetAction(fd);
-      setFeedback(res);
-      if (res.ok) {
+    runAction(
+      () => upsertBudgetAction(fd),
+      () => {
         setNewCategory('');
         setNewAmount('');
         setNewNote('');
-        router.refresh();
-      }
-    });
-  }
-
-  function handleSeedDefaults() {
-    setFeedback(null);
-    startTransition(async () => {
-      const res = await seedYearBudgetsAction(selectedYear);
-      setFeedback(res);
-      if (res.ok) router.refresh();
-    });
+      },
+    );
   }
 
   function handleDelete(id: string, category: string) {
     if (!window.confirm(`"${category}" 예산 항목을 삭제하시겠습니까?`)) return;
-    setFeedback(null);
-    startTransition(async () => {
-      const res = await deleteBudgetAction(id);
-      setFeedback(res);
-      if (res.ok) router.refresh();
-    });
-  }
-
-  function downloadSummaryCsv() {
-    const csv = buildUtf8BomCsv(
-      ['회계연도', '사업 카테고리', '편성 예산(원)', '승인 집행액(원)', '잔액(원)', '집행률(%)', '집행 건수', '비고'],
-      rows.map((r) => [
-        selectedYear,
-        r.category,
-        r.budgetAmount,
-        r.spentAmount,
-        r.remaining,
-        r.rate,
-        r.docs.length,
-        r.budgetRow?.note ?? '',
-      ])
-    );
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `KUFPA_${selectedYear}_예산집행요약.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function downloadCategoryDocsCsv(row: MergedCategoryRow) {
-    const csv = buildUtf8BomCsv(
-      ['문서번호', '사업 카테고리', '제목', '기안자', '지급처', '집행일', '금액(원)'],
-      row.docs.map((d) => [
-        d.doc_no,
-        d.category,
-        d.title,
-        d.authorName,
-        d.payee,
-        d.payDate,
-        d.amount,
-      ])
-    );
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `KUFPA_${selectedYear}_${row.category.replace(/[^\w가-힣-]+/g, '_')}_지출내역.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    runAction(() => deleteBudgetAction(id));
   }
 
   return (
@@ -252,7 +168,7 @@ export default function AdminAccountingManager({
           <button
             type="button"
             disabled={isPending || !budgetsTableReady}
-            onClick={handleSeedDefaults}
+            onClick={() => runAction(() => seedYearBudgetsAction(selectedYear))}
             className="rounded-full border border-sol-forest bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-forest hover:bg-sol-recess disabled:opacity-50"
           >
             기본 8개 항목 생성
@@ -260,7 +176,7 @@ export default function AdminAccountingManager({
           <button
             type="button"
             disabled={rows.length === 0}
-            onClick={downloadSummaryCsv}
+            onClick={() => downloadSummaryCsv(selectedYear, rows)}
             className="rounded-full border border-sol-border bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-deep hover:border-sol-forest disabled:opacity-40"
           >
             집행 요약 CSV ↓
@@ -323,13 +239,11 @@ export default function AdminAccountingManager({
 
       {/* 카테고리별 예산 · 집행 표 */}
       <section className="space-y-4 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-bold text-sol-deep">사업 카테고리별 예산·집행 현황</h2>
-            <p className="mt-0.5 text-xs text-sol-muted">
-              카테고리를 클릭하면 아래에서 해당 항목의 승인 완료 지출결의서 상세 내역을 확인할 수 있습니다.
-            </p>
-          </div>
+        <div>
+          <h2 className="text-lg font-bold text-sol-deep">사업 카테고리별 예산·집행 현황</h2>
+          <p className="mt-0.5 text-xs text-sol-muted">
+            카테고리를 클릭하면 아래에서 해당 항목의 승인 완료 지출결의서 상세 내역을 확인할 수 있습니다.
+          </p>
         </div>
 
         <div className="overflow-x-auto rounded-2xl border border-sol-border">
@@ -362,10 +276,10 @@ export default function AdminAccountingManager({
                         {r.category}
                       </button>
                     </td>
-                    <td className="px-3.5 py-3" colSpan={1}>
+                    <td className="px-3.5 py-3">
                       <form
                         id={`budget-form-${r.category}`}
-                        action={handleSaveRow}
+                        action={(fd) => runAction(() => upsertBudgetAction(fd))}
                         className="flex items-center gap-1.5"
                       >
                         <input type="hidden" name="fiscal_year" value={selectedYear} />
@@ -499,78 +413,8 @@ export default function AdminAccountingManager({
         </form>
       </section>
 
-      {/* 선택 카테고리 승인 지출결의서 상세 내역 */}
       {activeCategoryRow && (
-        <section className="space-y-4 rounded-3xl border border-sol-mint bg-sol-surface p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-                APPROVED EXPENSES DETAIL
-              </p>
-              <h2 className="mt-1 text-lg font-bold text-sol-deep">
-                {activeCategoryRow.category} · 승인 지출결의서 내역 ({activeCategoryRow.docs.length}건)
-              </h2>
-            </div>
-            <button
-              type="button"
-              disabled={activeCategoryRow.docs.length === 0}
-              onClick={() => downloadCategoryDocsCsv(activeCategoryRow)}
-              className="rounded-full border border-sol-forest bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-forest hover:bg-sol-mint/40 disabled:opacity-40"
-            >
-              선택 항목 CSV 다운로드 ↓
-            </button>
-          </div>
-
-          {activeCategoryRow.docs.length === 0 ? (
-            <p className="rounded-2xl border border-sol-border bg-sol-bg p-6 text-sm text-sol-muted">
-              {selectedYear}년도에 승인 완료된 지출결의서가 없습니다.
-            </p>
-          ) : (
-            <div className="overflow-x-auto rounded-2xl border border-sol-border">
-              <table className="w-full border-collapse text-left text-xs">
-                <thead className="border-b border-sol-border bg-sol-recess/80 text-sol-muted">
-                  <tr>
-                    <th className="px-3.5 py-3 font-semibold">문서번호</th>
-                    <th className="px-3.5 py-3 font-semibold">제목</th>
-                    <th className="px-3.5 py-3 font-semibold">기안자</th>
-                    <th className="px-3.5 py-3 font-semibold">지급처</th>
-                    <th className="px-3.5 py-3 font-semibold">집행일</th>
-                    <th className="px-3.5 py-3 text-right font-semibold">금액</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-sol-border/70">
-                  {activeCategoryRow.docs.map((d) => (
-                    <tr key={d.id} className="hover:bg-sol-bg/60">
-                      <td className="whitespace-nowrap px-3.5 py-3 font-mono text-sol-muted tabular-nums">
-                        {d.doc_no}
-                      </td>
-                      <td className="px-3.5 py-3 font-semibold text-sol-deep">
-                        <Link
-                          href={`/intranet/docs/${d.id}`}
-                          className="underline-offset-4 hover:text-sol-forest hover:underline"
-                        >
-                          {d.title}
-                        </Link>
-                      </td>
-                      <td className="whitespace-nowrap px-3.5 py-3 text-sol-muted">
-                        {d.authorName}
-                      </td>
-                      <td className="whitespace-nowrap px-3.5 py-3 text-sol-deep">
-                        {d.payee || '-'}
-                      </td>
-                      <td className="whitespace-nowrap px-3.5 py-3 font-mono text-sol-muted tabular-nums">
-                        {d.payDate}
-                      </td>
-                      <td className="whitespace-nowrap px-3.5 py-3 text-right font-mono font-semibold text-sol-forest tabular-nums">
-                        {formatKRW(d.amount)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
+        <AccountingExpenseDetail selectedYear={selectedYear} row={activeCategoryRow} />
       )}
     </div>
   );
