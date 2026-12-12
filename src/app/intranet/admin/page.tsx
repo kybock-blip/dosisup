@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import { revalidatePath } from 'next/cache';
 import { createAdminClient, createClient, hasAdminEnv } from '@/lib/supabase-server';
 import AdminMemberManager, { type MemberRow } from '@/components/AdminMemberManager';
@@ -62,6 +63,24 @@ export default async function AdminPage() {
 
   return (
     <div className="space-y-8">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-recess/80 via-sol-surface to-sol-sun-soft/50 p-6">
+        <div>
+          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+            SITE CMS
+          </p>
+          <h2 className="mt-1 text-lg font-bold text-sol-deep">홈페이지 내용·이미지 편집</h2>
+          <p className="mt-1 text-xs text-sol-muted">
+            메인 화면, 협회소개, 주요사업, 회원 안내 및 공통 푸터의 문구와 이미지를 직접 수정할 수 있습니다.
+          </p>
+        </div>
+        <Link
+          href="/intranet/admin/site"
+          className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+        >
+          홈페이지 내용·이미지 편집 →
+        </Link>
+      </section>
+
       <AdminMemberManager
         members={members}
         currentUserId={user!.id}

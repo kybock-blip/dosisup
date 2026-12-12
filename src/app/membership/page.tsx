@@ -1,4 +1,5 @@
 import PublicShell from '@/components/PublicShell';
+import { getSiteContent } from '@/lib/site-content';
 import { createClient, hasSupabaseEnv } from '@/lib/supabase-server';
 import { formatDate } from '@/lib/types';
 
@@ -12,9 +13,8 @@ interface NoticeItem {
 }
 
 export default async function MembershipPage() {
-  let notices: NoticeItem[] = [];
-
-  if (hasSupabaseEnv()) {
+  const noticesPromise: Promise<NoticeItem[]> = (async () => {
+    if (!hasSupabaseEnv()) return [];
     try {
       const supabase = await createClient();
       const { data } = await supabase
@@ -23,14 +23,17 @@ export default async function MembershipPage() {
         .eq('is_public', true)
         .order('created_at', { ascending: false })
         .limit(30);
-      notices = data ?? [];
+      return data ?? [];
     } catch {
-      // ignore
+      return [];
     }
-  }
+  })();
+
+  const [site, notices] = await Promise.all([getSiteContent(), noticesPromise]);
+  const { common, membership } = site;
 
   return (
-    <PublicShell active="/membership">
+    <PublicShell active="/membership" common={common}>
       <main className="mx-auto max-w-6xl space-y-14 px-5 pt-8 sm:px-8 sm:pt-10">
         <section className="relative overflow-hidden rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-10">
           <div className="inline-flex items-center gap-2 rounded-full bg-sol-surface px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-sol-forest ring-1 ring-sol-border">
@@ -41,9 +44,25 @@ export default async function MembershipPage() {
             회원 안내 및 공지사항
           </h1>
           <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
-            산림 분야 전문가와 시민의 참여를 통해 건강한 도시숲 생태계를 함께 만들어갑니다.
+            {membership.pageDesc}
           </p>
         </section>
+
+        {membership.bannerImageUrl && (
+          <figure className="overflow-hidden rounded-3xl border border-sol-border bg-sol-surface">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={membership.bannerImageUrl}
+              alt={membership.bannerCaption || '회원 안내 대표 이미지'}
+              className="h-64 w-full object-cover sm:h-80"
+            />
+            {membership.bannerCaption && (
+              <figcaption className="border-t border-sol-border px-6 py-3 text-xs text-sol-muted">
+                {membership.bannerCaption}
+              </figcaption>
+            )}
+          </figure>
+        )}
 
         {/* 회원 가입 안내 */}
         <section className="grid gap-6 md:grid-cols-2">
@@ -53,33 +72,17 @@ export default async function MembershipPage() {
             </p>
             <h2 className="mt-1 text-xl font-bold text-sol-deep">회원 구분 및 자격</h2>
             <p className="mt-2.5 text-sm leading-relaxed text-sol-muted">
-              정관 제5조·제6조에 따라 협회의 목적에 찬동하는 개인 및 단체를 4종으로 구분합니다.
+              {membership.eligibilityDesc}
             </p>
             <ul className="mt-5 space-y-2.5 text-sm text-sol-deep/90">
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-forest" />
-                <span>
-                  <strong className="font-semibold text-sol-deep">정회원</strong>: 전문정회원(나무의사·수목치료기술자·숲해설가·유아숲지도사·산림치유지도사 및 관련 전문가)과 일반정회원(협회 목적에 찬성하는 개인·단체)
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-forest" />
-                <span>
-                  <strong className="font-semibold text-sol-deep">준회원</strong>: 협회의 목적에 찬성하고 사업에 참여하고자 하는 개인·단체 (이사회 인정)
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-forest" />
-                <span>
-                  <strong className="font-semibold text-sol-deep">특별회원</strong>: 협회 발전을 위해 재정적·기술적·행정적으로 협력하거나 후원하는 개인·단체 (이사회 인정)
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-forest" />
-                <span>
-                  <strong className="font-semibold text-sol-deep">명예회원</strong>: 도시숲·산림환경·수목관리·산림교육 또는 협회 발전에 현저한 공로가 있어 이사회 의결로 추대된 자
-                </span>
-              </li>
+              {membership.memberTypes.map((m, i) => (
+                <li key={i} className="flex items-start gap-2.5">
+                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-forest" />
+                  <span>
+                    <strong className="font-semibold text-sol-deep">{m.name}</strong>: {m.desc}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -89,29 +92,23 @@ export default async function MembershipPage() {
             </p>
             <h2 className="mt-1 text-xl font-bold text-sol-deep">회원 활동 및 투명 운영</h2>
             <ul className="mt-5 space-y-2.5 text-sm text-sol-deep/90">
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-sun" />
-                <span>분야별 전문 분과(수목관리·도시숲·산림교육) 참여 및 정기 교류</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-sun" />
-                <span>전문인력 역량강화 세미나, 워크숍, 현장 조사·교육 프로그램 참여</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-sun" />
-                <span>총회 의결권·선거권 및 피선거권 행사 (정회원 한정, 정관 제8·10·25조)</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-sun" />
-                <span>협회 발간 연구·교육자료 공유 및 운영 건의·정보 열람</span>
-              </li>
+              {membership.activities.map((a, i) => (
+                <li key={i} className="flex items-start gap-2.5">
+                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sol-sun" />
+                  <span>{a}</span>
+                </li>
+              ))}
             </ul>
-            <p className="mt-5 rounded-2xl border border-sol-border bg-sol-bg px-4 py-3 text-xs leading-relaxed text-sol-deep">
-              가입 절차 및 문의: 가입신청서 제출 후 이사회 승인을 거쳐 확정됩니다(정관 제9조). 상세 신청 양식과 공식 연락처는 법인 설립 허가 완료 후 공지사항을 통해 안내합니다.
-            </p>
-            <p className="mt-3 rounded-2xl border border-sol-amber/25 bg-sol-sun-soft px-4 py-3 text-xs leading-relaxed text-sol-deep">
-              회비 및 후원금은 전액 협회 목적사업에 사용되며 총회·감사를 통해 투명하게 공개됩니다.
-            </p>
+            {membership.joinProcessNote && (
+              <p className="mt-5 rounded-2xl border border-sol-border bg-sol-bg px-4 py-3 text-xs leading-relaxed text-sol-deep">
+                {membership.joinProcessNote}
+              </p>
+            )}
+            {membership.transparencyNote && (
+              <p className="mt-3 rounded-2xl border border-sol-amber/25 bg-sol-sun-soft px-4 py-3 text-xs leading-relaxed text-sol-deep">
+                {membership.transparencyNote}
+              </p>
+            )}
           </div>
         </section>
 

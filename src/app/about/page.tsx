@@ -1,24 +1,13 @@
 import PublicShell from '@/components/PublicShell';
+import { getSiteContent } from '@/lib/site-content';
 
-const ORG_UNITS = [
-  { name: '총회', members: '정회원 (창립 50명 예정)', role: '정관 변경·임원 선출·사업계획·예산·결산 등 최고 의결기구 (회장 의장)' },
-  { name: '이사회', members: '회장·이사장·부회장·이사 (5~15명)', role: '업무 집행·사업계획·예산안 편성·회원 승인 등 최고 집행기관 (이사장 의장)' },
-  { name: '감사', members: '감사 (2명 이내)', role: '법인 회계 및 업무 전반 감사, 총회 보고' },
-  { name: '사무국', members: '사무국장·직원 (채용 예정)', role: '이사장 지휘·감독 아래 행정·회계·회원관리 및 사업 실무 운영' },
-  { name: '위원회', members: '상설·특별위원회 (8개 분야 등)', role: '교육홍보·학술연구·도시숲등정책·수목관리·산림교육·인력양성·국제협력·윤리 분야 자문 및 사업 수행' },
-];
+export const dynamic = 'force-dynamic';
 
-const EXPECTED_EFFECTS = [
-  '산림 전문가 네트워크 구축과 역량 강화를 통한 수목·산림 관리기술 발전',
-  '산림교육과 시민참여 프로그램 활성화로 국민의 산림복지 증진',
-  '도시숲·생활권 수목의 체계적 보전·관리를 통한 쾌적하고 안전한 생활환경 조성',
-  '연구·정책개발 및 민관 협력 확대로 국가·지자체 산림정책의 효율적 추진 지원',
-  '기후변화 대응과 탄소중립 실현을 위한 도시숲의 공익적 기능 확대',
-];
+export default async function AboutPage() {
+  const { common, about } = await getSiteContent();
 
-export default function AboutPage() {
   return (
-    <PublicShell active="/about">
+    <PublicShell active="/about" common={common}>
       <main className="mx-auto max-w-6xl space-y-14 px-5 pt-8 sm:px-8 sm:pt-10">
         {/* Solarpunk 페이지 헤더 */}
         <section className="relative overflow-hidden rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-10">
@@ -30,9 +19,25 @@ export default function AboutPage() {
             협회소개
           </h1>
           <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
-            사단법인 한국도시숲진흥협회의 설립취지, 조직 구성 및 정관 핵심 내용을 안내합니다.
+            {about.pageDesc}
           </p>
         </section>
+
+        {about.bannerImageUrl && (
+          <figure className="overflow-hidden rounded-3xl border border-sol-border bg-sol-surface">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={about.bannerImageUrl}
+              alt={about.bannerCaption || '협회 소개 대표 이미지'}
+              className="h-64 w-full object-cover sm:h-80"
+            />
+            {about.bannerCaption && (
+              <figcaption className="border-t border-sol-border px-6 py-3 text-xs text-sol-muted">
+                {about.bannerCaption}
+              </figcaption>
+            )}
+          </figure>
+        )}
 
         {/* 설립취지 및 기대효과 */}
         <section className="grid gap-6 lg:grid-cols-12">
@@ -42,18 +47,9 @@ export default function AboutPage() {
             </p>
             <h2 className="mt-1.5 text-2xl font-bold text-sol-deep">설립 취지 및 목적</h2>
             <div className="mt-5 space-y-4 text-[15px] leading-[1.85] text-sol-deep/90">
-              <p>
-                기후변화와 탄소중립이라는 시대적 과제 속에서 도시숲·생활숲·가로수 등 생활권
-                산림자원은 탄소흡수원, 미세먼지 저감, 생물다양성 보전, 시민 건강 증진의 핵심
-                기반으로 중요성이 날로 커지고 있습니다.
-              </p>
-              <p>
-                사단법인 한국도시숲진흥협회는 <strong className="font-semibold text-sol-forest">나무의사,
-                수목치료기술자, 숲해설가, 산림치유지도사, 유아숲지도사</strong> 등 산림 분야
-                전문가들이 자발적으로 참여해 전문역량을 결집하고, 「도시숲 등의 조성 및 관리에
-                관한 법률」에 따른 도시숲의 보전·관리, 전문인력 육성, 산림환경교육, 학술연구 및
-                공공협력 사업을 수행하기 위해 설립을 추진 중인 비영리 사단법인입니다.
-              </p>
+              {about.purposeParagraphs.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
             </div>
           </div>
 
@@ -62,7 +58,7 @@ export default function AboutPage() {
               5대 기대 효과
             </h3>
             <ol className="mt-4 space-y-3 text-sm">
-              {EXPECTED_EFFECTS.map((item, i) => (
+              {about.expectedEffects.map((item, i) => (
                 <li
                   key={i}
                   className="flex gap-3 rounded-2xl border border-sol-border/70 bg-sol-surface/90 p-3.5"
@@ -84,9 +80,7 @@ export default function AboutPage() {
               GOVERNANCE STRUCTURE
             </p>
             <h2 className="mt-1 text-2xl font-bold text-sol-deep">법인 조직 및 기구</h2>
-            <p className="mt-1 text-sm text-sol-muted">
-              총회와 이사회를 중심으로 민주적이고 투명한 의사결정 체계를 운영합니다.
-            </p>
+            <p className="mt-1 text-sm text-sol-muted">{about.orgSubtitle}</p>
           </div>
 
           <div className="rounded-3xl border border-sol-border bg-sol-surface p-7 sm:p-8">
@@ -125,7 +119,7 @@ export default function AboutPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-sol-border/70">
-                {ORG_UNITS.map((u) => (
+                {about.orgUnits.map((u) => (
                   <tr key={u.name} className="hover:bg-sol-bg/70">
                     <td className="whitespace-nowrap px-5 py-3.5 font-bold text-sol-forest">
                       {u.name}
@@ -149,7 +143,7 @@ export default function AboutPage() {
             <dl className="mt-5 divide-y divide-sol-border text-sm">
               <div className="py-3.5 first:pt-0">
                 <dt className="text-xs font-bold text-sol-forest">제1조 (명칭)</dt>
-                <dd className="mt-1 text-sol-deep">사단법인 한국도시숲진흥협회</dd>
+                <dd className="mt-1 text-sol-deep">{common.orgName}</dd>
               </div>
               <div className="py-3.5">
                 <dt className="text-xs font-bold text-sol-forest">제3조 (주사무소 및 지부)</dt>
@@ -183,15 +177,11 @@ export default function AboutPage() {
             <dl className="mt-5 divide-y divide-sol-border text-sm">
               <div className="py-3.5 first:pt-0">
                 <dt className="text-xs font-bold text-sol-forest">예정 소재지</dt>
-                <dd className="mt-1 leading-relaxed text-sol-muted">
-                  경기도 수원시 (설립 허가 완료 후 상세 도로명주소 공지)
-                </dd>
+                <dd className="mt-1 leading-relaxed text-sol-muted">{about.hqAddress}</dd>
               </div>
               <div className="py-3.5 last:pb-0">
                 <dt className="text-xs font-bold text-sol-forest">협력 기관</dt>
-                <dd className="mt-1 leading-relaxed text-sol-muted">
-                  산림청, 지방자치단체, 공공기관, 학교, 연구기관 및 산림 관련 민간단체
-                </dd>
+                <dd className="mt-1 leading-relaxed text-sol-muted">{about.hqPartners}</dd>
               </div>
             </dl>
           </div>

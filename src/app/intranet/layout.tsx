@@ -55,12 +55,20 @@ export default async function IntranetLayout({ children }: { children: React.Rea
                 + 기안 작성
               </Link>
               {profile?.role === 'admin' && (
-                <Link
-                  href="/intranet/admin"
-                  className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
-                >
-                  관리
-                </Link>
+                <>
+                  <Link
+                    href="/intranet/admin"
+                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                  >
+                    관리
+                  </Link>
+                  <Link
+                    href="/intranet/admin/site"
+                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                  >
+                    홈페이지 편집
+                  </Link>
+                </>
               )}
               <Link
                 href="/"

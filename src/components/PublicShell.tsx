@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { KufpaSymbol } from '@/components/KufpaLogo';
+import { getSiteContent, type CommonContent } from '@/lib/site-content';
 
 const NAV = [
   { href: '/about', label: '협회소개' },
@@ -8,13 +9,17 @@ const NAV = [
   { href: '/membership', label: '회원·공지' },
 ];
 
-export default function PublicShell({
+export default async function PublicShell({
   active,
+  common,
   children,
 }: {
   active?: string;
+  common?: CommonContent;
   children: React.ReactNode;
 }) {
+  const c = common ?? (await getSiteContent()).common;
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -35,10 +40,10 @@ export default function PublicShell({
             </span>
             <div>
               <div className="text-[15px] font-bold tracking-tight text-sol-deep">
-                사단법인 한국도시숲진흥협회
+                {c.orgName}
               </div>
               <div className="font-[family-name:var(--font-display)] text-[11px] font-medium tracking-wide text-sol-muted">
-                Korea Urban Forest Promotion Association
+                {c.orgNameEn}
               </div>
             </div>
           </Link>
@@ -81,24 +86,22 @@ export default function PublicShell({
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
                 KUFPA · Sustainable Urban Forest Network
               </div>
-              <p className="text-base font-bold text-sol-deep">사단법인 한국도시숲진흥협회</p>
+              <p className="text-base font-bold text-sol-deep">{c.orgName}</p>
               <dl className="space-y-1 text-xs leading-relaxed">
                 <div className="flex flex-wrap gap-x-2">
                   <dt className="font-semibold text-sol-forest">주사무소</dt>
-                  <dd>경기도 수원시 (법인 설립 허가 후 상세 도로명주소 공지)</dd>
+                  <dd>{c.officeAddress}</dd>
                 </div>
                 <div className="flex flex-wrap gap-x-2">
                   <dt className="font-semibold text-sol-forest">설립 근거</dt>
-                  <dd>「민법」 제32조에 따른 비영리 사단법인 (산림청 소관)</dd>
+                  <dd>{c.legalBasis}</dd>
                 </div>
                 <div className="flex flex-wrap gap-x-2">
                   <dt className="font-semibold text-sol-forest">관련 법령</dt>
-                  <dd>「도시숲 등의 조성 및 관리에 관한 법률」</dd>
+                  <dd>{c.relatedLaw}</dd>
                 </div>
               </dl>
-              <p className="pt-1 text-[11px] text-sol-muted/90">
-                본 협회의 수입과 잉여금은 회원에게 배분하지 않고 전액 목적사업과 공익활동에 사용됩니다.
-              </p>
+              <p className="pt-1 text-[11px] text-sol-muted/90">{c.footerNote}</p>
             </div>
 
             <div className="flex flex-col justify-between gap-6 border-t border-sol-border pt-6 sm:col-span-5 sm:items-end sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8">
@@ -119,9 +122,7 @@ export default function PublicShell({
                   전자결재
                 </Link>
               </div>
-              <p className="font-mono text-[11px] text-sol-muted">
-                © {new Date().getFullYear()} KUFPA (설립 추진 중). All rights reserved.
-              </p>
+              <p className="font-mono text-[11px] text-sol-muted">{c.copyright}</p>
             </div>
           </div>
         </div>
