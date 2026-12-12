@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { requireUser } from '@/lib/auth';
 import { createAdminClient, createClient } from '@/lib/supabase-server';
 import { computeEventStatus, type EventRow } from '@/lib/events-members';
 
@@ -13,7 +14,11 @@ export async function registerForEventAction(formData: FormData): Promise<EventA
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
   const specialty = String(formData.get('specialty') ?? '').trim();
   const note = String(formData.get('note') ?? '').trim();
+  const privacyAgreed = formData.get('privacy_agreed') === 'true';
 
+  if (!privacyAgreed) {
+    return { ok: false, message: '개인정보 수집 및 이용에 동의해 주세요.' };
+  }
   if (!eventId) return { ok: false, message: '행사 정보가 올바르지 않습니다.' };
   if (!name) return { ok: false, message: '성명을 입력해주세요.' };
   if (!phone) return { ok: false, message: '연락처를 입력해주세요.' };
@@ -24,9 +29,7 @@ export async function registerForEventAction(formData: FormData): Promise<EventA
     data: { user },
   } = await supabase.auth.getUser();
 
-  const reader = createAdminClient() ?? supabase;
-
-  const { data: ev, error: evErr } = await reader
+  const { data: ev, error: evErr } = await supabase
     .from('events')
     .select('*')
     .eq('id', eventId)
@@ -36,7 +39,7 @@ export async function registerForEventAction(formData: FormData): Promise<EventA
     return { ok: false, message: '해당 교육·행사를 찾을 수 없습니다.' };
   }
 
-  const { data: counts } = await reader.rpc('get_event_counts');
+  const { data: counts } = await supabase.rpc('get_event_counts');
   const activeCount =
     ((counts as { event_id: string; active_count: number }[] | null) ?? []).find(
       (c) => c.event_id === eventId
@@ -47,8 +50,10 @@ export async function registerForEventAction(formData: FormData): Promise<EventA
     return { ok: false, message: `현재 접수할 수 없는 상태입니다. (${statusInfo.label})` };
   }
 
-  if (createAdminClient()) {
-    const { data: dup } = await reader
+  // 비로그인 신청자도 동일 이메일 중복 신청을 차단할 수 있도록 최소 조회(id 1건)에만 service_role 사용
+  const admin = createAdminClient();
+  if (admin) {
+    const { data: dup } = await admin
       .from('event_registrations')
       .select('id')
       .eq('event_id', eventId)
@@ -84,18 +89,14 @@ export async function registerForEventAction(formData: FormData): Promise<EventA
 }
 
 export async function cancelMyRegistrationAction(regId: string): Promise<EventActionResult> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const auth = await requireUser();
+  if (!auth) return { ok: false, message: '로그인이 필요합니다.' };
 
-  if (!user) return { ok: false, message: '로그인이 필요합니다.' };
-
-  const { error } = await supabase
+  const { error } = await auth.supabase
     .from('event_registrations')
     .update({ status: 'cancelled' })
     .eq('id', regId)
-    .eq('user_id', user.id);
+    .eq('user_id', auth.userId);
 
   if (error) {
     return { ok: false, message: `취소 실패: ${error.message}` };

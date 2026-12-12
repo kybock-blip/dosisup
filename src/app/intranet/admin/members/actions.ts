@@ -1,23 +1,14 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createAdminClient, createClient } from '@/lib/supabase-server';
+import { requireAdmin } from '@/lib/auth';
 import type { FeeStatus, MemberGrade } from '@/lib/events-members';
 
 export type MemberDirResult = { ok: boolean; message: string };
 
-async function requireAdmin(): Promise<{ userId: string } | null> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-  const { data: me } = await supabase.from('profiles').select('role').eq('id', user.id).single();
-  return me?.role === 'admin' ? { userId: user.id } : null;
-}
-
 export async function updateDirectoryMemberAction(formData: FormData): Promise<MemberDirResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
@@ -40,7 +31,6 @@ export async function updateDirectoryMemberAction(formData: FormData): Promise<M
 
   if (!id) return { ok: false, message: '대상 회원 ID가 없습니다.' };
 
-  const client = createAdminClient() ?? (await createClient());
   const updateData: Record<string, unknown> = {
     member_grade,
     division,
@@ -52,7 +42,7 @@ export async function updateDirectoryMemberAction(formData: FormData): Promise<M
     updateData.approved_at = new Date().toISOString();
   }
 
-  const { error } = await client.from('profiles').update(updateData).eq('id', id);
+  const { error } = await me.supabase.from('profiles').update(updateData).eq('id', id);
   if (error) {
     if (error.message.includes('member_grade') || error.message.includes('is_staff')) {
       return {
@@ -72,12 +62,12 @@ export async function approvePendingMemberAction(
   id: string,
   grade: MemberGrade = 'regular'
 ): Promise<MemberDirResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client
+  const { error } = await me.supabase
     .from('profiles')
     .update({
       member_grade: grade,

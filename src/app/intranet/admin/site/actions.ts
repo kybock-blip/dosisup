@@ -1,29 +1,13 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createAdminClient, createClient } from '@/lib/supabase-server';
+import { requireAdmin } from '@/lib/auth';
 import type { SiteContent, SiteSectionKey } from '@/lib/site-content';
 
 export type CmsActionResult = { ok: boolean; message: string };
 export type UploadImageResult = { ok: boolean; url?: string; message: string };
 
 const PUBLIC_PATHS = ['/', '/about', '/programs', '/membership', '/ci', '/intranet/admin/site'];
-
-async function requireAdmin(): Promise<{ userId: string } | null> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-
-  const { data: me } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .single();
-
-  return me?.role === 'admin' ? { userId: user.id } : null;
-}
 
 function revalidateAllPublic() {
   for (const p of PUBLIC_PATHS) revalidatePath(p);
@@ -36,8 +20,7 @@ export async function saveSiteSectionAction<K extends SiteSectionKey>(
   const me = await requireAdmin();
   if (!me) return { ok: false, message: '관리자 권한이 필요합니다.' };
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('site_contents').upsert(
+  const { error } = await me.supabase.from('site_contents').upsert(
     {
       section,
       data,
@@ -66,8 +49,7 @@ export async function resetSiteSectionAction(section: SiteSectionKey): Promise<C
   const me = await requireAdmin();
   if (!me) return { ok: false, message: '관리자 권한이 필요합니다.' };
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('site_contents').delete().eq('section', section);
+  const { error } = await me.supabase.from('site_contents').delete().eq('section', section);
 
   if (error) {
     if (error.message.includes('site_contents')) {
@@ -105,10 +87,9 @@ export async function uploadSiteImageAction(formData: FormData): Promise<UploadI
   const ext = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'].includes(rawExt) ? rawExt : 'png';
   const path = `${slot}/${Date.now()}.${ext}`;
 
-  const client = createAdminClient() ?? (await createClient());
   const bytes = Buffer.from(await file.arrayBuffer());
 
-  const { error } = await client.storage.from('site-assets').upload(path, bytes, {
+  const { error } = await me.supabase.storage.from('site-assets').upload(path, bytes, {
     contentType: file.type,
     upsert: true,
   });
@@ -120,7 +101,7 @@ export async function uploadSiteImageAction(formData: FormData): Promise<UploadI
     };
   }
 
-  const { data } = client.storage.from('site-assets').getPublicUrl(path);
+  const { data } = me.supabase.storage.from('site-assets').getPublicUrl(path);
   return {
     ok: true,
     url: data.publicUrl,

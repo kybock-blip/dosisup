@@ -1,20 +1,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createAdminClient, createClient } from '@/lib/supabase-server';
+import { requireAdmin } from '@/lib/auth';
 import { BUDGET_CATEGORIES } from '@/lib/types';
 
 export type AccountingResult = { ok: boolean; message: string };
-
-async function requireAdmin(): Promise<{ userId: string } | null> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-  const { data: me } = await supabase.from('profiles').select('role').eq('id', user.id).single();
-  return me?.role === 'admin' ? { userId: user.id } : null;
-}
 
 export async function upsertBudgetAction(formData: FormData): Promise<AccountingResult> {
   const me = await requireAdmin();
@@ -34,8 +24,7 @@ export async function upsertBudgetAction(formData: FormData): Promise<Accounting
     return { ok: false, message: '사업 카테고리 이름을 입력하세요.' };
   }
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('budgets').upsert(
+  const { error } = await me.supabase.from('budgets').upsert(
     {
       fiscal_year,
       category,
@@ -70,7 +59,6 @@ export async function seedYearBudgetsAction(fiscalYear: number): Promise<Account
     return { ok: false, message: '올바른 회계연도를 선택하세요.' };
   }
 
-  const client = createAdminClient() ?? (await createClient());
   const rows = BUDGET_CATEGORIES.map((category, idx) => ({
     fiscal_year: fiscalYear,
     category,
@@ -81,7 +69,7 @@ export async function seedYearBudgetsAction(fiscalYear: number): Promise<Account
     updated_by: me.userId,
   }));
 
-  const { error } = await client
+  const { error } = await me.supabase
     .from('budgets')
     .upsert(rows, { onConflict: 'fiscal_year,category', ignoreDuplicates: true });
 
@@ -94,13 +82,13 @@ export async function seedYearBudgetsAction(fiscalYear: number): Promise<Account
 }
 
 export async function deleteBudgetAction(id: string): Promise<AccountingResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
   if (!id) return { ok: false, message: '대상 예산 ID가 없습니다.' };
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('budgets').delete().eq('id', id);
+  const { error } = await me.supabase.from('budgets').delete().eq('id', id);
   if (error) return { ok: false, message: `삭제 실패: ${error.message}` };
 
   revalidatePath('/intranet/admin/accounting');

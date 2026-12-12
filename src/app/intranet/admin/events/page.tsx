@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { createAdminClient, createClient } from '@/lib/supabase-server';
+import { createClient } from '@/lib/supabase-server';
 import AdminEventManager from '@/components/AdminEventManager';
 import type { EventRegistrationRow, EventRow } from '@/lib/events-members';
 
@@ -16,11 +16,9 @@ export default async function AdminEventsPage() {
   const { data: me } = await supabase.from('profiles').select('role').eq('id', user.id).single();
   if (me?.role !== 'admin') redirect('/intranet');
 
-  const reader = createAdminClient() ?? supabase;
-
   const [{ data: eventRows, error: evErr }, { data: regRows }] = await Promise.all([
-    reader.from('events').select('*').order('created_at', { ascending: false }),
-    reader.from('event_registrations').select('*').order('created_at', { ascending: false }),
+    supabase.from('events').select('*').order('created_at', { ascending: false }),
+    supabase.from('event_registrations').select('*').order('created_at', { ascending: false }),
   ]);
 
   const eventsTableReady = !evErr;

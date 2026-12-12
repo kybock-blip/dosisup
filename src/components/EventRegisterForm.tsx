@@ -37,6 +37,7 @@ export default function EventRegisterForm({
   const [email, setEmail] = useState(defaults.email);
   const [specialty, setSpecialty] = useState(defaults.specialty || SPECIALTY_OPTIONS[0]);
   const [note, setNote] = useState('');
+  const [agreePrivacy, setAgreePrivacy] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
   const [isPending, startTransition] = useTransition();
@@ -84,6 +85,10 @@ export default function EventRegisterForm({
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
+    if (!agreePrivacy) {
+      setError('개인정보 수집 및 이용에 동의해 주세요.');
+      return;
+    }
     const fd = new FormData();
     fd.set('event_id', eventId);
     fd.set('name', name);
@@ -91,6 +96,7 @@ export default function EventRegisterForm({
     fd.set('email', email);
     fd.set('specialty', specialty);
     fd.set('note', note);
+    fd.set('privacy_agreed', 'true');
 
     startTransition(async () => {
       const res = await registerForEventAction(fd);
@@ -187,6 +193,31 @@ export default function EventRegisterForm({
           placeholder="소속 기관명 또는 전달 사항을 입력하세요"
           className={INPUT_CLS}
         />
+      </div>
+
+      <div className="space-y-2 rounded-2xl border border-sol-mint/70 bg-sol-bg/70 p-4 text-xs text-sol-deep">
+        <p className="leading-relaxed text-sol-muted">
+          수집 항목: 성명, 연락처, 이메일, 자격·활동 분야, 소속·문의사항 · 목적: 교육·행사 접수 확인 및 안내 · 보유기간: 행사 종료 후 1년
+        </p>
+        <label className="flex cursor-pointer items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={agreePrivacy}
+              onChange={(e) => setAgreePrivacy(e.target.checked)}
+              className="h-4 w-4 accent-sol-forest"
+            />
+            <span>[필수] 개인정보 수집 및 이용에 동의합니다.</span>
+          </span>
+          <Link
+            href="/privacy"
+            target="_blank"
+            rel="noreferrer"
+            className="shrink-0 font-semibold text-sol-forest underline-offset-4 hover:underline"
+          >
+            개인정보처리방침 ↗
+          </Link>
+        </label>
       </div>
 
       {error && (

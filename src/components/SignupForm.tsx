@@ -17,6 +17,8 @@ export default function SignupForm() {
   const [phone, setPhone] = useState('');
   const [division, setDivision] = useState<string>(MEMBER_DIVISIONS[0]);
   const [specialty, setSpecialty] = useState<string>(SPECIALTY_OPTIONS[0]);
+  const [agreeTerms, setAgreeTerms] = useState(false);
+  const [agreePrivacy, setAgreePrivacy] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [doneMsg, setDoneMsg] = useState('');
@@ -25,6 +27,11 @@ export default function SignupForm() {
     e.preventDefault();
     setError('');
     setDoneMsg('');
+
+    if (!agreeTerms || !agreePrivacy) {
+      setError('이용약관 및 개인정보 수집·이용에 모두 동의해 주세요.');
+      return;
+    }
 
     if (password.length < 6) {
       setError('비밀번호는 6자 이상이어야 합니다.');
@@ -192,6 +199,55 @@ export default function SignupForm() {
       <p className="rounded-2xl border border-sol-border bg-sol-bg px-4 py-3 text-xs leading-relaxed text-sol-muted">
         가입 즉시 <strong>승인대기</strong> 상태의 일반회원 계정이 생성되며, 관리자 승인 후 정회원·준회원·후원회원·명예회원 등급 및 분과가 확정됩니다.
       </p>
+
+      <div className="space-y-2.5 rounded-2xl border border-sol-mint/70 bg-sol-bg/70 p-4 text-xs text-sol-deep">
+        <p className="font-semibold text-sol-forest">
+          약관 및 개인정보 수집·이용 동의
+        </p>
+        <p className="leading-relaxed text-sol-muted">
+          수집 항목: 이메일, 비밀번호, 성명, 연락처, 희망 분과, 자격·활동 분야 · 목적: 회원 승인·분과 배정·연회비 및 안내 · 보유기간: 회원 탈퇴 시까지
+        </p>
+        <div className="space-y-2 pt-1">
+          <label className="flex cursor-pointer items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={agreeTerms}
+                onChange={(e) => setAgreeTerms(e.target.checked)}
+                className="h-4 w-4 accent-sol-forest"
+              />
+              <span>[필수] 서비스 이용약관에 동의합니다.</span>
+            </span>
+            <Link
+              href="/terms"
+              target="_blank"
+              rel="noreferrer"
+              className="shrink-0 font-semibold text-sol-forest underline-offset-4 hover:underline"
+            >
+              내용 보기 ↗
+            </Link>
+          </label>
+          <label className="flex cursor-pointer items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={agreePrivacy}
+                onChange={(e) => setAgreePrivacy(e.target.checked)}
+                className="h-4 w-4 accent-sol-forest"
+              />
+              <span>[필수] 개인정보 수집 및 이용에 동의합니다.</span>
+            </span>
+            <Link
+              href="/privacy"
+              target="_blank"
+              rel="noreferrer"
+              className="shrink-0 font-semibold text-sol-forest underline-offset-4 hover:underline"
+            >
+              내용 보기 ↗
+            </Link>
+          </label>
+        </div>
+      </div>
 
       {error && (
         <p role="alert" className="rounded-2xl border border-sol-crimson/30 bg-sol-crimson-soft px-4 py-2.5 text-sm text-sol-crimson">

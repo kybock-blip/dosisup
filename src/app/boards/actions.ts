@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createClient } from '@/lib/supabase-server';
+import { requireUser } from '@/lib/auth';
 import {
   canManagePost,
   canReadBoard,
@@ -38,9 +38,13 @@ function revalidatePostScope(slug: string, postId?: string) {
 }
 
 export async function createPostAction(input: PostPayloadInput): Promise<BoardActionResult> {
-  const [board, viewer] = await Promise.all([getBoardBySlug(input.slug), getViewerContext()]);
+  const [board, viewer, auth] = await Promise.all([
+    getBoardBySlug(input.slug),
+    getViewerContext(),
+    requireUser(),
+  ]);
   if (!board) return { ok: false, message: '게시판을 찾을 수 없습니다.' };
-  if (!viewer.userId || !canWriteBoard(board, viewer)) {
+  if (!auth || !viewer.userId || !canWriteBoard(board, viewer)) {
     return { ok: false, message: '이 게시판에 글을 작성할 권한이 없습니다.' };
   }
 
@@ -55,8 +59,7 @@ export async function createPostAction(input: PostPayloadInput): Promise<BoardAc
       : null;
   const is_pinned = (viewer.isStaff || viewer.role === 'admin') && Boolean(input.isPinned);
 
-  const supabase = await createClient();
-  const { data, error } = await supabase
+  const { data, error } = await auth.supabase
     .from('board_posts')
     .insert({
       board_id: board.id,
@@ -85,12 +88,15 @@ export async function updatePostAction(
   postId: string,
   input: PostPayloadInput
 ): Promise<BoardActionResult> {
-  const [board, viewer] = await Promise.all([getBoardBySlug(input.slug), getViewerContext()]);
+  const [board, viewer, auth] = await Promise.all([
+    getBoardBySlug(input.slug),
+    getViewerContext(),
+    requireUser(),
+  ]);
   if (!board) return { ok: false, message: '게시판을 찾을 수 없습니다.' };
-  if (!viewer.userId) return { ok: false, message: '로그인이 필요합니다.' };
+  if (!auth || !viewer.userId) return { ok: false, message: '로그인이 필요합니다.' };
 
-  const supabase = await createClient();
-  const { data: existing } = await supabase
+  const { data: existing } = await auth.supabase
     .from('board_posts')
     .select('id, board_id, author_id')
     .eq('id', postId)
@@ -114,7 +120,7 @@ export async function updatePostAction(
       : null;
   const is_pinned = (viewer.isStaff || viewer.role === 'admin') && Boolean(input.isPinned);
 
-  const { error } = await supabase
+  const { error } = await auth.supabase
     .from('board_posts')
     .update({
       category: input.category.trim(),
@@ -137,12 +143,15 @@ export async function updatePostAction(
 }
 
 export async function deletePostAction(slug: string, postId: string): Promise<BoardActionResult> {
-  const [board, viewer] = await Promise.all([getBoardBySlug(slug), getViewerContext()]);
+  const [board, viewer, auth] = await Promise.all([
+    getBoardBySlug(slug),
+    getViewerContext(),
+    requireUser(),
+  ]);
   if (!board) return { ok: false, message: '게시판을 찾을 수 없습니다.' };
-  if (!viewer.userId) return { ok: false, message: '로그인이 필요합니다.' };
+  if (!auth || !viewer.userId) return { ok: false, message: '로그인이 필요합니다.' };
 
-  const supabase = await createClient();
-  const { data: existing } = await supabase
+  const { data: existing } = await auth.supabase
     .from('board_posts')
     .select('id, board_id, author_id, thumbnail_url, attachments')
     .eq('id', postId)
@@ -155,7 +164,7 @@ export async function deletePostAction(slug: string, postId: string): Promise<Bo
     return { ok: false, message: '삭제 권한이 없습니다.' };
   }
 
-  const { error } = await supabase.from('board_posts').delete().eq('id', postId);
+  const { error } = await auth.supabase.from('board_posts').delete().eq('id', postId);
   if (error) {
     return { ok: false, message: `삭제 실패: ${error.message}` };
   }
@@ -170,7 +179,7 @@ export async function deletePostAction(slug: string, postId: string): Promise<Bo
     if (thumbPath) pathsToRemove.push(decodeURIComponent(thumbPath));
   }
   if (pathsToRemove.length > 0) {
-    await supabase.storage.from('board-files').remove(pathsToRemove).catch(() => null);
+    await auth.supabase.storage.from('board-files').remove(pathsToRemove).catch(() => null);
   }
 
   revalidatePostScope(board.slug, postId);
@@ -182,19 +191,22 @@ export async function createCommentAction(
   postId: string,
   rawContent: string
 ): Promise<BoardActionResult> {
-  const [board, viewer] = await Promise.all([getBoardBySlug(slug), getViewerContext()]);
+  const [board, viewer, auth] = await Promise.all([
+    getBoardBySlug(slug),
+    getViewerContext(),
+    requireUser(),
+  ]);
   if (!board || !canReadBoard(board, viewer)) {
     return { ok: false, message: '게시판 접근 권한이 없습니다.' };
   }
-  if (!viewer.userId) {
+  if (!auth || !viewer.userId) {
     return { ok: false, message: '로그인 후 댓글을 작성할 수 있습니다.' };
   }
 
   const content = rawContent.trim();
   if (!content) return { ok: false, message: '댓글 내용을 입력해주세요.' };
 
-  const supabase = await createClient();
-  const { error } = await supabase.from('board_comments').insert({
+  const { error } = await auth.supabase.from('board_comments').insert({
     post_id: postId,
     author_id: viewer.userId,
     author_name: viewer.name,
@@ -214,11 +226,10 @@ export async function deleteCommentAction(
   postId: string,
   commentId: string
 ): Promise<BoardActionResult> {
-  const viewer = await getViewerContext();
-  if (!viewer.userId) return { ok: false, message: '로그인이 필요합니다.' };
+  const [viewer, auth] = await Promise.all([getViewerContext(), requireUser()]);
+  if (!auth || !viewer.userId) return { ok: false, message: '로그인이 필요합니다.' };
 
-  const supabase = await createClient();
-  const { data: comment } = await supabase
+  const { data: comment } = await auth.supabase
     .from('board_comments')
     .select('id, author_id')
     .eq('id', commentId)
@@ -229,7 +240,7 @@ export async function deleteCommentAction(
     return { ok: false, message: '댓글 삭제 권한이 없습니다.' };
   }
 
-  const { error } = await supabase.from('board_comments').delete().eq('id', commentId);
+  const { error } = await auth.supabase.from('board_comments').delete().eq('id', commentId);
   if (error) return { ok: false, message: `댓글 삭제 실패: ${error.message}` };
 
   revalidatePath(`/boards/${slug}/${postId}`);

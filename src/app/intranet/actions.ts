@@ -1,32 +1,23 @@
 'use server';
 
-import { createClient } from '@/lib/supabase-server';
+import { requireStaff } from '@/lib/auth';
 import { notifyApprovalEvent, type ApprovalNotifyEvent } from '@/lib/notify';
 
 export async function recordSubmittedLogAction(docId: string, title: string, docNo?: string) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return;
+    const staff = await requireStaff();
+    if (!staff) return;
 
-    const { data: me } = await supabase
-      .from('profiles')
-      .select('name, position')
-      .eq('id', user.id)
-      .maybeSingle();
-
-    await supabase
+    await staff.supabase
       .from('approval_logs')
-      .insert({ doc_id: docId, actor_id: user.id, action: 'submitted', comment: null });
+      .insert({ doc_id: docId, actor_id: staff.userId, action: 'submitted', comment: null });
 
     await notifyApprovalEvent({
       docId,
       docNo,
       title,
       action: 'submitted',
-      actorName: me ? `${me.name} (${me.position})` : user.email ?? '기안자',
+      actorName: `${staff.name} (${staff.position})`,
     });
   } catch {
     // 마이그레이션 전이거나 알림 실패 시 기안 흐름에 영향 없음
@@ -39,16 +30,14 @@ export async function notifyApprovalAction(
   comment?: string
 ) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return;
+    const staff = await requireStaff();
+    if (!staff) return;
 
-    const [{ data: me }, { data: doc }] = await Promise.all([
-      supabase.from('profiles').select('name, position').eq('id', user.id).maybeSingle(),
-      supabase.from('documents').select('doc_no, title').eq('id', docId).maybeSingle(),
-    ]);
+    const { data: doc } = await staff.supabase
+      .from('documents')
+      .select('doc_no, title')
+      .eq('id', docId)
+      .maybeSingle();
 
     if (!doc) return;
 
@@ -57,7 +46,7 @@ export async function notifyApprovalAction(
       docNo: doc.doc_no,
       title: doc.title,
       action,
-      actorName: me ? `${me.name} (${me.position})` : user.email ?? '결재자',
+      actorName: `${staff.name} (${staff.position})`,
       comment: comment?.trim() || undefined,
     });
   } catch {

@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { revalidatePath } from 'next/cache';
+import { requireAdmin } from '@/lib/auth';
 import { createAdminClient, createClient, hasAdminEnv } from '@/lib/supabase-server';
 import AdminMemberManager, { type MemberRow } from '@/components/AdminMemberManager';
 import { formatDate, type Profile } from '@/lib/types';
@@ -41,12 +42,12 @@ export default async function AdminPage() {
 
   async function addNotice(formData: FormData) {
     'use server';
-    const sb = await createClient();
-    const { data: { user: u } } = await sb.auth.getUser();
-    await sb.from('notices').insert({
+    const meAdmin = await requireAdmin();
+    if (!meAdmin) return;
+    await meAdmin.supabase.from('notices').insert({
       title: String(formData.get('title') ?? ''),
       content: String(formData.get('content') ?? ''),
-      author_id: u?.id,
+      author_id: meAdmin.userId,
       is_public: true,
     });
     revalidatePath('/');
@@ -55,8 +56,9 @@ export default async function AdminPage() {
 
   async function deleteNotice(formData: FormData) {
     'use server';
-    const sb = await createClient();
-    await sb.from('notices').delete().eq('id', String(formData.get('id')));
+    const meAdmin = await requireAdmin();
+    if (!meAdmin) return;
+    await meAdmin.supabase.from('notices').delete().eq('id', String(formData.get('id')));
     revalidatePath('/');
     revalidatePath('/intranet/admin');
   }

@@ -16,8 +16,7 @@ export default async function AdminMembersDirectoryPage() {
   const { data: me } = await supabase.from('profiles').select('role').eq('id', user.id).single();
   if (me?.role !== 'admin') redirect('/intranet');
 
-  const reader = createAdminClient() ?? supabase;
-  const { data: profileRows } = await reader
+  const { data: profileRows } = await supabase
     .from('profiles')
     .select('*')
     .order('created_at', { ascending: false });

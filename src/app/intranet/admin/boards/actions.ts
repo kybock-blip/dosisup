@@ -1,24 +1,13 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createAdminClient, createClient } from '@/lib/supabase-server';
+import { requireAdmin } from '@/lib/auth';
 import type { BoardType, ReadScope, WriteScope } from '@/lib/boards';
 
 export type BoardAdminResult = { ok: boolean; message: string };
 
 const RESERVED_SLUGS = new Set(['write', 'edit', 'admin', 'new']);
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,47}$/;
-
-async function requireAdmin(): Promise<{ userId: string } | null> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-
-  const { data: me } = await supabase.from('profiles').select('role').eq('id', user.id).single();
-  return me?.role === 'admin' ? { userId: user.id } : null;
-}
 
 function parseCategories(raw: string): string[] {
   return Array.from(
@@ -60,7 +49,8 @@ function revalidateBoardPaths(slug?: string) {
 }
 
 export async function createBoardAction(formData: FormData): Promise<BoardAdminResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
@@ -77,8 +67,7 @@ export async function createBoardAction(formData: FormData): Promise<BoardAdminR
     return { ok: false, message: '게시판 이름을 입력해주세요.' };
   }
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('boards').insert({ slug, ...payload });
+  const { error } = await me.supabase.from('boards').insert({ slug, ...payload });
 
   if (error) {
     if (error.code === '23505') {
@@ -98,7 +87,8 @@ export async function createBoardAction(formData: FormData): Promise<BoardAdminR
 }
 
 export async function updateBoardAction(formData: FormData): Promise<BoardAdminResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
@@ -109,8 +99,7 @@ export async function updateBoardAction(formData: FormData): Promise<BoardAdminR
   if (!id) return { ok: false, message: '대상 게시판 ID가 없습니다.' };
   if (!payload.name) return { ok: false, message: '게시판 이름을 입력해주세요.' };
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('boards').update(payload).eq('id', id);
+  const { error } = await me.supabase.from('boards').update(payload).eq('id', id);
 
   if (error) {
     return { ok: false, message: `수정 실패: ${error.message}` };
@@ -121,13 +110,13 @@ export async function updateBoardAction(formData: FormData): Promise<BoardAdminR
 }
 
 export async function deleteBoardAction(id: string, slug: string): Promise<BoardAdminResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
   if (!id) return { ok: false, message: '대상 게시판 ID가 없습니다.' };
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('boards').delete().eq('id', id);
+  const { error } = await me.supabase.from('boards').delete().eq('id', id);
 
   if (error) {
     return { ok: false, message: `삭제 실패: ${error.message}` };

@@ -1,22 +1,11 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createAdminClient, createClient } from '@/lib/supabase-server';
+import { requireAdmin } from '@/lib/auth';
 import { isSafeHttpUrl } from '@/lib/boards';
 import type { EventStatusOverride, RegistrationStatus } from '@/lib/events-members';
 
 export type AdminEventResult = { ok: boolean; message: string };
-
-async function requireAdmin(): Promise<{ userId: string } | null> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-
-  const { data: me } = await supabase.from('profiles').select('role').eq('id', user.id).single();
-  return me?.role === 'admin' ? { userId: user.id } : null;
-}
 
 function parseEventPayload(formData: FormData) {
   const title = String(formData.get('title') ?? '').trim();
@@ -59,7 +48,8 @@ function revalidateEvents(eventId?: string) {
 }
 
 export async function createEventAction(formData: FormData): Promise<AdminEventResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
@@ -69,8 +59,7 @@ export async function createEventAction(formData: FormData): Promise<AdminEventR
     return { ok: false, message: '신청 시작일과 종료일을 입력해주세요.' };
   }
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('events').insert(payload);
+  const { error } = await me.supabase.from('events').insert(payload);
 
   if (error) {
     if (error.message.includes('events')) {
@@ -87,7 +76,8 @@ export async function createEventAction(formData: FormData): Promise<AdminEventR
 }
 
 export async function updateEventAction(formData: FormData): Promise<AdminEventResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
@@ -96,8 +86,7 @@ export async function updateEventAction(formData: FormData): Promise<AdminEventR
   if (!id) return { ok: false, message: '대상 행사 ID가 없습니다.' };
   if (!payload.title) return { ok: false, message: '행사 제목을 입력해주세요.' };
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('events').update(payload).eq('id', id);
+  const { error } = await me.supabase.from('events').update(payload).eq('id', id);
 
   if (error) {
     return { ok: false, message: `수정 실패: ${error.message}` };
@@ -108,12 +97,12 @@ export async function updateEventAction(formData: FormData): Promise<AdminEventR
 }
 
 export async function deleteEventAction(id: string): Promise<AdminEventResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client.from('events').delete().eq('id', id);
+  const { error } = await me.supabase.from('events').delete().eq('id', id);
   if (error) return { ok: false, message: `삭제 실패: ${error.message}` };
 
   revalidateEvents(id);
@@ -125,12 +114,12 @@ export async function updateRegistrationStatusAction(
   eventId: string,
   status: RegistrationStatus
 ): Promise<AdminEventResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
-  const client = createAdminClient() ?? (await createClient());
-  const { error } = await client
+  const { error } = await me.supabase
     .from('event_registrations')
     .update({ status })
     .eq('id', regId);

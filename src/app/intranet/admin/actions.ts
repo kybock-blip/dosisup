@@ -1,23 +1,10 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createAdminClient, createClient } from '@/lib/supabase-server';
+import { requireAdmin } from '@/lib/auth';
+import { createAdminClient } from '@/lib/supabase-server';
 
 export type ActionResult = { ok: boolean; message: string };
-
-async function requireAdmin(): Promise<{ userId: string } | null> {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
-
-  const { data: me } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .single();
-
-  return me?.role === 'admin' ? { userId: user.id } : null;
-}
 
 export async function createMemberAction(formData: FormData): Promise<ActionResult> {
   if (!(await requireAdmin())) {
@@ -80,7 +67,8 @@ export async function createMemberAction(formData: FormData): Promise<ActionResu
 }
 
 export async function updateMemberAction(formData: FormData): Promise<ActionResult> {
-  if (!(await requireAdmin())) {
+  const me = await requireAdmin();
+  if (!me) {
     return { ok: false, message: '관리자 권한이 필요합니다.' };
   }
 
@@ -92,8 +80,7 @@ export async function updateMemberAction(formData: FormData): Promise<ActionResu
   if (!id) return { ok: false, message: '대상 임직원 ID가 없습니다.' };
   if (!name) return { ok: false, message: '이름을 입력해주세요.' };
 
-  const sb = await createClient();
-  const { error } = await sb
+  const { error } = await me.supabase
     .from('profiles')
     .update({ name, position, role })
     .eq('id', id);
@@ -123,8 +110,8 @@ export async function deleteMemberAction(targetId: string): Promise<ActionResult
   }
 
   const [{ count: docCount }, { count: lineCount }] = await Promise.all([
-    admin.from('documents').select('id', { count: 'exact', head: true }).eq('author_id', targetId),
-    admin.from('approval_lines').select('id', { count: 'exact', head: true }).eq('approver_id', targetId),
+    me.supabase.from('documents').select('id', { count: 'exact', head: true }).eq('author_id', targetId),
+    me.supabase.from('approval_lines').select('id', { count: 'exact', head: true }).eq('approver_id', targetId),
   ]);
 
   if ((docCount ?? 0) > 0 || (lineCount ?? 0) > 0) {

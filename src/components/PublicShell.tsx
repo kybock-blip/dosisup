@@ -191,6 +191,15 @@ export default async function PublicShell({
                   전자결재
                 </Link>
               </div>
+              <div className="flex flex-wrap items-center gap-3 text-[11px] text-sol-muted">
+                <Link href="/privacy" className="font-semibold text-sol-deep hover:text-sol-forest hover:underline underline-offset-4">
+                  개인정보처리방침
+                </Link>
+                <span aria-hidden="true">·</span>
+                <Link href="/terms" className="hover:text-sol-forest hover:underline underline-offset-4">
+                  이용약관
+                </Link>
+              </div>
               <p className="font-mono text-[11px] text-sol-muted">{c.copyright}</p>
             </div>
           </div>
