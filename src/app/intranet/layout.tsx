@@ -63,6 +63,12 @@ export default async function IntranetLayout({ children }: { children: React.Rea
                     관리
                   </Link>
                   <Link
+                    href="/intranet/admin/boards"
+                    className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
+                  >
+                    게시판 관리
+                  </Link>
+                  <Link
                     href="/intranet/admin/site"
                     className="rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
                   >

@@ -25,7 +25,9 @@ export default function LoginPage() {
       setError('이메일 또는 비밀번호를 확인해주세요.');
       return;
     }
-    router.push('/intranet');
+    const rawNext = new URLSearchParams(window.location.search).get('next') ?? '';
+    const nextPath = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/intranet';
+    router.push(nextPath);
     router.refresh();
   }
 

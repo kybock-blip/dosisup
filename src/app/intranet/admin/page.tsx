@@ -63,6 +63,24 @@ export default async function AdminPage() {
 
   return (
     <div className="space-y-8">
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-sun-soft/60 via-sol-surface to-sol-recess/80 p-6">
+        <div>
+          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+            DYNAMIC BOARDS
+          </p>
+          <h2 className="mt-1 text-lg font-bold text-sol-deep">동적 게시판 관리</h2>
+          <p className="mt-1 text-xs text-sol-muted">
+            공지사항·자료실·갤러리·분과 소식 등 홈페이지를 통해 노출되는 게시판을 신설·편집·삭제할 수 있습니다.
+          </p>
+        </div>
+        <Link
+          href="/intranet/admin/boards"
+          className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+        >
+          동적 게시판 관리 →
+        </Link>
+      </section>
+
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-recess/80 via-sol-surface to-sol-sun-soft/50 p-6">
         <div>
           <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">

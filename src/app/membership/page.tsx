@@ -1,35 +1,13 @@
+import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
+import { getLatestNoticePosts } from '@/lib/boards-server';
 import { getSiteContent } from '@/lib/site-content';
-import { createClient, hasSupabaseEnv } from '@/lib/supabase-server';
 import { formatDate } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
-interface NoticeItem {
-  id: string;
-  title: string;
-  content: string;
-  created_at: string;
-}
-
 export default async function MembershipPage() {
-  const noticesPromise: Promise<NoticeItem[]> = (async () => {
-    if (!hasSupabaseEnv()) return [];
-    try {
-      const supabase = await createClient();
-      const { data } = await supabase
-        .from('notices')
-        .select('id, title, content, created_at')
-        .eq('is_public', true)
-        .order('created_at', { ascending: false })
-        .limit(30);
-      return data ?? [];
-    } catch {
-      return [];
-    }
-  })();
-
-  const [site, notices] = await Promise.all([getSiteContent(), noticesPromise]);
+  const [site, notices] = await Promise.all([getSiteContent(), getLatestNoticePosts(20)]);
   const { common, membership } = site;
 
   return (
@@ -121,9 +99,17 @@ export default async function MembershipPage() {
               </p>
               <h2 className="mt-1 text-2xl font-bold text-sol-deep">공지사항</h2>
             </div>
-            <span className="rounded-full bg-sol-recess px-3 py-0.5 font-mono text-xs font-semibold text-sol-forest tabular-nums">
-              총 {notices.length}건
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="rounded-full bg-sol-recess px-3 py-0.5 font-mono text-xs font-semibold text-sol-forest tabular-nums">
+                총 {notices.length}건
+              </span>
+              <Link
+                href="/boards/notice"
+                className="text-xs font-semibold text-sol-forest hover:underline underline-offset-4"
+              >
+                게시판 전체 보기 →
+              </Link>
+            </div>
           </div>
 
           <div className="mt-4 divide-y divide-sol-border overflow-hidden rounded-2xl border border-sol-border bg-sol-surface">
@@ -132,38 +118,66 @@ export default async function MembershipPage() {
                 등록된 공지사항이 없습니다. (관리자 로그인 후 공지사항을 등록할 수 있습니다.)
               </p>
             ) : (
-              notices.map((n) => (
-                <details
-                  key={n.id}
-                  className="group px-5 py-4 transition-colors duration-[350ms] open:bg-sol-bg/70"
-                >
-                  <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4">
-                    <div className="flex items-baseline gap-3.5">
+              notices.map((n) =>
+                n.source === 'board' ? (
+                  <Link
+                    key={n.id}
+                    href={`/boards/notice/${n.id}`}
+                    className="flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-[350ms] hover:bg-sol-bg/70"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
                       <span className="shrink-0 font-mono text-xs text-sol-muted tabular-nums">
                         {formatDate(n.created_at)}
                       </span>
-                      <span className="text-[15px] font-medium text-sol-deep group-open:font-semibold group-open:text-sol-forest">
+                      {n.is_pinned && (
+                        <span className="shrink-0 rounded-full bg-sol-sun px-2 py-0.5 text-[10px] font-bold text-sol-deep">
+                          공지
+                        </span>
+                      )}
+                      {n.category && (
+                        <span className="shrink-0 rounded-full bg-sol-recess px-2.5 py-0.5 text-[11px] font-semibold text-sol-forest">
+                          {n.category}
+                        </span>
+                      )}
+                      <span className="truncate text-[15px] font-medium text-sol-deep">
                         {n.title}
                       </span>
                     </div>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sol-recess font-mono text-xs text-sol-forest group-open:hidden"
-                    >
-                      +
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="hidden h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sol-forest font-mono text-xs text-sol-sun group-open:inline-flex"
-                    >
-                      −
-                    </span>
-                  </summary>
-                  <p className="mt-3.5 rounded-xl border border-sol-mint/50 bg-sol-surface p-4 whitespace-pre-wrap text-sm leading-relaxed text-sol-muted">
-                    {n.content}
-                  </p>
-                </details>
-              ))
+                    <span className="shrink-0 font-mono text-xs text-sol-forest">→</span>
+                  </Link>
+                ) : (
+                  <details
+                    key={n.id}
+                    className="group px-5 py-4 transition-colors duration-[350ms] open:bg-sol-bg/70"
+                  >
+                    <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4">
+                      <div className="flex items-baseline gap-3.5">
+                        <span className="shrink-0 font-mono text-xs text-sol-muted tabular-nums">
+                          {formatDate(n.created_at)}
+                        </span>
+                        <span className="text-[15px] font-medium text-sol-deep group-open:font-semibold group-open:text-sol-forest">
+                          {n.title}
+                        </span>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sol-recess font-mono text-xs text-sol-forest group-open:hidden"
+                      >
+                        +
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="hidden h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sol-forest font-mono text-xs text-sol-sun group-open:inline-flex"
+                      >
+                        −
+                      </span>
+                    </summary>
+                    <p className="mt-3.5 rounded-xl border border-sol-mint/50 bg-sol-surface p-4 whitespace-pre-wrap text-sm leading-relaxed text-sol-muted">
+                      {n.content}
+                    </p>
+                  </details>
+                )
+              )
             )}
           </div>
         </section>

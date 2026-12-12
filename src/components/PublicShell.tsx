@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { KufpaSymbol } from '@/components/KufpaLogo';
+import { getActiveBoards } from '@/lib/boards-server';
 import { getSiteContent, type CommonContent } from '@/lib/site-content';
 
 const NAV = [
   { href: '/about', label: '협회소개' },
   { href: '/ci', label: 'CI 소개' },
   { href: '/programs', label: '주요사업' },
-  { href: '/membership', label: '회원·공지' },
+  { href: '/boards', label: '게시판' },
+  { href: '/membership', label: '회원안내' },
 ];
 
 export default async function PublicShell({
@@ -18,7 +20,11 @@ export default async function PublicShell({
   common?: CommonContent;
   children: React.ReactNode;
 }) {
-  const c = common ?? (await getSiteContent()).common;
+  const [site, boards] = await Promise.all([
+    common ? Promise.resolve(null) : getSiteContent(),
+    getActiveBoards(),
+  ]);
+  const c = common ?? site!.common;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -50,7 +56,8 @@ export default async function PublicShell({
 
           <nav aria-label="주 메뉴" className="flex flex-wrap items-center gap-2 text-sm font-medium">
             {NAV.map((item) => {
-              const isActive = active === item.href;
+              const isActive =
+                item.href === '/boards' ? active?.startsWith('/boards') : active === item.href;
               return (
                 <Link
                   key={item.href}
@@ -118,6 +125,17 @@ export default async function PublicShell({
                 <Link href="/membership" className="hover:text-sol-forest hover:underline underline-offset-4">
                   회원안내
                 </Link>
+                {boards
+                  .filter((b) => b.read_scope === 'public')
+                  .map((b) => (
+                    <Link
+                      key={b.id}
+                      href={`/boards/${b.slug}`}
+                      className="hover:text-sol-forest hover:underline underline-offset-4"
+                    >
+                      {b.name}
+                    </Link>
+                  ))}
                 <Link href="/intranet" className="hover:text-sol-forest hover:underline underline-offset-4">
                   전자결재
                 </Link>
