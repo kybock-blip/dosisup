@@ -27,15 +27,15 @@ const COLOR_VERSIONS: { variant: LogoVariant; bg: string; cap: string }[] = [
 export default function CiPage() {
   return (
     <PublicShell active="/ci">
-      <main className="mx-auto max-w-6xl space-y-12 px-5 pt-8 sm:px-8 sm:pt-10">
+      <main className="mx-auto max-w-6xl space-y-12 px-4 pt-6 sm:px-8 sm:pt-10">
         {/* 히어로 */}
-        <section className="rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-10">
+        <section className="rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-5 sm:p-10">
           <div className="inline-flex items-center gap-2 rounded-full bg-sol-surface px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-sol-forest ring-1 ring-sol-border">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
             CORPORATE IDENTITY
           </div>
 
-          <div className="mt-5 rounded-2xl border border-sol-border bg-white px-6 py-8 sm:px-9 sm:py-10">
+          <div className="mt-5 flex justify-center overflow-hidden rounded-2xl border border-sol-border bg-white px-4 py-6 sm:justify-start sm:px-9 sm:py-10">
             <KufpaLockup variant="color" layout="horizontal" lang="en" size="lg" />
           </div>
 
@@ -78,7 +78,7 @@ export default function CiPage() {
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <div className="grid min-h-[160px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
+                <div className="grid min-h-[160px] place-items-center overflow-hidden rounded-2xl border border-sol-border bg-white p-4 sm:p-6">
                   <KufpaLockup variant="color" layout="horizontal" lang="en" />
                 </div>
                 <p className="mt-2 text-xs text-sol-muted">
@@ -86,19 +86,19 @@ export default function CiPage() {
                 </p>
               </div>
               <div>
-                <div className="grid min-h-[160px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
+                <div className="grid min-h-[160px] place-items-center overflow-hidden rounded-2xl border border-sol-border bg-white p-4 sm:p-6">
                   <KufpaLockup variant="color" layout="horizontal" lang="ko" />
                 </div>
                 <p className="mt-2 text-xs text-sol-muted">가로형 국문. 좁은 공간이나 국내 전용 자료</p>
               </div>
               <div>
-                <div className="grid min-h-[190px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
+                <div className="grid min-h-[190px] place-items-center overflow-hidden rounded-2xl border border-sol-border bg-white p-4 sm:p-6">
                   <KufpaLockup variant="color" layout="vertical" lang="en" />
                 </div>
                 <p className="mt-2 text-xs text-sol-muted">세로형 국영문. 현수막, 표지, 명판</p>
               </div>
               <div>
-                <div className="grid min-h-[190px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
+                <div className="grid min-h-[190px] place-items-center overflow-hidden rounded-2xl border border-sol-border bg-white p-4 sm:p-6">
                   <KufpaLockup variant="color" layout="vertical" lang="ko" />
                 </div>
                 <p className="mt-2 text-xs text-sol-muted">세로형 국문. 정사각형에 가까운 공간</p>
@@ -146,7 +146,7 @@ export default function CiPage() {
             <p className="text-sm text-sol-muted">
               협회의 공식 서체는 Pretendard입니다. 협회명은 Bold, 보조 문구와 본문은 Regular를 씁니다.
             </p>
-            <div className="mt-4 rounded-2xl border border-sol-border bg-white p-7 text-2xl leading-snug text-[#14261c]">
+            <div className="mt-4 rounded-2xl border border-sol-border bg-white p-5 text-lg leading-snug break-words text-[#14261c] sm:p-7 sm:text-2xl">
               <div className="font-bold">한국도시숲진흥협회</div>
               <div className="mt-1 font-semibold">도시와 숲이 하나가 되는 일</div>
               <div className="mt-1 font-normal">
@@ -167,7 +167,7 @@ export default function CiPage() {
             {COLOR_VERSIONS.map((item) => (
               <div key={item.variant}>
                 <div
-                  className="grid min-h-[150px] place-items-center rounded-2xl border border-sol-border p-6"
+                  className="grid min-h-[150px] place-items-center overflow-hidden rounded-2xl border border-sol-border p-4 sm:p-6"
                   style={{ backgroundColor: item.bg }}
                 >
                   <KufpaLockup variant={item.variant} layout="horizontal" lang="en" />
@@ -182,8 +182,8 @@ export default function CiPage() {
         <section className="grid gap-6 border-t border-sol-border pt-10 md:grid-cols-[180px_1fr]">
           <h2 className="text-xl font-bold text-sol-deep">여백과 크기</h2>
           <div className="grid gap-6 sm:grid-cols-2">
-            <div className="grid min-h-[180px] place-items-center rounded-2xl border border-sol-border bg-white p-6">
-              <div className="border border-dashed border-[#1F5C3A] p-6">
+            <div className="grid min-h-[180px] place-items-center overflow-hidden rounded-2xl border border-sol-border bg-white p-4 sm:p-6">
+              <div className="border border-dashed border-[#1F5C3A] p-4 sm:p-6">
                 <KufpaLockup variant="color" layout="horizontal" lang="en" size="sm" />
               </div>
             </div>

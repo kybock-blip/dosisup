@@ -39,25 +39,28 @@ export default async function PublicShell({
       </a>
 
       <header className="sticky top-0 z-20 border-b border-sol-border/80 bg-sol-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <Link href="/" className="group flex items-center gap-3">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2.5 px-4 py-3 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:py-3.5">
+          <Link href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
             <span
               aria-hidden="true"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-sol-border bg-sol-surface p-1.5 shadow-sm transition-transform duration-[350ms] ease-[var(--ease-sol)] group-hover:scale-105"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-sol-border bg-sol-surface p-1.5 shadow-sm transition-transform duration-[350ms] ease-[var(--ease-sol)] group-hover:scale-105 sm:h-10 sm:w-10"
             >
               <KufpaSymbol variant="color" className="h-full w-full" />
             </span>
-            <div>
-              <div className="text-[15px] font-bold tracking-tight text-sol-deep">
+            <div className="min-w-0">
+              <div className="truncate text-sm font-bold tracking-tight text-sol-deep sm:text-[15px]">
                 {c.orgName}
               </div>
-              <div className="font-[family-name:var(--font-display)] text-[11px] font-medium tracking-wide text-sol-muted">
+              <div className="truncate font-[family-name:var(--font-display)] text-[10px] font-medium tracking-wide text-sol-muted sm:text-[11px]">
                 {c.orgNameEn}
               </div>
             </div>
           </Link>
 
-          <nav aria-label="주 메뉴" className="flex flex-wrap items-center gap-2 text-sm font-medium">
+          <nav
+            aria-label="주 메뉴"
+            className="-mx-4 flex flex-nowrap items-center gap-1.5 overflow-x-auto px-4 pb-0.5 text-xs font-medium [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:text-sm lg:mx-0 lg:flex-wrap lg:gap-2 lg:overflow-visible lg:px-0 lg:pb-0"
+          >
             {NAV.map((item) => {
               const isActive =
                 item.href === '/boards'
@@ -70,7 +73,7 @@ export default async function PublicShell({
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`rounded-full px-3.5 py-1.5 transition-all duration-[350ms] ease-[var(--ease-sol)] ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 transition-all duration-[350ms] ease-[var(--ease-sol)] sm:px-3.5 ${
                     isActive
                       ? 'bg-sol-recess font-semibold text-sol-deep ring-1 ring-sol-mint'
                       : 'text-sol-muted hover:bg-sol-recess/70 hover:text-sol-deep'
@@ -85,7 +88,7 @@ export default async function PublicShell({
                 <Link
                   href="/mypage"
                   aria-current={active === '/mypage' ? 'page' : undefined}
-                  className={`ml-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-[350ms] ease-[var(--ease-sol)] ${
+                  className={`ml-0 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-[350ms] ease-[var(--ease-sol)] lg:ml-1 ${
                     active === '/mypage'
                       ? 'bg-sol-deep text-sol-surface'
                       : 'border border-sol-forest bg-sol-recess text-sol-forest hover:bg-sol-mint/50'
@@ -96,7 +99,7 @@ export default async function PublicShell({
                 {isStaff && (
                   <Link
                     href="/intranet"
-                    className="rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep"
+                    className="shrink-0 whitespace-nowrap rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep"
                   >
                     임직원 전자결재
                   </Link>
@@ -106,19 +109,19 @@ export default async function PublicShell({
               <>
                 <Link
                   href="/login"
-                  className="ml-1 rounded-full border border-sol-border bg-sol-surface px-3.5 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest"
+                  className="ml-0 shrink-0 whitespace-nowrap rounded-full border border-sol-border bg-sol-surface px-3.5 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest lg:ml-1"
                 >
                   로그인
                 </Link>
                 <Link
                   href="/signup"
-                  className="rounded-full bg-sol-sun px-3.5 py-1.5 text-xs font-bold text-sol-deep transition-colors hover:bg-[#ffe14a]"
+                  className="shrink-0 whitespace-nowrap rounded-full bg-sol-sun px-3.5 py-1.5 text-xs font-bold text-sol-deep transition-colors hover:bg-[#ffe14a]"
                 >
                   회원가입
                 </Link>
                 <Link
                   href="/intranet"
-                  className="rounded-full bg-sol-forest px-3.5 py-1.5 text-xs font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep"
+                  className="shrink-0 whitespace-nowrap rounded-full bg-sol-forest px-3.5 py-1.5 text-xs font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep"
                 >
                   임직원 전자결재
                 </Link>

@@ -90,10 +90,10 @@ export function KufpaLockup({
     size === 'xs'
       ? 'text-[9px]'
       : size === 'sm'
-      ? 'text-[12px]'
+      ? 'text-[10px] sm:text-[12px]'
       : size === 'lg'
-      ? 'text-[17px] sm:text-[21px]'
-      : 'text-[13px] sm:text-[15px]';
+      ? 'text-[11px] min-[380px]:text-[13px] sm:text-[20px]'
+      : 'text-[11px] sm:text-[15px]';
 
   const isVertical = layout === 'vertical';
 
@@ -101,7 +101,7 @@ export function KufpaLockup({
     <div
       role="img"
       aria-label="사단법인 한국도시숲진흥협회 로고"
-      className={`inline-flex items-center gap-[0.7em] leading-[1.2] ${sizeClass} ${
+      className={`inline-flex max-w-full items-center gap-[0.7em] leading-[1.2] ${sizeClass} ${
         isVertical ? 'flex-col text-center' : 'text-left'
       } ${className}`}
     >
@@ -109,7 +109,7 @@ export function KufpaLockup({
         variant={variant}
         className={isVertical ? 'h-[4em] w-[4em] shrink-0' : 'h-[3.4em] w-[3.4em] shrink-0'}
       />
-      <div className={`flex flex-col gap-[0.22em] ${isVertical ? 'items-center' : 'items-start'}`}>
+      <div className={`flex min-w-0 flex-col gap-[0.22em] ${isVertical ? 'items-center' : 'items-start'}`}>
         <span
           className="text-[0.62em] tracking-[0.25em]"
           style={{ color: c.sb }}
@@ -117,7 +117,7 @@ export function KufpaLockup({
           사단법인
         </span>
         <span
-          className="text-[1.68em] leading-[1.1] font-bold tracking-[-0.02em]"
+          className="whitespace-nowrap text-[1.68em] leading-[1.1] font-bold tracking-[-0.02em]"
           style={{ color: c.tx }}
         >
           한국도시숲진흥협회
