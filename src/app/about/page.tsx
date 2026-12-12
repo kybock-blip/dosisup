@@ -1,7 +1,13 @@
+import type { Metadata } from 'next';
 import PublicShell from '@/components/PublicShell';
 import { getSiteContent } from '@/lib/site-content';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: '협회소개',
+  description: '사단법인 한국도시숲진흥협회의 설립취지, 조직 구성 및 정관 핵심 내용 안내',
+};
 
 export default async function AboutPage() {
   const { common, about } = await getSiteContent();

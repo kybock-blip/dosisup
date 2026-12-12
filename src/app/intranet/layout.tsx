@@ -1,9 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase-server';
 import { KufpaSymbol } from '@/components/KufpaLogo';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: '임직원 전자결재',
+  robots: { index: false, follow: false },
+};
 
 export default async function IntranetLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();

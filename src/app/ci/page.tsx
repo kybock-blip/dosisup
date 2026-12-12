@@ -3,7 +3,7 @@ import PublicShell from '@/components/PublicShell';
 import { KufpaLockup, KufpaSymbol, type LogoVariant } from '@/components/KufpaLogo';
 
 export const metadata: Metadata = {
-  title: 'CI 소개 | 사단법인 한국도시숲진흥협회',
+  title: 'CI 소개',
   description: '사단법인 한국도시숲진흥협회의 공식 상징(심볼·시그니처)과 색상·서체·사용 규정 안내',
 };
 

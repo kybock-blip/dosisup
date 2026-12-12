@@ -1,9 +1,24 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://dosisup.vercel.app';
+
 export const metadata: Metadata = {
-  title: '사단법인 한국도시숲진흥협회',
-  description: '도시숲 보전과 확충을 위한 사단법인 한국도시숲진흥협회 공식 홈페이지 및 전자결재',
+  metadataBase: new URL(BASE_URL),
+  title: {
+    default: '사단법인 한국도시숲진흥협회',
+    template: '%s | 사단법인 한국도시숲진흥협회',
+  },
+  description:
+    '도시숲 보전과 확충, 산림 전문가 네트워크 및 시민 산림복지 증진을 위한 사단법인 한국도시숲진흥협회 공식 홈페이지',
+  openGraph: {
+    type: 'website',
+    locale: 'ko_KR',
+    siteName: '사단법인 한국도시숲진흥협회',
+    title: '사단법인 한국도시숲진흥협회',
+    description:
+      '도시숲 보전과 확충, 산림 전문가 네트워크 및 시민 산림복지 증진을 위한 사단법인 한국도시숲진흥협회 공식 홈페이지',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

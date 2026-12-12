@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import { getLatestNoticePosts } from '@/lib/boards-server';
@@ -5,6 +6,11 @@ import { getSiteContent } from '@/lib/site-content';
 import { formatDate } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: '회원안내',
+  description: '정회원·준회원·특별회원·명예회원 자격 및 가입 절차, 회원 활동 안내',
+};
 
 export default async function MembershipPage() {
   const [site, notices] = await Promise.all([getSiteContent(), getLatestNoticePosts(20)]);

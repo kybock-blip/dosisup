@@ -176,6 +176,11 @@ export default async function PublicShell({
                 <Link href="/signup" className="hover:text-sol-forest hover:underline underline-offset-4">
                   회원가입
                 </Link>
+                {boards.some((b) => b.slug === 'resources' && b.read_scope === 'public') ? null : (
+                  <Link href="/boards/resources" className="hover:text-sol-forest hover:underline underline-offset-4">
+                    정보공개·자료실
+                  </Link>
+                )}
                 {boards
                   .filter((b) => b.read_scope === 'public')
                   .map((b) => (
@@ -184,7 +189,7 @@ export default async function PublicShell({
                       href={`/boards/${b.slug}`}
                       className="hover:text-sol-forest hover:underline underline-offset-4"
                     >
-                      {b.name}
+                      {b.slug === 'resources' ? '정보공개·자료실' : b.name}
                     </Link>
                   ))}
                 <Link href="/intranet" className="hover:text-sol-forest hover:underline underline-offset-4">

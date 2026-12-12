@@ -2,16 +2,37 @@ import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import { KufpaLockup } from '@/components/KufpaLogo';
 import { getActiveBoards, getLatestNoticePosts } from '@/lib/boards-server';
+import { computeEventStatus, type EventRow } from '@/lib/events-members';
 import { getSiteContent } from '@/lib/site-content';
+import { createClient, hasSupabaseEnv } from '@/lib/supabase-server';
 import { formatDate } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
+async function getHomeEvents(): Promise<{ events: EventRow[]; counts: Map<string, number> }> {
+  const counts = new Map<string, number>();
+  if (!hasSupabaseEnv()) return { events: [], counts };
+  try {
+    const supabase = await createClient();
+    const [{ data: rows }, { data: countRows }] = await Promise.all([
+      supabase.from('events').select('*').order('apply_start', { ascending: false }).limit(3),
+      supabase.rpc('get_event_counts'),
+    ]);
+    for (const c of (countRows as { event_id: string; active_count: number }[] | null) ?? []) {
+      counts.set(c.event_id, Number(c.active_count) || 0);
+    }
+    return { events: (rows ?? []) as EventRow[], counts };
+  } catch {
+    return { events: [], counts };
+  }
+}
+
 export default async function HomePage() {
-  const [site, notices, boards] = await Promise.all([
+  const [site, notices, boards, homeEvents] = await Promise.all([
     getSiteContent(),
     getLatestNoticePosts(5),
     getActiveBoards(),
+    getHomeEvents(),
   ]);
   const { common, home } = site;
   const publicBoards = boards.filter((b) => b.read_scope === 'public');
@@ -80,24 +101,30 @@ export default async function HomePage() {
                 {home.heroDesc}
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/about"
-                  className="rounded-full bg-sol-sun px-6 py-2.5 text-sm font-bold text-sol-deep transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5 hover:bg-[#ffe14a]"
-                >
-                  협회소개 보기
-                </Link>
+              <div className="mt-8 flex flex-wrap gap-2.5">
                 <Link
                   href="/programs"
-                  className="rounded-full border border-sol-mint/60 bg-sol-deep/30 px-5 py-2.5 text-sm font-medium text-sol-surface backdrop-blur-sm transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-surface/15"
+                  className="rounded-full bg-sol-sun px-5 py-2.5 text-sm font-bold text-sol-deep transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5 hover:bg-[#ffe14a]"
                 >
                   주요사업 안내
+                </Link>
+                <Link
+                  href="/events"
+                  className="rounded-full border border-sol-mint/70 bg-sol-deep/35 px-5 py-2.5 text-sm font-medium text-sol-surface backdrop-blur-sm transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-surface/15"
+                >
+                  교육·행사 접수
+                </Link>
+                <Link
+                  href="/boards"
+                  className="rounded-full border border-sol-surface/40 bg-sol-deep/20 px-5 py-2.5 text-sm font-medium text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-surface/15"
+                >
+                  공지·자료실
                 </Link>
                 <Link
                   href="/membership"
                   className="rounded-full border border-sol-surface/35 px-5 py-2.5 text-sm font-medium text-sol-bg transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-surface/10"
                 >
-                  회원 참여·문의
+                  회원 가입·참여
                 </Link>
               </div>
             </div>
@@ -177,6 +204,83 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* 다가오는 교육·행사 */}
+        <section>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
+                UPCOMING EVENTS
+              </p>
+              <h2 className="mt-1 text-2xl font-bold text-sol-deep sm:text-3xl">
+                교육·행사 온라인 접수
+              </h2>
+              <p className="mt-1.5 text-sm text-sol-muted">
+                역량강화 세미나, 현장 워크숍 및 시민 산림교육 일정을 확인하고 바로 신청하세요.
+              </p>
+            </div>
+            <Link
+              href="/events"
+              className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-forest transition-all duration-[350ms] ease-[var(--ease-sol)] hover:border-sol-forest hover:bg-sol-recess"
+            >
+              전체 일정 보기 →
+            </Link>
+          </div>
+
+          {homeEvents.events.length === 0 ? (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sol-border bg-sol-surface px-6 py-5 text-sm text-sol-muted">
+              <span>현재 모집 중인 교육·행사 일정이 곧 공개됩니다.</span>
+              <Link
+                href="/events"
+                className="text-xs font-semibold text-sol-forest hover:underline underline-offset-4"
+              >
+                교육·행사 안내 페이지 →
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {homeEvents.events.map((ev) => {
+                const activeCount = homeEvents.counts.get(ev.id) ?? 0;
+                const statusInfo = computeEventStatus(ev, activeCount);
+                return (
+                  <Link
+                    key={ev.id}
+                    href={`/events/${ev.id}`}
+                    className="group flex flex-col justify-between rounded-2xl border border-sol-border bg-sol-surface p-5 transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5 hover:border-sol-forest/60 hover:shadow-[0_12px_30px_-18px_rgba(45,106,79,0.35)]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="rounded-full bg-sol-recess px-2.5 py-0.5 text-[11px] font-semibold text-sol-forest">
+                          {ev.category}
+                        </span>
+                        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusInfo.badge}`}>
+                          {statusInfo.label}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 line-clamp-2 text-base font-bold text-sol-deep group-hover:text-sol-forest">
+                        {ev.title}
+                      </h3>
+                      {ev.summary && (
+                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-sol-muted">
+                          {ev.summary}
+                        </p>
+                      )}
+                    </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-sol-border/70 pt-3 text-xs text-sol-muted">
+                      <span className="font-mono tabular-nums">
+                        {ev.apply_start} ~ {ev.apply_end}
+                      </span>
+                      <span className="font-mono font-semibold text-sol-forest tabular-nums">
+                        {activeCount}
+                        {ev.capacity > 0 ? `/${ev.capacity}명` : '명'}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* 공지사항 + 커뮤니티 참여 */}
@@ -318,6 +422,15 @@ export default async function HomePage() {
                     className="flex items-center justify-between text-sol-deep transition-colors hover:text-sol-forest"
                   >
                     <span>정관 주요 내용 및 비영리 원칙</span>
+                    <span className="font-mono text-xs text-sol-forest">→</span>
+                  </Link>
+                </li>
+                <li className="py-2.5">
+                  <Link
+                    href="/boards/resources"
+                    className="flex items-center justify-between text-sol-deep transition-colors hover:text-sol-forest"
+                  >
+                    <span>정관·규정·결산 공시 자료실</span>
                     <span className="font-mono text-xs text-sol-forest">→</span>
                   </Link>
                 </li>

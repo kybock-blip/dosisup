@@ -1,7 +1,13 @@
+import type { Metadata } from 'next';
 import PublicShell from '@/components/PublicShell';
 import { getSiteContent } from '@/lib/site-content';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: '주요사업 안내',
+  description: '사단법인 한국도시숲진흥협회의 6대 중점 공익사업 및 2027~2029 중기 사업계획 로드맵',
+};
 
 export default async function ProgramsPage() {
   const { common, programs } = await getSiteContent();

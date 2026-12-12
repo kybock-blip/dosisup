@@ -1,9 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import { createClient, hasSupabaseEnv } from '@/lib/supabase-server';
 import { computeEventStatus, type EventRow } from '@/lib/events-members';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: '교육·행사',
+  description: '사단법인 한국도시숲진흥협회 역량강화 교육, 세미나, 워크숍 및 공식 행사 온라인 접수',
+};
 
 export default async function EventsPage() {
   let events: EventRow[] = [];

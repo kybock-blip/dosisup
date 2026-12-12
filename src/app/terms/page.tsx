@@ -3,7 +3,7 @@ import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 
 export const metadata: Metadata = {
-  title: '이용약관 | 사단법인 한국도시숲진흥협회',
+  title: '이용약관',
   description: '사단법인 한국도시숲진흥협회 홈페이지 서비스 이용약관',
 };
 

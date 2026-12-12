@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import PublicShell from '@/components/PublicShell';
 import { createClient, hasSupabaseEnv } from '@/lib/supabase-server';
@@ -10,6 +11,11 @@ import {
 import { getActiveBoards, getViewerContext } from '@/lib/boards-server';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: '게시판',
+  description: '공지사항, 정관·연구·서식 자료실, 활동사진 갤러리 및 5대 전문 분과 소식',
+};
 
 export default async function BoardsIndexPage() {
   const [boards, viewer] = await Promise.all([getActiveBoards(), getViewerContext()]);
