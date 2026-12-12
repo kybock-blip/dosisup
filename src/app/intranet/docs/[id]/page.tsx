@@ -35,7 +35,7 @@ function OfficialAssociationSealSvg() {
   return (
     <svg
       viewBox="0 0 100 100"
-      className="pointer-events-none absolute -right-8 top-1/2 h-[68px] w-[68px] -translate-y-1/2 opacity-85"
+      className="pointer-events-none absolute left-1/2 top-1/2 h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 opacity-85"
       aria-label="사단법인 한국도시숲진흥협회장 직인"
     >
       <rect
@@ -224,7 +224,7 @@ export default async function DocumentDetailPage({
       />
 
       {/* 표준 공문서 A4 용지 영역 */}
-      <article className="print-sheet mx-auto flex min-h-[297mm] w-full max-w-[210mm] flex-col justify-between border border-sol-border bg-white px-8 py-10 text-[#111111] shadow-sm sm:px-14 sm:py-12">
+      <article className="print-sheet mx-auto flex min-h-[297mm] w-full max-w-[210mm] flex-col justify-between border border-sol-border bg-white px-8 pt-16 pb-10 text-[#111111] shadow-sm sm:px-14 sm:pt-20 sm:pb-12">
         {/* 상단(두문 + 본문) */}
         <div>
           {/* 1. 두문: 슬로건 + 심볼 + 기관명 */}
@@ -429,20 +429,20 @@ export default async function DocumentDetailPage({
 
             {showEndMark && <p className="pt-1 pl-4">끝.</p>}
           </div>
-
-          {/* 4. 발신명의 + 승인 직인 */}
-          <div className="mt-12 mb-10 flex justify-center">
-            <div className="relative inline-flex items-center justify-center">
-              <p className="relative z-10 text-[22px] font-bold tracking-[0.12em] text-[#111111] sm:text-[24px]">
-                한국도시숲진흥협회장
-              </p>
-              {doc.status === 'approved' && <OfficialAssociationSealSvg />}
-            </div>
-          </div>
         </div>
 
-        {/* 5. 결문(하단 고정 영역 — 첨부 공문서 양식) */}
-        <footer className="pt-4 text-[11.5px] leading-[1.55] text-[#111111]">
+        {/* 4~5. 발신명의(항상 수신자 바로 위) + 직인 + 결문(하단 고정 영역) */}
+        <footer className="pt-8 text-[11.5px] leading-[1.55] text-[#111111]">
+          <div className="mb-10 flex justify-center">
+            <p className="inline-flex items-center text-[22px] font-bold tracking-[0.12em] text-[#111111] sm:text-[24px]">
+              <span>한국도시숲진흥협회</span>
+              <span className="relative inline-block tracking-normal">
+                <span className="relative z-10">장</span>
+                <OfficialAssociationSealSvg />
+              </span>
+            </p>
+          </div>
+
           <div className="flex items-baseline gap-3">
             <span className="w-14 shrink-0 text-[#222222]">수신자</span>
             <span>{receiverFooterText}</span>
