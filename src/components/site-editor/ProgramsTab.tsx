@@ -47,9 +47,9 @@ export function ProgramsTab({
         />
       </div>
 
-      <div className="space-y-3 border-t border-sol-border pt-5">
+      <div className="space-y-3 border-t border-[#d8ddd9] pt-5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-sol-forest">중점 추진사업 목록</span>
+          <span className="text-[14px] font-bold text-[#1b4d35]">중점 추진사업 목록</span>
           <button
             type="button"
             onClick={() =>
@@ -57,16 +57,16 @@ export function ProgramsTab({
                 annualPrograms: [...data.annualPrograms, { name: '', detail: '', method: '' }],
               })
             }
-            className="text-xs font-semibold text-sol-forest underline-offset-4 hover:underline"
+            className="min-h-[44px] text-[14px] font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
           >
             + 사업 추가
           </button>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
           {data.annualPrograms.map((p, idx) => (
-            <div key={idx} className="space-y-2 rounded-2xl border border-sol-border bg-sol-bg/60 p-4">
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-sol-forest">사업 {idx + 1}</span>
+                <span className="text-[14px] font-bold text-[#1b4d35]">사업 {idx + 1}</span>
                 <button
                   type="button"
                   disabled={data.annualPrograms.length <= 1}
@@ -75,7 +75,7 @@ export function ProgramsTab({
                       annualPrograms: data.annualPrograms.filter((_, i) => i !== idx),
                     })
                   }
-                  className="text-xs font-semibold text-sol-crimson hover:underline disabled:opacity-30"
+                  className="min-h-[44px] text-[14px] font-semibold text-[#9e2a2b] hover:underline disabled:opacity-30"
                 >
                   삭제
                 </button>
@@ -122,11 +122,11 @@ export function ProgramsTab({
         />
       </div>
 
-      <div className="space-y-3 border-t border-sol-border pt-5">
-        <span className="block text-xs font-bold text-sol-forest">연간 분기별 추진 일정</span>
+      <div className="space-y-3 border-t border-[#d8ddd9] pt-5">
+        <span className="block text-[14px] font-bold text-[#1b4d35]">연간 분기별 추진 일정</span>
         <div className="grid gap-3 sm:grid-cols-2">
           {data.quarters.map((q, idx) => (
-            <div key={idx} className="space-y-2 rounded-2xl border border-sol-border bg-sol-bg/60 p-3.5">
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 <TextField
                   id={`q-code-${idx}`}
@@ -159,11 +159,11 @@ export function ProgramsTab({
         </div>
       </div>
 
-      <div className="space-y-3 border-t border-sol-border pt-5">
-        <span className="block text-xs font-bold text-sol-forest">중기 발전 로드맵</span>
+      <div className="space-y-3 border-t border-[#d8ddd9] pt-5">
+        <span className="block text-[14px] font-bold text-[#1b4d35]">중기 발전 로드맵</span>
         <div className="grid gap-3 md:grid-cols-3">
           {data.roadmap.map((r, idx) => (
-            <div key={idx} className="space-y-2 rounded-2xl border border-sol-border bg-sol-bg/60 p-3.5">
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5">
               <TextField
                 id={`rm-year-${idx}`}
                 label="연도"

@@ -62,96 +62,88 @@ export default async function AdminPage() {
 
   return (
     <div className="space-y-8">
+      <div className="border-b border-[#d8ddd9] pb-4">
+        <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222]">관리자 홈</h1>
+        <p className="mt-1.5 text-[15px] text-[#555e59]">
+          교육·행사, 회원·분과, 법인 회계, 게시판 및 홈페이지 내용을 관리합니다.
+        </p>
+      </div>
+
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-sun-soft/60 via-sol-surface to-sol-recess/80 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6">
           <div>
-            <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-              EVENTS &amp; TRAINING
-            </p>
-            <h2 className="mt-1 text-lg font-bold text-sol-deep">교육·행사 접수 관리</h2>
-            <p className="mt-1 text-xs text-sol-muted">
+            <h2 className="text-[18px] font-bold text-[#222222]">교육·행사 접수 관리</h2>
+            <p className="mt-1 text-[14px] text-[#555e59]">
               교육·행사 공고 등록, 신청자 확정·취소 및 엑셀 호환 CSV 다운로드
             </p>
           </div>
           <Link
             href="/intranet/admin/events"
-            className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28]"
           >
             교육·행사 관리 →
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-recess/80 via-sol-surface to-sol-sun-soft/50 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6">
           <div>
-            <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-              MEMBERS &amp; DIVISIONS
-            </p>
-            <h2 className="mt-1 text-lg font-bold text-sol-deep">회원·분과·가입승인 관리</h2>
-            <p className="mt-1 text-xs text-sol-muted">
+            <h2 className="text-[18px] font-bold text-[#222222]">회원·분과·가입승인 관리</h2>
+            <p className="mt-1 text-[14px] text-[#555e59]">
               가입 신청 승인, 정·준·후원·명예회원 등급, 5대 분과 및 연회비 관리
             </p>
           </div>
           <Link
             href="/intranet/admin/members"
-            className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28]"
           >
             회원·분과 관리 →
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-recess/80 via-sol-surface to-sol-sun-soft/50 p-6 sm:col-span-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6">
           <div>
-            <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-              ACCOUNTING &amp; BUDGET
-            </p>
-            <h2 className="mt-1 text-lg font-bold text-sol-deep">법인 회계 · 사업비 집행 요약</h2>
-            <p className="mt-1 text-xs text-sol-muted">
-              연도별 예산 편성과 승인 완료된 지출결의서의 사업 카테고리별 집행액·잔액·집행률 집계
+            <h2 className="text-[18px] font-bold text-[#222222]">법인 회계 · 사업비 집행 요약</h2>
+            <p className="mt-1 text-[14px] text-[#555e59]">
+              연도별 예산 편성과 승인 완료된 지출결의서의 사업 카테고리별 집행액 집계
             </p>
           </div>
           <Link
             href="/intranet/admin/accounting"
-            className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#222222] bg-white px-5 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
           >
             회계·예산 보기 →
           </Link>
         </div>
-      </section>
 
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-sun-soft/60 via-sol-surface to-sol-recess/80 p-6">
-        <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            DYNAMIC BOARDS
-          </p>
-          <h2 className="mt-1 text-lg font-bold text-sol-deep">동적 게시판 관리</h2>
-          <p className="mt-1 text-xs text-sol-muted">
-            공지사항·자료실·갤러리·분과 소식 등 홈페이지를 통해 노출되는 게시판을 신설·편집·삭제할 수 있습니다.
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6">
+          <div>
+            <h2 className="text-[18px] font-bold text-[#222222]">동적 게시판 관리</h2>
+            <p className="mt-1 text-[14px] text-[#555e59]">
+              공지사항·자료실·갤러리·분과 소식 등 게시판을 신설·편집·삭제합니다.
+            </p>
+          </div>
+          <Link
+            href="/intranet/admin/boards"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#222222] bg-white px-5 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
+          >
+            동적 게시판 관리 →
+          </Link>
         </div>
-        <Link
-          href="/intranet/admin/boards"
-          className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
-        >
-          동적 게시판 관리 →
-        </Link>
-      </section>
 
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-sol-mint bg-gradient-to-r from-sol-recess/80 via-sol-surface to-sol-sun-soft/50 p-6">
-        <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            SITE CMS
-          </p>
-          <h2 className="mt-1 text-lg font-bold text-sol-deep">홈페이지 내용·이미지 편집</h2>
-          <p className="mt-1 text-xs text-sol-muted">
-            메인 화면, 협회소개, 주요사업, 회원 안내 및 공통 푸터의 문구와 이미지를 직접 수정할 수 있습니다.
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6 sm:col-span-2">
+          <div>
+            <h2 className="text-[18px] font-bold text-[#222222]">홈페이지 내용·이미지 편집</h2>
+            <p className="mt-1 text-[14px] text-[#555e59]">
+              메인 화면, 협회소개, 주요사업, 회원 안내 및 공통 푸터의 문구와 이미지를 수정할 수 있습니다.
+            </p>
+          </div>
+          <Link
+            href="/intranet/admin/site"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#222222] bg-white px-5 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
+          >
+            홈페이지 내용·이미지 편집 →
+          </Link>
         </div>
-        <Link
-          href="/intranet/admin/site"
-          className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
-        >
-          홈페이지 내용·이미지 편집 →
-        </Link>
       </section>
 
       <AdminMemberManager
@@ -160,18 +152,17 @@ export default async function AdminPage() {
         hasAdminKey={hasAdminKey}
       />
 
-      <section className="rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-        <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-          PUBLIC NOTICES
-        </p>
-        <h2 className="mt-1 text-xl font-bold text-sol-deep">홈페이지 공지사항 관리</h2>
+      <section className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 sm:p-8">
+        <h2 className="border-b border-[#d8ddd9] pb-3 text-[20px] font-bold text-[#222222]">
+          홈페이지 공지사항 관리
+        </h2>
         <form action={addNotice} className="mt-5 space-y-3">
           <input
             name="title"
             aria-label="공지 제목"
             required
             placeholder="공지 제목"
-            className="w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
+            className="min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
           />
           <textarea
             name="content"
@@ -179,30 +170,30 @@ export default async function AdminPage() {
             required
             rows={4}
             placeholder="공지 내용"
-            className="w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
+            className="w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2.5 text-[15px] leading-[1.7] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
           />
           <button
             type="submit"
-            className="rounded-full bg-sol-forest px-5 py-2 text-sm font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#143b28]"
           >
             공지 등록
           </button>
         </form>
 
-        <ul className="mt-8 divide-y divide-sol-border border-t border-sol-border text-sm">
+        <ul className="mt-8 divide-y divide-[#d8ddd9] border-t border-[#d8ddd9] bg-white px-4 text-[15px]">
           {(notices ?? []).map((n) => (
-            <li key={n.id} className="flex items-center justify-between gap-4 py-3">
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-xs text-sol-muted tabular-nums">
+            <li key={n.id} className="flex items-center justify-between gap-4 py-3.5">
+              <div className="flex min-w-0 items-baseline gap-3">
+                <span className="shrink-0 font-mono text-[14px] text-[#555e59] tabular-nums">
                   {formatDate(n.created_at)}
                 </span>
-                <span className="font-medium text-sol-deep">{n.title}</span>
+                <span className="truncate font-medium text-[#222222]">{n.title}</span>
               </div>
               <form action={deleteNotice}>
                 <input type="hidden" name="id" value={n.id} />
                 <button
                   type="submit"
-                  className="text-xs font-semibold text-sol-crimson underline-offset-4 hover:underline"
+                  className="min-h-[44px] shrink-0 px-2 text-[14px] font-semibold text-[#9e2a2b] underline-offset-4 hover:underline"
                 >
                   삭제
                 </button>

@@ -53,9 +53,9 @@ export function DocumentTypeFields({
 }) {
   if (type === 'expense') {
     return (
-      <div className="space-y-5 border-t border-sol-border pt-6">
+      <div className="space-y-5 border-t border-[#d8ddd9] pt-6">
         <div>
-          <label htmlFor="exp-budget-cat" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="exp-budget-cat" className="block text-[14px] font-semibold text-[#222222]">
             사업비 카테고리 (회계 연동)
           </label>
           <select
@@ -76,7 +76,7 @@ export function DocumentTypeFields({
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label htmlFor="exp-payee" className="block text-xs font-semibold text-sol-muted">지급처</label>
+            <label htmlFor="exp-payee" className="block text-[14px] font-semibold text-[#222222]">지급처</label>
             <input
               id="exp-payee"
               type="text"
@@ -87,7 +87,7 @@ export function DocumentTypeFields({
             />
           </div>
           <div>
-            <label htmlFor="exp-account" className="block text-xs font-semibold text-sol-muted">입금 계좌 / 결제수단</label>
+            <label htmlFor="exp-account" className="block text-[14px] font-semibold text-[#222222]">입금 계좌 / 결제수단</label>
             <input
               id="exp-account"
               type="text"
@@ -98,7 +98,7 @@ export function DocumentTypeFields({
             />
           </div>
           <div>
-            <label htmlFor="exp-date" className="block text-xs font-semibold text-sol-muted">집행예정일</label>
+            <label htmlFor="exp-date" className="block text-[14px] font-semibold text-[#222222]">집행예정일</label>
             <input
               id="exp-date"
               type="date"
@@ -111,13 +111,13 @@ export function DocumentTypeFields({
 
         <div>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-sol-forest uppercase">지출 내역</span>
+            <span className="text-[14px] font-bold text-[#1b4d35]">지출 내역</span>
             <button
               type="button"
               onClick={() =>
                 onPatch({ items: [...fields.items, { item: '', amount: 0, note: '' }] })
               }
-              className="text-xs font-semibold text-sol-forest underline-offset-4 hover:underline"
+              className="min-h-[44px] px-2 text-[14px] font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
             >
               + 행 추가
             </button>
@@ -126,7 +126,7 @@ export function DocumentTypeFields({
             {fields.items.map((row, idx) => (
               <div
                 key={idx}
-                className="grid grid-cols-1 gap-2 rounded-xl border border-sol-border/70 p-2.5 sm:grid-cols-12 sm:border-0 sm:p-0"
+                className="grid grid-cols-1 gap-2 rounded-[4px] border border-[#d8ddd9] bg-white p-3 sm:grid-cols-12 sm:border-0 sm:bg-transparent sm:p-0"
               >
                 <input
                   aria-label={`항목명 ${idx + 1}`}
@@ -140,7 +140,7 @@ export function DocumentTypeFields({
                       ),
                     })
                   }
-                  className="rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none sm:col-span-5"
+                  className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none sm:col-span-5"
                 />
                 <input
                   aria-label={`금액(원) ${idx + 1}`}
@@ -155,7 +155,7 @@ export function DocumentTypeFields({
                       ),
                     })
                   }
-                  className="rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 font-mono text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none sm:col-span-3"
+                  className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-white px-3 font-mono text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none sm:col-span-3"
                 />
                 <input
                   aria-label={`비고 ${idx + 1}`}
@@ -168,20 +168,20 @@ export function DocumentTypeFields({
                       ),
                     })
                   }
-                  className="rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none sm:col-span-3"
+                  className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none sm:col-span-3"
                 />
                 <button
                   type="button"
                   disabled={fields.items.length === 1}
                   onClick={() => onPatch({ items: fields.items.filter((_, i) => i !== idx) })}
-                  className="py-1 text-right text-xs font-medium text-sol-muted hover:text-sol-crimson disabled:opacity-30 sm:col-span-1 sm:text-center"
+                  className="min-h-[44px] text-right text-[14px] font-medium text-[#555e59] hover:text-[#9e2a2b] disabled:opacity-30 sm:col-span-1 sm:text-center"
                 >
                   삭제
                 </button>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-right font-mono text-sm font-bold text-sol-forest tabular-nums">
+          <p className="mt-3 text-right font-mono text-[16px] font-bold text-[#1b4d35] tabular-nums">
             합계: {formatKRW(totalAmount)}
           </p>
         </div>
@@ -191,9 +191,9 @@ export function DocumentTypeFields({
 
   if (type === 'proposal') {
     return (
-      <div className="grid gap-4 border-t border-sol-border pt-6 sm:grid-cols-3">
-        <div>
-          <label htmlFor="prop-name" className="block text-xs font-semibold text-sol-muted">사업명</label>
+        <div className="grid gap-4 border-t border-[#d8ddd9] pt-6 sm:grid-cols-3">
+          <div>
+            <label htmlFor="prop-name" className="block text-[14px] font-semibold text-[#222222]">사업명</label>
           <input
             id="prop-name"
             type="text"
@@ -204,7 +204,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="prop-budget" className="block text-xs font-semibold text-sol-muted">소요예산 (원)</label>
+          <label htmlFor="prop-budget" className="block text-[14px] font-semibold text-[#222222]">소요예산 (원)</label>
           <input
             id="prop-budget"
             type="number"
@@ -214,7 +214,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="prop-schedule" className="block text-xs font-semibold text-sol-muted">추진일정</label>
+          <label htmlFor="prop-schedule" className="block text-[14px] font-semibold text-[#222222]">추진일정</label>
           <input
             id="prop-schedule"
             type="text"
@@ -230,9 +230,9 @@ export function DocumentTypeFields({
 
   if (type === 'trip') {
     return (
-      <div className="grid gap-4 border-t border-sol-border pt-6 sm:grid-cols-2">
+      <div className="grid gap-4 border-t border-[#d8ddd9] pt-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="trip-start" className="block text-xs font-semibold text-sol-muted">출장 시작일</label>
+          <label htmlFor="trip-start" className="block text-[14px] font-semibold text-[#222222]">출장 시작일</label>
           <input
             id="trip-start"
             type="date"
@@ -243,7 +243,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="trip-end" className="block text-xs font-semibold text-sol-muted">출장 종료일</label>
+          <label htmlFor="trip-end" className="block text-[14px] font-semibold text-[#222222]">출장 종료일</label>
           <input
             id="trip-end"
             type="date"
@@ -254,7 +254,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="trip-dest" className="block text-xs font-semibold text-sol-muted">출장지</label>
+          <label htmlFor="trip-dest" className="block text-[14px] font-semibold text-[#222222]">출장지</label>
           <input
             id="trip-dest"
             type="text"
@@ -265,7 +265,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <span className="block text-xs font-semibold text-sol-muted">동행자 / 여비(원)</span>
+          <span className="block text-[14px] font-semibold text-[#222222]">동행자 / 여비(원)</span>
           <div className="mt-1.5 flex gap-2">
             <input
               aria-label="동행자"
@@ -273,7 +273,7 @@ export function DocumentTypeFields({
               placeholder="동행자"
               value={fields.companions}
               onChange={(e) => onPatch({ companions: e.target.value })}
-              className="w-1/2 rounded-xl border border-sol-border bg-sol-bg px-3 py-2 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
+              className="min-h-[44px] w-1/2 rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
             />
             <input
               aria-label="여비(원)"
@@ -281,7 +281,7 @@ export function DocumentTypeFields({
               placeholder="여비(원)"
               value={fields.tripExpense}
               onChange={(e) => onPatch({ tripExpense: e.target.value })}
-              className="w-1/2 rounded-xl border border-sol-border bg-sol-bg px-3 py-2 font-mono text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
+              className="min-h-[44px] w-1/2 rounded-[6px] border border-[#d8ddd9] bg-white px-3 font-mono text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
             />
           </div>
         </div>
@@ -291,9 +291,9 @@ export function DocumentTypeFields({
 
   if (type === 'official') {
     return (
-      <div className="grid gap-4 border-t border-sol-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 border-t border-[#d8ddd9] pt-6 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label htmlFor="off-recipient" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="off-recipient" className="block text-[14px] font-semibold text-[#222222]">
             수신처
           </label>
           <input
@@ -307,7 +307,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="off-via" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="off-via" className="block text-[14px] font-semibold text-[#222222]">
             경유 (선택)
           </label>
           <input
@@ -320,7 +320,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="off-date" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="off-date" className="block text-[14px] font-semibold text-[#222222]">
             시행 예정일
           </label>
           <input
@@ -332,7 +332,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="off-cat" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="off-cat" className="block text-[14px] font-semibold text-[#222222]">
             문서 분류
           </label>
           <select
@@ -353,9 +353,9 @@ export function DocumentTypeFields({
 
   if (type === 'leave_trip') {
     return (
-      <div className="grid gap-4 border-t border-sol-border pt-6 sm:grid-cols-3">
+      <div className="grid gap-4 border-t border-[#d8ddd9] pt-6 sm:grid-cols-3">
         <div>
-          <label htmlFor="lt-type" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="lt-type" className="block text-[14px] font-semibold text-[#222222]">
             신청 구분
           </label>
           <select
@@ -371,7 +371,7 @@ export function DocumentTypeFields({
           </select>
         </div>
         <div>
-          <label htmlFor="lt-start" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="lt-start" className="block text-[14px] font-semibold text-[#222222]">
             시작일
           </label>
           <input
@@ -384,7 +384,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="lt-end" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="lt-end" className="block text-[14px] font-semibold text-[#222222]">
             종료일
           </label>
           <input
@@ -397,7 +397,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="lt-days" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="lt-days" className="block text-[14px] font-semibold text-[#222222]">
             일수
           </label>
           <input
@@ -411,7 +411,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="lt-place" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="lt-place" className="block text-[14px] font-semibold text-[#222222]">
             행선지 / 사유
           </label>
           <input
@@ -424,7 +424,7 @@ export function DocumentTypeFields({
           />
         </div>
         <div>
-          <label htmlFor="lt-contact" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="lt-contact" className="block text-[14px] font-semibold text-[#222222]">
             비상 연락처
           </label>
           <input

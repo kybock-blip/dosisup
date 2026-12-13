@@ -29,7 +29,7 @@ interface Props {
 }
 
 const INPUT_CLS =
-  'mt-1 w-full rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-[#f6f7f6] px-3 py-2 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:bg-white focus:outline-none';
 
 export default function AdminEventManager({
   events,
@@ -82,7 +82,7 @@ export default function AdminEventManager({
       {!eventsTableReady && (
         <div
           role="status"
-          className="rounded-2xl border border-sol-amber/30 bg-sol-sun-soft p-4 text-xs leading-relaxed text-sol-amber"
+          className="rounded-[4px] border border-[#7a4f0b]/30 bg-[#fbf6ec] p-4 text-[14px] leading-relaxed text-[#7a4f0b]"
         >
           <strong>초기 DB 마이그레이션 필요:</strong> Supabase SQL Editor에서{' '}
           <code>supabase/migrations/003_events_members.sql</code>을 실행해 주세요.
@@ -92,10 +92,10 @@ export default function AdminEventManager({
       {feedback && (
         <p
           role={feedback.ok ? 'status' : 'alert'}
-          className={`rounded-2xl border px-4 py-2.5 text-sm ${
+          className={`rounded-[4px] border px-4 py-3 text-[15px] ${
             feedback.ok
-              ? 'border-sol-forest/30 bg-sol-mint/35 text-sol-deep'
-              : 'border-sol-crimson/30 bg-sol-crimson-soft text-sol-crimson'
+              ? 'border-[#1b4d35]/30 bg-[#edf4f0] text-[#143b28]'
+              : 'border-[#9e2a2b]/30 bg-[#fbeaea] text-[#9e2a2b]'
           }`}
         >
           {feedback.message}
@@ -112,11 +112,11 @@ export default function AdminEventManager({
       />
 
       {/* 공고 목록 및 빠른 수정 */}
-      <section className="space-y-4 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-        <h2 className="text-lg font-bold text-sol-deep">등록된 교육·행사 ({events.length}건)</h2>
+      <section className="space-y-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6 sm:p-8">
+        <h2 className="text-lg font-bold text-[#222222]">등록된 교육·행사 ({events.length}건)</h2>
 
         {events.length === 0 ? (
-          <p className="rounded-2xl border border-sol-border bg-sol-bg p-6 text-sm text-sol-muted">
+          <p className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 text-[15px] text-[#555e59]">
             등록된 교육·행사가 없습니다.
           </p>
         ) : (
@@ -128,31 +128,31 @@ export default function AdminEventManager({
               return (
                 <div
                   key={ev.id}
-                  className={`rounded-2xl border p-5 ${
-                    isSelected ? 'border-sol-forest bg-sol-recess/35' : 'border-sol-border bg-sol-bg/60'
+                  className={`rounded-[4px] border p-5 ${
+                    isSelected ? 'border-[#1b4d35] bg-[#edf4f0]/40' : 'border-[#d8ddd9] bg-[#f6f7f6]'
                   }`}
                 >
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-sol-border/70 pb-3">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#d8ddd9] pb-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusInfo.badge}`}>
+                      <span className={`rounded-[4px] px-2.5 py-1 text-[13px] font-semibold ${statusInfo.badge}`}>
                         {statusInfo.label}
                       </span>
-                      <span className="font-mono text-xs text-sol-forest tabular-nums">
+                      <span className="font-mono text-[14px] text-[#1b4d35] tabular-nums">
                         유효 신청 {activeCount}
                         {ev.capacity > 0 ? ` / ${ev.capacity}명` : '명'}
                       </span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-3 text-[14px]">
                       <button
                         type="button"
                         onClick={() => setSelectedEventId(ev.id)}
-                        className="font-semibold text-sol-deep underline-offset-4 hover:text-sol-forest hover:underline"
+                        className="min-h-[44px] font-semibold text-[#222222] underline-offset-4 hover:text-[#1b4d35] hover:underline"
                       >
                         신청자 명단 보기 ({registrations.filter((r) => r.event_id === ev.id).length})
                       </button>
                       <Link
                         href={`/events/${ev.id}`}
-                        className="font-semibold text-sol-forest hover:underline underline-offset-4"
+                        className="inline-flex min-h-[44px] items-center font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
                       >
                         상세 페이지 ↗
                       </Link>
@@ -160,7 +160,7 @@ export default function AdminEventManager({
                         type="button"
                         disabled={isPending}
                         onClick={() => handleDelete(ev)}
-                        className="font-semibold text-sol-crimson hover:underline disabled:opacity-50"
+                        className="min-h-[44px] font-semibold text-[#9e2a2b] hover:underline disabled:opacity-50"
                       >
                         삭제
                       </button>
@@ -177,11 +177,11 @@ export default function AdminEventManager({
                     <input type="hidden" name="poster_url" value={ev.poster_url ?? ''} />
 
                     <div className="sm:col-span-2">
-                      <label htmlFor={`u-title-${ev.id}`} className="block text-xs font-semibold text-sol-muted">제목</label>
+                      <label htmlFor={`u-title-${ev.id}`} className="block text-[14px] font-semibold text-[#222222]">제목</label>
                       <input id={`u-title-${ev.id}`} name="title" required defaultValue={ev.title} className={INPUT_CLS} />
                     </div>
                     <div>
-                      <label htmlFor={`u-cat-${ev.id}`} className="block text-xs font-semibold text-sol-muted">구분</label>
+                      <label htmlFor={`u-cat-${ev.id}`} className="block text-[14px] font-semibold text-[#222222]">구분</label>
                       <select id={`u-cat-${ev.id}`} name="category" defaultValue={ev.category} className={INPUT_CLS}>
                         {EVENT_CATEGORIES.map((c) => (
                           <option key={c} value={c}>{c}</option>
@@ -189,28 +189,28 @@ export default function AdminEventManager({
                       </select>
                     </div>
                     <div>
-                      <label htmlFor={`u-start-${ev.id}`} className="block text-xs font-semibold text-sol-muted">시작일</label>
+                      <label htmlFor={`u-start-${ev.id}`} className="block text-[14px] font-semibold text-[#222222]">시작일</label>
                       <input id={`u-start-${ev.id}`} name="apply_start" type="date" required defaultValue={ev.apply_start} className={INPUT_CLS} />
                     </div>
                     <div>
-                      <label htmlFor={`u-end-${ev.id}`} className="block text-xs font-semibold text-sol-muted">마감일</label>
+                      <label htmlFor={`u-end-${ev.id}`} className="block text-[14px] font-semibold text-[#222222]">마감일</label>
                       <input id={`u-end-${ev.id}`} name="apply_end" type="date" required defaultValue={ev.apply_end} className={INPUT_CLS} />
                     </div>
                     <div>
-                      <label htmlFor={`u-cap-${ev.id}`} className="block text-xs font-semibold text-sol-muted">정원</label>
+                      <label htmlFor={`u-cap-${ev.id}`} className="block text-[14px] font-semibold text-[#222222]">정원</label>
                       <input id={`u-cap-${ev.id}`} name="capacity" type="number" min={0} defaultValue={ev.capacity} className={INPUT_CLS} />
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor={`u-date-${ev.id}`} className="block text-xs font-semibold text-sol-muted">행사 일시</label>
+                      <label htmlFor={`u-date-${ev.id}`} className="block text-[14px] font-semibold text-[#222222]">행사 일시</label>
                       <input id={`u-date-${ev.id}`} name="event_date" defaultValue={ev.event_date} className={INPUT_CLS} />
                     </div>
                     <div className="sm:col-span-2">
-                      <label htmlFor={`u-loc-${ev.id}`} className="block text-xs font-semibold text-sol-muted">장소</label>
+                      <label htmlFor={`u-loc-${ev.id}`} className="block text-[14px] font-semibold text-[#222222]">장소</label>
                       <input id={`u-loc-${ev.id}`} name="location" defaultValue={ev.location} className={INPUT_CLS} />
                     </div>
                     <div>
-                      <label htmlFor={`u-ovr-${ev.id}`} className="block text-xs font-semibold text-sol-muted">상태</label>
+                      <label htmlFor={`u-ovr-${ev.id}`} className="block text-[14px] font-semibold text-[#222222]">상태</label>
                       <select id={`u-ovr-${ev.id}`} name="status_override" defaultValue={ev.status_override} className={INPUT_CLS}>
                         {(Object.keys(EVENT_STATUS_OVERRIDE_LABEL) as EventStatusOverride[]).map((k) => (
                           <option key={k} value={k}>
@@ -223,7 +223,7 @@ export default function AdminEventManager({
                       <button
                         type="submit"
                         disabled={isPending}
-                        className="w-full rounded-full bg-sol-forest px-4 py-2 text-xs font-semibold text-sol-surface hover:bg-sol-deep disabled:opacity-50"
+                        className="min-h-[44px] w-full rounded-[6px] bg-[#1b4d35] px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
                       >
                         저장
                       </button>

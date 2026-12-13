@@ -35,26 +35,23 @@ export default async function AdminBoardsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#d8ddd9] pb-4">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            DYNAMIC BOARDS
-          </p>
-          <h1 className="mt-1 text-2xl font-bold text-sol-deep">동적 게시판 관리</h1>
-          <p className="mt-1 text-xs text-sol-muted">
+          <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222]">동적 게시판 관리</h1>
+          <p className="mt-1.5 text-[15px] text-[#555e59]">
             게시판 신설, 목록/갤러리 유형, 열람·작성 권한, 말머리, 노출 순서 및 숨김/삭제를 관리합니다.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/boards"
-            className="rounded-full border border-sol-mint bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-mint/40"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 text-[14px] font-semibold text-[#1b4d35] hover:bg-[#edf4f0]"
           >
             공개 게시판 보기 ↗
           </Link>
           <Link
             href="/intranet/admin"
-            className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#222222] hover:border-[#1b4d35]"
           >
             ← 관리자 홈으로
           </Link>

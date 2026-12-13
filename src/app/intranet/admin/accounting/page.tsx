@@ -100,19 +100,16 @@ export default async function AdminAccountingPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#d8ddd9] pb-4">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            ACCOUNTING &amp; BUDGET EXECUTION
-          </p>
-          <h1 className="mt-1 text-2xl font-bold text-sol-deep">법인 회계 · 사업비 집행 요약</h1>
-          <p className="mt-1 text-xs text-sol-muted">
+          <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222]">법인 회계 · 사업비 집행 요약</h1>
+          <p className="mt-1.5 text-[15px] text-[#555e59]">
             연도별 사업 예산 편성과 전자결재에서 최종 승인된 지출결의서 집행 현황을 실시간으로 집계합니다.
           </p>
         </div>
         <Link
           href="/intranet/admin"
-          className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
+          className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#222222] hover:border-[#1b4d35]"
         >
           ← 관리자 홈으로
         </Link>

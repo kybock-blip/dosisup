@@ -72,7 +72,7 @@ export default function SiteContentEditor({
       {!cmsTableReady && (
         <div
           role="status"
-          className="rounded-2xl border border-sol-amber/30 bg-sol-sun-soft p-4 text-xs leading-relaxed text-sol-amber"
+          className="rounded-[4px] border border-[#7a4f0b]/30 bg-[#fbf6ec] p-4 text-[14px] leading-relaxed text-[#7a4f0b]"
         >
           <strong>초기 DB 설정 필요:</strong> Supabase SQL Editor에서{' '}
           <code>supabase/cms_schema.sql</code>을 한 번 실행하면 저장과 이미지 업로드 기능을 바로 사용할 수 있습니다.
@@ -80,7 +80,7 @@ export default function SiteContentEditor({
       )}
 
       {/* 탭 바 + 미리보기 링크 */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d8ddd9] pb-4">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="편집할 홈페이지 영역">
           {TABS.map((t) => {
             const active = activeTab === t.key;
@@ -94,10 +94,10 @@ export default function SiteContentEditor({
                   setActiveTab(t.key);
                   setFeedback(null);
                 }}
-                className={`rounded-full px-4 py-1.5 text-sm transition-all duration-[350ms] ease-[var(--ease-sol)] ${
+                className={`inline-flex min-h-[44px] items-center rounded-[6px] px-4 text-[15px] transition-colors ${
                   active
-                    ? 'bg-sol-forest font-semibold text-sol-surface'
-                    : 'border border-sol-border bg-sol-surface text-sol-muted hover:border-sol-forest hover:text-sol-deep'
+                    ? 'bg-[#1b4d35] font-semibold text-white'
+                    : 'border border-[#d8ddd9] bg-white text-[#222222] hover:border-[#1b4d35]'
                 }`}
               >
                 {t.label}
@@ -110,7 +110,7 @@ export default function SiteContentEditor({
           href={currentTabMeta.previewHref}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-forest transition-colors hover:border-sol-forest hover:bg-sol-recess"
+          className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#222222] bg-white px-4 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
         >
           {currentTabMeta.label} 보기 ↗
         </a>
@@ -119,17 +119,17 @@ export default function SiteContentEditor({
       {feedback && (
         <p
           role={feedback.ok ? 'status' : 'alert'}
-          className={`rounded-2xl border px-4 py-2.5 text-sm ${
+          className={`rounded-[4px] border px-4 py-3 text-[15px] ${
             feedback.ok
-              ? 'border-sol-forest/30 bg-sol-mint/35 text-sol-deep'
-              : 'border-sol-crimson/30 bg-sol-crimson-soft text-sol-crimson'
+              ? 'border-[#1b4d35]/30 bg-[#edf4f0] text-[#222222]'
+              : 'border-[#9e2a2b]/30 bg-[#fbeaea] text-[#9e2a2b]'
           }`}
         >
           {feedback.message}
         </p>
       )}
 
-      <div className="space-y-6 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
+      <div className="space-y-6 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 sm:p-8">
         {activeTab === 'home' && (
           <HomeTab
             data={content.home}
@@ -167,12 +167,12 @@ export default function SiteContentEditor({
         )}
 
         {/* 하단 저장/초기화 바 */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sol-border pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#d8ddd9] pt-5">
           <button
             type="button"
             disabled={isPending || !cmsTableReady}
             onClick={handleReset}
-            className="rounded-full border border-sol-border bg-sol-bg px-4 py-2 text-xs font-semibold text-sol-muted transition-colors hover:border-sol-crimson hover:text-sol-crimson disabled:opacity-40"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#555e59] transition-colors hover:border-[#9e2a2b] hover:text-[#9e2a2b] disabled:opacity-40"
           >
             기본값으로 초기화
           </button>
@@ -181,7 +181,7 @@ export default function SiteContentEditor({
             type="button"
             disabled={isPending || !cmsTableReady}
             onClick={handleSave}
-            className="rounded-full bg-sol-forest px-6 py-2.5 text-sm font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
           >
             {isPending ? '저장 중...' : `${currentTabMeta.label} 변경사항 저장`}
           </button>

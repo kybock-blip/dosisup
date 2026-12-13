@@ -45,8 +45,8 @@ export function EventCreateForm({
   }
 
   return (
-    <section className="rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-      <h2 className="text-lg font-bold text-sol-deep">새 교육·행사 공고 등록</h2>
+    <section className="rounded-[4px] border border-[#d8ddd9] bg-white p-6 sm:p-8">
+      <h2 className="text-lg font-bold text-[#222222]">새 교육·행사 공고 등록</h2>
       <form
         ref={formRef}
         action={(fd) =>
@@ -55,10 +55,10 @@ export function EventCreateForm({
             setPosterUrl('');
           })
         }
-        className="mt-5 grid gap-3 sm:grid-cols-6"
+        className="mt-5 grid gap-4 sm:grid-cols-6"
       >
         <div className="sm:col-span-3">
-          <label htmlFor="ev-title" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-title" className="block text-[14px] font-semibold text-[#222222]">
             공고 제목
           </label>
           <input
@@ -70,7 +70,7 @@ export function EventCreateForm({
           />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="ev-cat" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-cat" className="block text-[14px] font-semibold text-[#222222]">
             구분
           </label>
           <select id="ev-cat" name="category" defaultValue={EVENT_CATEGORIES[0]} className={inputClassName}>
@@ -82,45 +82,45 @@ export function EventCreateForm({
           </select>
         </div>
         <div>
-          <label htmlFor="ev-cap" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-cap" className="block text-[14px] font-semibold text-[#222222]">
             정원 (0=무제한)
           </label>
           <input id="ev-cap" name="capacity" type="number" min={0} defaultValue={30} className={inputClassName} />
         </div>
 
         <div>
-          <label htmlFor="ev-start" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-start" className="block text-[14px] font-semibold text-[#222222]">
             접수 시작일
           </label>
           <input id="ev-start" name="apply_start" type="date" required defaultValue={today} className={inputClassName} />
         </div>
         <div>
-          <label htmlFor="ev-end" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-end" className="block text-[14px] font-semibold text-[#222222]">
             접수 마감일
           </label>
           <input id="ev-end" name="apply_end" type="date" required defaultValue={today} className={inputClassName} />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="ev-date" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-date" className="block text-[14px] font-semibold text-[#222222]">
             행사 일시
           </label>
           <input id="ev-date" name="event_date" placeholder="예: 2027.03.15(토) 14:00~17:00" className={inputClassName} />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="ev-loc" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-loc" className="block text-[14px] font-semibold text-[#222222]">
             장소
           </label>
           <input id="ev-loc" name="location" placeholder="예: 수원시 장안구 연수원 대강당" className={inputClassName} />
         </div>
 
         <div className="sm:col-span-4">
-          <label htmlFor="ev-summary" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-summary" className="block text-[14px] font-semibold text-[#222222]">
             한 줄 요약
           </label>
           <input id="ev-summary" name="summary" placeholder="목록 카드에 표시될 요약 문구" className={inputClassName} />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="ev-override" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-override" className="block text-[14px] font-semibold text-[#222222]">
             상태 제어
           </label>
           <select id="ev-override" name="status_override" defaultValue="auto" className={inputClassName}>
@@ -133,7 +133,7 @@ export function EventCreateForm({
         </div>
 
         <div className="sm:col-span-4">
-          <label htmlFor="ev-poster" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-poster" className="block text-[14px] font-semibold text-[#222222]">
             포스터 이미지 URL (선택)
           </label>
           <input
@@ -149,7 +149,7 @@ export function EventCreateForm({
         <div className="flex items-end sm:col-span-2">
           <label
             htmlFor="ev-poster-file"
-            className={`w-full cursor-pointer rounded-full border border-sol-forest bg-sol-recess px-4 py-2 text-center text-xs font-semibold text-sol-forest hover:bg-sol-mint/40 sm:w-auto ${
+            className={`inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[6px] border border-[#1b4d35] bg-[#f6f7f6] px-4 py-2 text-center text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] sm:w-auto ${
               uploadingPoster ? 'pointer-events-none opacity-50' : ''
             }`}
           >
@@ -166,7 +166,7 @@ export function EventCreateForm({
         </div>
 
         <div className="sm:col-span-6">
-          <label htmlFor="ev-content" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="ev-content" className="block text-[14px] font-semibold text-[#222222]">
             상세 안내 내용
           </label>
           <textarea
@@ -182,7 +182,7 @@ export function EventCreateForm({
           <button
             type="submit"
             disabled={isPending || !eventsTableReady}
-            className="rounded-full bg-sol-forest px-6 py-2 text-xs font-semibold text-sol-surface hover:bg-sol-deep disabled:opacity-50"
+            className="min-h-[44px] rounded-[6px] bg-[#1b4d35] px-6 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
           >
             {isPending ? '저장 중...' : '+ 행사 공고 등록'}
           </button>

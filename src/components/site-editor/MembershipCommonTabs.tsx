@@ -55,9 +55,9 @@ export function MembershipTab({
         onChange={(eligibilityDesc) => updateSection('membership', { eligibilityDesc })}
       />
 
-      <div className="space-y-3 border-t border-sol-border pt-5">
+      <div className="space-y-3 border-t border-[#d8ddd9] pt-5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-sol-forest">회원 구분 및 자격</span>
+          <span className="text-[14px] font-bold text-[#1b4d35]">회원 구분 및 자격</span>
           <button
             type="button"
             onClick={() =>
@@ -65,14 +65,14 @@ export function MembershipTab({
                 memberTypes: [...data.memberTypes, { name: '', desc: '' }],
               })
             }
-            className="text-xs font-semibold text-sol-forest underline-offset-4 hover:underline"
+            className="min-h-[44px] text-[14px] font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
           >
             + 회원 유형 추가
           </button>
         </div>
         <div className="space-y-2.5">
           {data.memberTypes.map((m, idx) => (
-            <div key={idx} className="grid gap-2 rounded-2xl border border-sol-border bg-sol-bg/60 p-3.5 sm:grid-cols-12">
+            <div key={idx} className="grid gap-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5 sm:grid-cols-12">
               <div className="sm:col-span-3">
                 <TextField
                   id={`mt-name-${idx}`}
@@ -106,7 +106,7 @@ export function MembershipTab({
                       memberTypes: data.memberTypes.filter((_, i) => i !== idx),
                     })
                   }
-                  className="py-2 text-xs font-semibold text-sol-crimson hover:underline disabled:opacity-30"
+                  className="min-h-[44px] py-2 text-[14px] font-semibold text-[#9e2a2b] hover:underline disabled:opacity-30"
                 >
                   삭제
                 </button>
@@ -116,7 +116,7 @@ export function MembershipTab({
         </div>
       </div>
 
-      <div className="border-t border-sol-border pt-5">
+      <div className="border-t border-[#d8ddd9] pt-5">
         <StringListEditor
           idPrefix="mem-acts"
           label="회원 활동 안내"
@@ -125,7 +125,7 @@ export function MembershipTab({
         />
       </div>
 
-      <div className="grid gap-4 border-t border-sol-border pt-5 sm:grid-cols-2">
+      <div className="grid gap-4 border-t border-[#d8ddd9] pt-5 sm:grid-cols-2">
         <TextAreaField
           id="mem-proc"
           label="가입 절차 안내 박스"

@@ -31,7 +31,7 @@ interface Props {
 }
 
 const INPUT_CLS =
-  'mt-1.5 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 function initFields(initialDoc?: DocumentRow): DocTypeFieldsState {
   const p = (initialDoc?.payload ?? {}) as Record<string, unknown>;
@@ -244,11 +244,11 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-7 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8"
+      className="space-y-7 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-5 sm:p-8"
     >
       {/* 01 양식 선택 */}
       <div>
-        <span className="block text-xs font-bold tracking-wider text-sol-forest uppercase">
+        <span className="block text-[14px] font-bold text-[#1b4d35]">
           01 · 결재 양식 {isEdit ? '(재상신 시 고정)' : ''}
         </span>
         <div className="mt-2.5 flex flex-wrap gap-2">
@@ -259,10 +259,10 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
               disabled={isEdit && type !== k}
               aria-pressed={type === k}
               onClick={() => !isEdit && setType(k)}
-              className={`rounded-full px-4 py-2 text-sm transition-all duration-[350ms] ease-[var(--ease-sol)] ${
+              className={`inline-flex min-h-[44px] items-center rounded-[6px] px-4 text-[14px] transition-colors ${
                 type === k
-                  ? 'bg-sol-forest font-semibold text-sol-surface'
-                  : 'border border-sol-border bg-sol-bg text-sol-deep hover:border-sol-forest disabled:opacity-40'
+                  ? 'bg-[#1b4d35] font-semibold text-white'
+                  : 'border border-[#d8ddd9] bg-white text-[#222222] hover:border-[#1b4d35] disabled:opacity-40'
               }`}
             >
               {DOC_TYPE_LABEL[k]}
@@ -284,7 +284,7 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
 
       {/* 03 제목 */}
       <div>
-        <label htmlFor="doc-title" className="block text-xs font-bold tracking-wider text-sol-forest uppercase">
+        <label htmlFor="doc-title" className="block text-[14px] font-bold text-[#1b4d35]">
           03 · 제목
         </label>
         <input
@@ -308,8 +308,8 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
       />
 
       {/* 04 본문 */}
-      <div className="border-t border-sol-border pt-6">
-        <label htmlFor="doc-content" className="block text-xs font-bold tracking-wider text-sol-forest uppercase">
+      <div className="border-t border-[#d8ddd9] pt-6">
+        <label htmlFor="doc-content" className="block text-[14px] font-bold text-[#1b4d35]">
           04 · {type === 'trip' ? '출장 목적 및 결과 요약' : '상세 내용'}
         </label>
         <textarea
@@ -318,7 +318,7 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
           required={type !== 'expense'}
           value={content}
           onChange={(e) => setContent(e.target.value)}
-          className={INPUT_CLS}
+          className="mt-1.5 w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2.5 text-[15px] leading-[1.7] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
         />
       </div>
 
@@ -334,7 +334,7 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
 
       {isEdit && (
         <div>
-          <label htmlFor="resubmit-comment" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="resubmit-comment" className="block text-[14px] font-semibold text-[#222222]">
             재상신 메모 (선택)
           </label>
           <input
@@ -349,23 +349,23 @@ export default function NewDocumentForm({ currentUserId, profiles, initialDoc }:
       )}
 
       {error && (
-        <p role="alert" className="rounded-2xl border border-sol-crimson/30 bg-sol-crimson-soft px-4 py-2.5 text-sm text-sol-crimson">
+        <p role="alert" className="rounded-[4px] border border-[#9e2a2b]/30 bg-[#fbeaea] px-4 py-3 text-[15px] text-[#9e2a2b]">
           {error}
         </p>
       )}
 
-      <div className="flex justify-end gap-2.5 border-t border-sol-border pt-5">
+      <div className="flex justify-end gap-3 border-t border-[#d8ddd9] pt-5">
         <button
           type="button"
           onClick={() => router.back()}
-          className="rounded-full border border-sol-border bg-sol-bg px-5 py-2 text-sm font-medium text-sol-deep transition-colors hover:border-sol-forest"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[15px] font-medium text-[#222222] transition-colors hover:bg-[#f6f7f6]"
         >
           취소
         </button>
         <button
           type="submit"
           disabled={submitting || uploading}
-          className="rounded-full bg-sol-forest px-6 py-2 text-sm font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
         >
           {submitting ? '처리 중...' : isEdit ? '수정 후 재상신' : '결재 상신'}
         </button>

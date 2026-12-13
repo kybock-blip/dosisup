@@ -20,7 +20,7 @@ interface Props {
 }
 
 const FIELD_CLS =
-  'rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 export default function AdminMemberManager({ members, currentUserId, hasAdminKey }: Props) {
   const router = useRouter();
@@ -69,21 +69,18 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
   return (
     <section
       id="staff-accounts"
-      className="space-y-6 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8"
+      className="space-y-6 rounded-[4px] border border-[#d8ddd9] bg-white p-6 sm:p-8"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#d8ddd9] pb-4">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            PERSONNEL &amp; ROLES
-          </p>
-          <h1 className="mt-1 text-xl font-bold text-sol-deep">임직원 계정·직책·권한 관리</h1>
-          <p className="mt-1.5 text-xs text-sol-muted">
+          <h2 className="text-[20px] font-bold text-[#222222]">임직원 계정·직책·권한 관리</h2>
+          <p className="mt-1 text-[14px] text-[#555e59]">
             직책에 &quot;국장&quot;, &quot;이사장&quot;을 입력하면 기안 시 기본 결재선(국장 → 이사장)으로 자동 선택됩니다.
           </p>
         </div>
         <Link
           href="/intranet/admin/members"
-          className="rounded-full border border-sol-forest bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-mint/40"
+          className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0]"
         >
           전체 회원·가입승인·분과 관리 →
         </Link>
@@ -92,10 +89,10 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
       {feedback && (
         <p
           role={feedback.ok ? 'status' : 'alert'}
-          className={`rounded-2xl border px-4 py-2.5 text-sm ${
+          className={`rounded-[4px] border px-4 py-3 text-[15px] ${
             feedback.ok
-              ? 'border-sol-forest/30 bg-sol-mint/35 text-sol-deep'
-              : 'border-sol-crimson/30 bg-sol-crimson-soft text-sol-crimson'
+              ? 'border-[#1b4d35]/30 bg-[#edf4f0] text-[#222222]'
+              : 'border-[#9e2a2b]/30 bg-[#fbeaea] text-[#9e2a2b]'
           }`}
         >
           {feedback.message}
@@ -103,13 +100,13 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
       )}
 
       {/* 신규 임직원 계정 생성 */}
-      <div className="rounded-2xl border border-sol-mint/70 bg-sol-bg/70 p-5">
-        <h2 className="text-sm font-bold text-sol-deep">신규 임직원 계정 생성</h2>
+      <div className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-5">
+        <h3 className="text-[16px] font-bold text-[#222222]">신규 임직원 계정 생성</h3>
 
         {!hasAdminKey && (
           <p
             role="status"
-            className="mt-2.5 rounded-xl border border-sol-amber/30 bg-sol-sun-soft px-3.5 py-2.5 text-xs leading-relaxed text-sol-amber"
+            className="mt-2.5 rounded-[4px] border border-[#7a4f0b]/30 bg-[#fbf6ec] px-3.5 py-2.5 text-[14px] leading-relaxed text-[#7a4f0b]"
           >
             계정 생성·삭제 기능을 사용하려면 로컬 <code>.env.local</code>과 Vercel 환경변수에{' '}
             <code>SUPABASE_SERVICE_ROLE_KEY</code>를 설정한 뒤 다시 배포해야 합니다.
@@ -118,7 +115,7 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
 
         <form ref={createFormRef} action={handleCreate} className="mt-4 grid gap-3 sm:grid-cols-6">
           <div className="sm:col-span-2">
-            <label htmlFor="new-email" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-email" className="block text-[14px] font-semibold text-[#222222]">
               이메일
             </label>
             <input
@@ -127,11 +124,11 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
               type="email"
               required
               placeholder="name@example.com"
-              className={`mt-1 w-full bg-sol-surface ${FIELD_CLS}`}
+              className={`mt-1 w-full ${FIELD_CLS}`}
             />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="new-password" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-password" className="block text-[14px] font-semibold text-[#222222]">
               초기 비밀번호 (6자 이상)
             </label>
             <input
@@ -141,11 +138,11 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
               required
               minLength={6}
               placeholder="6자 이상 입력"
-              className={`mt-1 w-full bg-sol-surface ${FIELD_CLS}`}
+              className={`mt-1 w-full ${FIELD_CLS}`}
             />
           </div>
           <div>
-            <label htmlFor="new-name" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-name" className="block text-[14px] font-semibold text-[#222222]">
               이름
             </label>
             <input
@@ -154,11 +151,11 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
               type="text"
               required
               placeholder="홍길동"
-              className={`mt-1 w-full bg-sol-surface ${FIELD_CLS}`}
+              className={`mt-1 w-full ${FIELD_CLS}`}
             />
           </div>
           <div>
-            <label htmlFor="new-position" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-position" className="block text-[14px] font-semibold text-[#222222]">
               직책
             </label>
             <input
@@ -167,20 +164,20 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
               type="text"
               defaultValue="담당자"
               placeholder="담당자/국장/이사장"
-              className={`mt-1 w-full bg-sol-surface ${FIELD_CLS}`}
+              className={`mt-1 w-full ${FIELD_CLS}`}
             />
           </div>
 
           <div className="flex flex-wrap items-end justify-between gap-3 sm:col-span-6">
             <div>
-              <label htmlFor="new-role" className="block text-xs font-semibold text-sol-muted">
+              <label htmlFor="new-role" className="block text-[14px] font-semibold text-[#222222]">
                 권한
               </label>
               <select
                 id="new-role"
                 name="role"
                 defaultValue="member"
-                className={`mt-1 bg-sol-surface ${FIELD_CLS}`}
+                className={`mt-1 ${FIELD_CLS}`}
               >
                 <option value="member">일반</option>
                 <option value="admin">관리자</option>
@@ -189,7 +186,7 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
             <button
               type="submit"
               disabled={isPending || !hasAdminKey}
-              className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
             >
               {isPending ? '처리 중...' : '계정 생성'}
             </button>
@@ -198,13 +195,13 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
       </div>
 
       {/* 기존 임직원 직책·권한 수정 및 삭제 */}
-      <div className="divide-y divide-sol-border">
+      <div className="divide-y divide-[#d8ddd9]">
         {members.map((m) => {
           const isSelf = m.id === currentUserId;
           return (
             <div
               key={m.id}
-              className="flex flex-col gap-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
             >
               <form
                 action={handleUpdate}
@@ -212,7 +209,7 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
               >
                 <input type="hidden" name="id" value={m.id} />
                 {m.email && (
-                  <span className="w-full truncate font-mono text-xs text-sol-muted sm:w-48" title={m.email}>
+                  <span className="w-full truncate font-mono text-[14px] text-[#555e59] sm:w-48" title={m.email}>
                     {m.email}
                   </span>
                 )}
@@ -243,7 +240,7 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
                   <button
                     type="submit"
                     disabled={isPending}
-                    className="rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
+                    className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
                   >
                     저장
                   </button>
@@ -255,7 +252,7 @@ export default function AdminMemberManager({ members, currentUserId, hasAdminKey
                   type="button"
                   disabled={isPending}
                   onClick={() => handleDelete(m)}
-                  className="self-start text-xs font-semibold text-sol-crimson underline-offset-4 hover:underline disabled:opacity-50 sm:self-center"
+                  className="min-h-[44px] self-start px-2 text-[14px] font-semibold text-[#9e2a2b] underline-offset-4 hover:underline disabled:opacity-50 sm:self-center"
                 >
                   계정 삭제
                 </button>

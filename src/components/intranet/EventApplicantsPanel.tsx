@@ -45,13 +45,10 @@ export function EventApplicantsPanel({
   onStatusChange: (reg: EventRegistrationRow, status: RegistrationStatus) => void;
 }) {
   return (
-    <section className="space-y-4 rounded-3xl border border-sol-mint bg-sol-surface p-6 sm:p-8">
+    <section className="space-y-4 rounded-[4px] border border-[#1b4d35]/30 bg-white p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            APPLICANTS
-          </p>
-          <h2 className="mt-1 text-lg font-bold text-sol-deep">
+          <h2 className="text-lg font-bold text-[#222222]">
             {event.title} · 신청자 명단 ({registrations.length}명)
           </h2>
         </div>
@@ -59,20 +56,20 @@ export function EventApplicantsPanel({
           type="button"
           disabled={registrations.length === 0}
           onClick={() => downloadCsv(event, registrations)}
-          className="rounded-full border border-sol-forest bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-mint/40 disabled:opacity-40"
+          className="min-h-[44px] rounded-[6px] border border-[#1b4d35] bg-[#f6f7f6] px-4 py-2 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] disabled:opacity-40"
         >
           엑셀 호환 CSV 다운로드 ↓
         </button>
       </div>
 
       {registrations.length === 0 ? (
-        <p className="rounded-2xl border border-sol-border bg-sol-bg p-6 text-sm text-sol-muted">
+        <p className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 text-[15px] text-[#555e59]">
           아직 신청자가 없습니다.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-sol-border">
-          <table className="w-full min-w-[720px] border-collapse text-left text-xs">
-            <thead className="border-b border-sol-border bg-sol-recess/80 text-sol-muted">
+        <div className="overflow-x-auto rounded-[4px] border border-[#d8ddd9]">
+          <table className="w-full min-w-[720px] border-collapse border-t-2 border-[#222222] text-left text-[14px]">
+            <thead className="border-b border-[#d8ddd9] bg-[#ecefed] text-[#222222]">
               <tr>
                 <th className="px-3.5 py-3 font-semibold">성명</th>
                 <th className="px-3.5 py-3 font-semibold">연락처</th>
@@ -84,21 +81,21 @@ export function EventApplicantsPanel({
                 <th className="px-3.5 py-3 font-semibold">처리</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-sol-border/70">
+            <tbody className="divide-y divide-[#d8ddd9]">
               {registrations.map((r) => (
-                <tr key={r.id} className="hover:bg-sol-bg/60">
-                  <td className="px-3.5 py-3 font-semibold text-sol-deep">{r.name}</td>
-                  <td className="px-3.5 py-3 font-mono text-sol-muted">{r.phone}</td>
-                  <td className="px-3.5 py-3 font-mono text-sol-muted">{r.email}</td>
-                  <td className="px-3.5 py-3 text-sol-deep">{r.specialty || '-'}</td>
-                  <td className="max-w-[200px] truncate px-3.5 py-3 text-sol-muted" title={r.note}>
+                <tr key={r.id} className="hover:bg-[#f6f7f6]">
+                  <td className="px-3.5 py-3 font-semibold text-[#222222]">{r.name}</td>
+                  <td className="px-3.5 py-3 font-mono text-[#555e59] tabular-nums">{r.phone}</td>
+                  <td className="px-3.5 py-3 font-mono text-[#555e59]">{r.email}</td>
+                  <td className="px-3.5 py-3 text-[#222222]">{r.specialty || '-'}</td>
+                  <td className="max-w-[200px] truncate px-3.5 py-3 text-[#555e59]" title={r.note}>
                     {r.note || '-'}
                   </td>
-                  <td className="px-3.5 py-3 font-mono text-sol-muted tabular-nums">
+                  <td className="px-3.5 py-3 font-mono text-[#555e59] tabular-nums">
                     {formatDate(r.created_at)}
                   </td>
                   <td className="whitespace-nowrap px-3.5 py-3">
-                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${REG_STATUS_BADGE[r.status]}`}>
+                    <span className={`inline-block rounded-[4px] px-2.5 py-0.5 text-[13px] font-semibold ${REG_STATUS_BADGE[r.status]}`}>
                       {REG_STATUS_LABEL[r.status]}
                     </span>
                   </td>
@@ -110,7 +107,7 @@ export function EventApplicantsPanel({
                           type="button"
                           disabled={isPending || r.status === st}
                           onClick={() => onStatusChange(r, st)}
-                          className="rounded-full border border-sol-border bg-sol-bg px-2.5 py-0.5 text-[11px] font-medium text-sol-deep hover:border-sol-forest disabled:opacity-35"
+                          className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-[#f6f7f6] px-3 py-1 text-[13px] font-medium text-[#222222] transition-colors hover:border-[#1b4d35] disabled:opacity-35"
                         >
                           {REG_STATUS_LABEL[st]}
                         </button>

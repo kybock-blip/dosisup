@@ -23,21 +23,18 @@ export default async function AdminSitePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#d8ddd9] pb-4">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            SITE CONTENT MANAGEMENT
-          </p>
-          <h1 className="mt-1 text-2xl font-bold text-sol-deep">홈페이지 내용·이미지 관리</h1>
-          <p className="mt-1 text-xs text-sol-muted">
+          <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222]">홈페이지 내용·이미지 관리</h1>
+          <p className="mt-1.5 text-[15px] text-[#555e59]">
             공개 홈페이지(메인·협회소개·주요사업·회원안내·공통 푸터)의 문구와 이미지를 수정하고 즉시 반영합니다.
           </p>
         </div>
         <Link
           href="/intranet/admin"
-          className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
+          className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#222222] hover:border-[#1b4d35]"
         >
-          ← 임직원·공지 관리로
+          ← 관리자 홈으로
         </Link>
       </div>
 

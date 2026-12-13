@@ -88,13 +88,10 @@ export function AccountingExpenseDetail({
   row: MergedCategoryRow;
 }) {
   return (
-    <section className="space-y-4 rounded-3xl border border-sol-mint bg-sol-surface p-6 sm:p-8">
+    <section className="space-y-4 rounded-[4px] border border-[#1b4d35]/30 bg-white p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            APPROVED EXPENSES DETAIL
-          </p>
-          <h2 className="mt-1 text-lg font-bold text-sol-deep">
+          <h2 className="text-lg font-bold text-[#222222]">
             {row.category} · 승인 지출결의서 내역 ({row.docs.length}건)
           </h2>
         </div>
@@ -102,20 +99,20 @@ export function AccountingExpenseDetail({
           type="button"
           disabled={row.docs.length === 0}
           onClick={() => downloadCategoryDocsCsv(selectedYear, row)}
-          className="rounded-full border border-sol-forest bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-forest hover:bg-sol-mint/40 disabled:opacity-40"
+          className="min-h-[44px] rounded-[6px] border border-[#1b4d35] bg-[#f6f7f6] px-4 py-2 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] disabled:opacity-40"
         >
           선택 항목 CSV 다운로드 ↓
         </button>
       </div>
 
       {row.docs.length === 0 ? (
-        <p className="rounded-2xl border border-sol-border bg-sol-bg p-6 text-sm text-sol-muted">
+        <p className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 text-[15px] text-[#555e59]">
           {selectedYear}년도에 승인 완료된 지출결의서가 없습니다.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-sol-border">
-          <table className="w-full min-w-[640px] border-collapse text-left text-xs">
-            <thead className="border-b border-sol-border bg-sol-recess/80 text-sol-muted">
+        <div className="overflow-x-auto rounded-[4px] border border-[#d8ddd9]">
+          <table className="w-full min-w-[640px] border-collapse border-t-2 border-[#222222] text-left text-[14px]">
+            <thead className="border-b border-[#d8ddd9] bg-[#ecefed] text-[#222222]">
               <tr>
                 <th className="px-3.5 py-3 font-semibold">문서번호</th>
                 <th className="px-3.5 py-3 font-semibold">제목</th>
@@ -125,26 +122,26 @@ export function AccountingExpenseDetail({
                 <th className="px-3.5 py-3 text-right font-semibold">금액</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-sol-border/70">
+            <tbody className="divide-y divide-[#d8ddd9]">
               {row.docs.map((d) => (
-                <tr key={d.id} className="hover:bg-sol-bg/60">
-                  <td className="whitespace-nowrap px-3.5 py-3 font-mono text-sol-muted tabular-nums">
+                <tr key={d.id} className="hover:bg-[#f6f7f6]">
+                  <td className="whitespace-nowrap px-3.5 py-3 font-mono text-[#555e59] tabular-nums">
                     {d.doc_no}
                   </td>
-                  <td className="px-3.5 py-3 font-semibold text-sol-deep">
+                  <td className="px-3.5 py-3 font-semibold text-[#222222]">
                     <Link
                       href={`/intranet/docs/${d.id}`}
-                      className="underline-offset-4 hover:text-sol-forest hover:underline"
+                      className="underline-offset-4 hover:text-[#1b4d35] hover:underline"
                     >
                       {d.title}
                     </Link>
                   </td>
-                  <td className="whitespace-nowrap px-3.5 py-3 text-sol-muted">{d.authorName}</td>
-                  <td className="whitespace-nowrap px-3.5 py-3 text-sol-deep">{d.payee || '-'}</td>
-                  <td className="whitespace-nowrap px-3.5 py-3 font-mono text-sol-muted tabular-nums">
+                  <td className="whitespace-nowrap px-3.5 py-3 text-[#555e59]">{d.authorName}</td>
+                  <td className="whitespace-nowrap px-3.5 py-3 text-[#222222]">{d.payee || '-'}</td>
+                  <td className="whitespace-nowrap px-3.5 py-3 font-mono text-[#555e59] tabular-nums">
                     {d.payDate}
                   </td>
-                  <td className="whitespace-nowrap px-3.5 py-3 text-right font-mono font-semibold text-sol-forest tabular-nums">
+                  <td className="whitespace-nowrap px-3.5 py-3 text-right font-mono font-semibold text-[#1b4d35] tabular-nums">
                     {formatKRW(d.amount)}
                   </td>
                 </tr>

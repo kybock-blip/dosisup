@@ -5,7 +5,7 @@ import { uploadSiteImageAction, type CmsActionResult } from '@/app/intranet/admi
 import type { SiteContent, SiteSectionKey } from '@/lib/site-content';
 
 export const INPUT_CLS =
-  'mt-1 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'mt-1 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 export type UpdateSectionFn = <K extends SiteSectionKey>(
   key: K,
@@ -31,7 +31,7 @@ export function TextField({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs font-semibold text-sol-muted">
+      <label htmlFor={id} className="block text-[14px] font-semibold text-[#222222]">
         {label}
       </label>
       <input
@@ -61,7 +61,7 @@ export function TextAreaField({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs font-semibold text-sol-muted">
+      <label htmlFor={id} className="block text-[14px] font-semibold text-[#222222]">
         {label}
       </label>
       <textarea
@@ -113,13 +113,13 @@ export function ImageUploadField({
   }
 
   return (
-    <div className="space-y-3 rounded-2xl border border-sol-mint/70 bg-sol-bg/70 p-4">
+    <div className="space-y-3 rounded-[4px] border border-[#d8ddd9] bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-bold text-sol-forest">{label}</span>
+        <span className="text-[14px] font-bold text-[#1b4d35]">{label}</span>
         <div className="flex flex-wrap items-center gap-2">
           <label
             htmlFor={`${id}-file`}
-            className={`cursor-pointer rounded-full border border-sol-forest bg-sol-surface px-3.5 py-1 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-recess ${
+            className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] ${
               disabled || uploading ? 'pointer-events-none opacity-50' : ''
             }`}
           >
@@ -137,7 +137,7 @@ export function ImageUploadField({
             <button
               type="button"
               onClick={() => onChange('')}
-              className="rounded-full border border-sol-crimson/40 bg-sol-surface px-3 py-1 text-xs font-semibold text-sol-crimson hover:bg-sol-crimson-soft"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#9e2a2b] bg-white px-4 text-[14px] font-semibold text-[#9e2a2b] hover:bg-[#fbeaea]"
             >
               이미지 제거
             </button>
@@ -146,7 +146,7 @@ export function ImageUploadField({
       </div>
 
       {url && (
-        <div className="overflow-hidden rounded-xl border border-sol-border bg-sol-surface">
+        <div className="overflow-hidden rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url} alt={label} className="max-h-48 w-full object-cover" />
         </div>
@@ -179,16 +179,16 @@ export function StringListEditor({
   addLabel?: string;
 }) {
   const itemCls =
-    'w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+    'min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold text-sol-forest">{label}</span>
+        <span className="text-[14px] font-bold text-[#1b4d35]">{label}</span>
         <button
           type="button"
           onClick={() => onChange([...items, ''])}
-          className="text-xs font-semibold text-sol-forest underline-offset-4 hover:underline"
+          className="min-h-[44px] text-[14px] font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
         >
           {addLabel}
         </button>
@@ -218,7 +218,7 @@ export function StringListEditor({
             type="button"
             disabled={items.length <= 1}
             onClick={() => onChange(items.filter((_, i) => i !== idx))}
-            className="mt-2 shrink-0 text-xs font-semibold text-sol-crimson hover:underline disabled:opacity-30"
+            className="min-h-[44px] shrink-0 px-2 text-[14px] font-semibold text-[#9e2a2b] hover:underline disabled:opacity-30"
           >
             삭제
           </button>

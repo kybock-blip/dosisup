@@ -36,18 +36,13 @@ export default async function EditDocumentPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            REVISION &amp; RESUBMIT
-          </p>
-          <h1 className="mt-1 text-2xl font-bold text-sol-deep">
-            문서 수정 및 재상신 ({doc.doc_no})
-          </h1>
-        </div>
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#d8ddd9] pb-4">
+        <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222]">
+          문서 수정 및 재상신 ({doc.doc_no})
+        </h1>
         <Link
           href={`/intranet/docs/${doc.id}`}
-          className="text-xs font-semibold text-sol-forest hover:underline underline-offset-4"
+          className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#1b4d35] hover:underline underline-offset-4"
         >
           ← 문서 보기로
         </Link>

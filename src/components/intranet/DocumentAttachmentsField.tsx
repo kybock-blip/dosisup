@@ -82,14 +82,14 @@ export function DocumentAttachmentsField({
   }
 
   return (
-    <div className="space-y-4 rounded-2xl border border-sol-border bg-sol-bg/60 p-5">
+    <div className="space-y-4 rounded-[4px] border border-[#d8ddd9] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-bold tracking-wider text-sol-forest uppercase">
+        <span className="text-[14px] font-bold text-[#1b4d35]">
           05 · 첨부파일 (다중 · 문서 10MB / 이미지 5MB 이하) &amp; 외부 링크
         </span>
         <label
           htmlFor="doc-files"
-          className={`cursor-pointer rounded-full border border-sol-forest bg-sol-surface px-4 py-1 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-recess ${
+          className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] ${
             uploading ? 'pointer-events-none opacity-50' : ''
           }`}
         >
@@ -112,7 +112,7 @@ export function DocumentAttachmentsField({
           value={extLabel}
           onChange={(e) => setExtLabel(e.target.value)}
           placeholder="외부 링크 이름 (예: 대용량 증빙 PDF)"
-          className="rounded-xl border border-sol-border bg-sol-surface px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:outline-none sm:col-span-4"
+          className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none sm:col-span-4"
         />
         <input
           aria-label="외부 자료 URL"
@@ -120,35 +120,35 @@ export function DocumentAttachmentsField({
           value={extUrl}
           onChange={(e) => setExtUrl(e.target.value)}
           placeholder="https://drive.google.com/..."
-          className="rounded-xl border border-sol-border bg-sol-surface px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:outline-none sm:col-span-6"
+          className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none sm:col-span-6"
         />
         <button
           type="button"
           onClick={addExternalLink}
-          className="rounded-full border border-sol-border bg-sol-surface px-3 py-1.5 text-xs font-semibold text-sol-forest hover:border-sol-forest sm:col-span-2"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#d8ddd9] bg-[#f6f7f6] px-3 text-[14px] font-semibold text-[#1b4d35] hover:border-[#1b4d35] sm:col-span-2"
         >
           링크 추가
         </button>
       </div>
 
       {attachments.length > 0 && (
-        <ul className="space-y-2">
+        <ul className="divide-y divide-[#d8ddd9] rounded-[4px] border border-[#d8ddd9]">
           {attachments.map((att, idx) => (
             <li
               key={`${att.name}-${idx}`}
-              className="flex items-center justify-between gap-3 rounded-xl border border-sol-border bg-sol-surface px-3.5 py-2 text-xs"
+              className="flex items-center justify-between gap-3 px-4 py-2.5 text-[14px]"
             >
-              <span className="truncate font-medium text-sol-deep">
+              <span className="truncate font-medium text-[#222222]">
                 {att.url ? '[외부 링크] ' : ''}
                 {att.name}
                 {att.size ? (
-                  <span className="ml-2 font-mono text-sol-muted">({formatFileSize(att.size)})</span>
+                  <span className="ml-2 font-mono text-[#555e59]">({formatFileSize(att.size)})</span>
                 ) : null}
               </span>
               <button
                 type="button"
                 onClick={() => setAttachments((prev) => prev.filter((_, i) => i !== idx))}
-                className="shrink-0 font-semibold text-sol-crimson hover:underline"
+                className="min-h-[44px] shrink-0 px-2 font-semibold text-[#9e2a2b] hover:underline"
               >
                 삭제
               </button>

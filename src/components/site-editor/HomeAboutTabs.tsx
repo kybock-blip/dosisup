@@ -84,11 +84,11 @@ export function HomeTab({
         rows={3}
       />
 
-      <div className="space-y-3 border-t border-sol-border pt-5">
-        <span className="block text-xs font-bold text-sol-forest">OUR IMPACT 핵심 지표 (4개)</span>
+      <div className="space-y-3 border-t border-[#d8ddd9] pt-5">
+        <span className="block text-[14px] font-bold text-[#1b4d35]">핵심 현황 지표 (4개)</span>
         <div className="grid gap-3 sm:grid-cols-2">
           {data.highlights.map((h, idx) => (
-            <div key={idx} className="space-y-2 rounded-2xl border border-sol-border bg-sol-bg/60 p-3.5">
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5">
               <div className="grid grid-cols-2 gap-2">
                 <TextField
                   id={`hi-label-${idx}`}
@@ -120,7 +120,7 @@ export function HomeTab({
         </div>
       </div>
 
-      <div className="space-y-4 border-t border-sol-border pt-5">
+      <div className="space-y-4 border-t border-[#d8ddd9] pt-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField
             id="home-prog-h"
@@ -138,7 +138,7 @@ export function HomeTab({
 
         <div className="grid gap-3 sm:grid-cols-2">
           {data.corePrograms.map((p, idx) => (
-            <div key={idx} className="space-y-2 rounded-2xl border border-sol-border bg-sol-bg/60 p-4">
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-4">
               <div className="grid grid-cols-3 gap-2">
                 <TextField
                   id={`cp-code-${idx}`}
@@ -187,7 +187,7 @@ export function HomeTab({
         </div>
       </div>
 
-      <div className="grid gap-4 border-t border-sol-border pt-5 sm:grid-cols-2">
+      <div className="grid gap-4 border-t border-[#d8ddd9] pt-5 sm:grid-cols-2">
         <TextField
           id="home-join-title"
           label="우측 회원 참여 박스 제목"
@@ -243,7 +243,7 @@ export function AboutTab({
         />
       </div>
 
-      <div className="border-t border-sol-border pt-5">
+      <div className="border-t border-[#d8ddd9] pt-5">
         <StringListEditor
           idPrefix="about-purpose"
           label="설립 취지 및 목적 문단"
@@ -254,7 +254,7 @@ export function AboutTab({
         />
       </div>
 
-      <div className="border-t border-sol-border pt-5">
+      <div className="border-t border-[#d8ddd9] pt-5">
         <StringListEditor
           idPrefix="about-effects"
           label="기대 효과"
@@ -263,7 +263,7 @@ export function AboutTab({
         />
       </div>
 
-      <div className="space-y-4 border-t border-sol-border pt-5">
+      <div className="space-y-4 border-t border-[#d8ddd9] pt-5">
         <TextField
           id="about-org-sub"
           label="조직 안내 부제"
@@ -271,7 +271,7 @@ export function AboutTab({
           onChange={(orgSubtitle) => updateSection('about', { orgSubtitle })}
         />
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-sol-forest">기구 구성표</span>
+          <span className="text-[14px] font-bold text-[#1b4d35]">기구 구성표</span>
           <button
             type="button"
             onClick={() =>
@@ -279,14 +279,14 @@ export function AboutTab({
                 orgUnits: [...data.orgUnits, { name: '', members: '', role: '' }],
               })
             }
-            className="text-xs font-semibold text-sol-forest underline-offset-4 hover:underline"
+            className="min-h-[44px] text-[14px] font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
           >
             + 기구 추가
           </button>
         </div>
         <div className="space-y-3">
           {data.orgUnits.map((u, idx) => (
-            <div key={idx} className="grid gap-2 rounded-2xl border border-sol-border bg-sol-bg/60 p-3.5 sm:grid-cols-12">
+            <div key={idx} className="grid gap-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5 sm:grid-cols-12">
               <div className="sm:col-span-2">
                 <TextField
                   id={`org-name-${idx}`}
@@ -328,7 +328,7 @@ export function AboutTab({
                       orgUnits: data.orgUnits.filter((_, i) => i !== idx),
                     })
                   }
-                  className="py-2 text-xs font-semibold text-sol-crimson hover:underline disabled:opacity-30"
+                  className="min-h-[44px] py-2 text-[14px] font-semibold text-[#9e2a2b] hover:underline disabled:opacity-30"
                 >
                   삭제
                 </button>
@@ -338,7 +338,7 @@ export function AboutTab({
         </div>
       </div>
 
-      <div className="grid gap-4 border-t border-sol-border pt-5 sm:grid-cols-2">
+      <div className="grid gap-4 border-t border-[#d8ddd9] pt-5 sm:grid-cols-2">
         <TextField
           id="about-hq-addr"
           label="주사무소 예정 소재지"

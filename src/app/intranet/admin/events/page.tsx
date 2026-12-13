@@ -27,26 +27,23 @@ export default async function AdminEventsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#d8ddd9] pb-4">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            EVENTS &amp; REGISTRATIONS
-          </p>
-          <h1 className="mt-1 text-2xl font-bold text-sol-deep">교육·행사 및 신청자 관리</h1>
-          <p className="mt-1 text-xs text-sol-muted">
+          <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222]">교육·행사 및 신청자 관리</h1>
+          <p className="mt-1.5 text-[15px] text-[#555e59]">
             교육·행사 공고를 등록·수정하고 온라인 신청자 확인, 상태(접수·확정·취소) 변경 및 CSV 다운로드를 처리합니다.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/events"
-            className="rounded-full border border-sol-mint bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-mint/40"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 text-[14px] font-semibold text-[#1b4d35] hover:bg-[#edf4f0]"
           >
             공개 교육·행사 보기 ↗
           </Link>
           <Link
             href="/intranet/admin"
-            className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#222222] hover:border-[#1b4d35]"
           >
             ← 관리자 홈으로
           </Link>

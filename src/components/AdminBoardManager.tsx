@@ -23,7 +23,7 @@ interface Props {
 }
 
 const INPUT_CLS =
-  'mt-1 w-full rounded-xl border border-sol-border bg-sol-bg px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'mt-1 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 export default function AdminBoardManager({ boards, postCounts, boardsTableReady }: Props) {
   const router = useRouter();
@@ -73,7 +73,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
       {!boardsTableReady && (
         <div
           role="status"
-          className="rounded-2xl border border-sol-amber/30 bg-sol-sun-soft p-4 text-xs leading-relaxed text-sol-amber"
+          className="rounded-[4px] border border-[#7a4f0b]/30 bg-[#fbf6ec] p-4 text-[14px] leading-relaxed text-[#7a4f0b]"
         >
           <strong>초기 DB 마이그레이션 필요:</strong> Supabase SQL Editor에서{' '}
           <code>supabase/migrations/001_boards.sql</code>을 실행하면 기본 게시판 4종 생성 및 기존
@@ -84,10 +84,10 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
       {feedback && (
         <p
           role={feedback.ok ? 'status' : 'alert'}
-          className={`rounded-2xl border px-4 py-2.5 text-sm ${
+          className={`rounded-[4px] border px-4 py-3 text-[15px] ${
             feedback.ok
-              ? 'border-sol-forest/30 bg-sol-mint/35 text-sol-deep'
-              : 'border-sol-crimson/30 bg-sol-crimson-soft text-sol-crimson'
+              ? 'border-[#1b4d35]/30 bg-[#edf4f0] text-[#222222]'
+              : 'border-[#9e2a2b]/30 bg-[#fbeaea] text-[#9e2a2b]'
           }`}
         >
           {feedback.message}
@@ -95,15 +95,15 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
       )}
 
       {/* 신규 게시판 신설 */}
-      <section className="rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-        <h2 className="text-lg font-bold text-sol-deep">새 게시판 추가</h2>
-        <p className="mt-1 text-xs text-sol-muted">
+      <section className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 sm:p-8">
+        <h2 className="text-[20px] font-bold text-[#222222]">새 게시판 추가</h2>
+        <p className="mt-1 text-[14px] text-[#555e59]">
           슬러그는 URL 경로(<code>/boards/슬러그</code>)로 사용되며 생성 후에는 변경되지 않습니다.
         </p>
 
         <form ref={createFormRef} action={handleCreate} className="mt-5 grid gap-3 sm:grid-cols-6">
           <div className="sm:col-span-2">
-            <label htmlFor="new-slug" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-slug" className="block text-[14px] font-semibold text-[#222222]">
               슬러그 (영문 소문자·숫자·-)
             </label>
             <input
@@ -117,7 +117,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
             />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="new-name" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-name" className="block text-[14px] font-semibold text-[#222222]">
               게시판 이름
             </label>
             <input
@@ -130,7 +130,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
             />
           </div>
           <div>
-            <label htmlFor="new-type" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-type" className="block text-[14px] font-semibold text-[#222222]">
               유형
             </label>
             <select id="new-type" name="board_type" defaultValue="list" className={INPUT_CLS}>
@@ -139,7 +139,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
             </select>
           </div>
           <div>
-            <label htmlFor="new-order" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-order" className="block text-[14px] font-semibold text-[#222222]">
               노출 순서
             </label>
             <input
@@ -152,7 +152,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="new-read" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-read" className="block text-[14px] font-semibold text-[#222222]">
               열람 권한
             </label>
             <select id="new-read" name="read_scope" defaultValue="public" className={INPUT_CLS}>
@@ -162,7 +162,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="new-write" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-write" className="block text-[14px] font-semibold text-[#222222]">
               작성 권한
             </label>
             <select id="new-write" name="write_scope" defaultValue="staff" className={INPUT_CLS}>
@@ -172,7 +172,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="new-cats" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-cats" className="block text-[14px] font-semibold text-[#222222]">
               말머리 (쉼표 구분)
             </label>
             <input
@@ -185,7 +185,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
           </div>
 
           <div className="sm:col-span-4">
-            <label htmlFor="new-desc" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-desc" className="block text-[14px] font-semibold text-[#222222]">
               설명
             </label>
             <input
@@ -197,19 +197,19 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
             />
           </div>
           <div className="flex items-end justify-between gap-3 sm:col-span-2">
-            <label className="inline-flex items-center gap-2 pb-2 text-xs font-semibold text-sol-deep">
+            <label className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-[#222222]">
               <input
                 type="checkbox"
                 name="is_active"
                 defaultChecked
-                className="h-4 w-4 accent-sol-forest"
+                className="h-4 w-4 accent-[#1b4d35]"
               />
               공개 노출
             </label>
             <button
               type="submit"
               disabled={isPending || !boardsTableReady}
-              className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
             >
               {isPending ? '처리 중...' : '+ 게시판 추가'}
             </button>
@@ -218,13 +218,13 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
       </section>
 
       {/* 기존 게시판 목록 및 수정 */}
-      <section className="space-y-4 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-sol-deep">등록된 게시판 ({boards.length}개)</h2>
+      <section className="space-y-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6 sm:p-8">
+        <div className="flex items-center justify-between border-b border-[#d8ddd9] pb-3">
+          <h2 className="text-[20px] font-bold text-[#222222]">등록된 게시판 ({boards.length}개)</h2>
         </div>
 
         {boards.length === 0 ? (
-          <p className="rounded-2xl border border-sol-border bg-sol-bg p-6 text-sm text-sol-muted">
+          <p className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 text-[15px] text-[#555e59]">
             등록된 게시판이 없습니다.
           </p>
         ) : (
@@ -234,22 +234,22 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
               return (
                 <div
                   key={b.id}
-                  className={`rounded-2xl border p-5 ${
+                  className={`rounded-[4px] border p-5 ${
                     b.is_active
-                      ? 'border-sol-border bg-sol-bg/60'
-                      : 'border-sol-amber/40 bg-sol-sun-soft/30'
+                      ? 'border-[#d8ddd9] bg-[#f6f7f6]'
+                      : 'border-[#7a4f0b]/40 bg-[#fbf6ec]'
                   }`}
                 >
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-sol-border/70 pb-3">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#d8ddd9] pb-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-sol-recess px-2.5 py-0.5 font-mono text-xs font-semibold text-sol-forest">
+                      <span className="rounded-[4px] border border-[#d8ddd9] bg-white px-2.5 py-0.5 font-mono text-[14px] font-semibold text-[#1b4d35]">
                         /boards/{b.slug}
                       </span>
-                      <span className="font-mono text-xs text-sol-muted tabular-nums">
+                      <span className="font-mono text-[14px] text-[#555e59] tabular-nums">
                         게시글 {count}건
                       </span>
                       {!b.is_active && (
-                        <span className="rounded-full bg-sol-sun-soft px-2.5 py-0.5 text-[11px] font-semibold text-sol-amber">
+                        <span className="rounded-[4px] bg-white px-2.5 py-0.5 text-[13px] font-semibold text-[#7a4f0b]">
                           숨김 상태
                         </span>
                       )}
@@ -257,7 +257,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                     <div className="flex items-center gap-3">
                       <Link
                         href={`/boards/${b.slug}`}
-                        className="text-xs font-semibold text-sol-forest hover:underline underline-offset-4"
+                        className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-[#1b4d35] hover:underline underline-offset-4"
                       >
                         바로가기 ↗
                       </Link>
@@ -265,7 +265,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                         type="button"
                         disabled={isPending}
                         onClick={() => handleDelete(b)}
-                        className="text-xs font-semibold text-sol-crimson hover:underline underline-offset-4 disabled:opacity-50"
+                        className="min-h-[44px] px-2 text-[14px] font-semibold text-[#9e2a2b] hover:underline underline-offset-4 disabled:opacity-50"
                       >
                         삭제
                       </button>
@@ -277,7 +277,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                     <input type="hidden" name="slug" value={b.slug} />
 
                     <div className="sm:col-span-2">
-                      <label htmlFor={`b-name-${b.id}`} className="block text-xs font-semibold text-sol-muted">
+                      <label htmlFor={`b-name-${b.id}`} className="block text-[14px] font-semibold text-[#222222]">
                         이름
                       </label>
                       <input
@@ -289,7 +289,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                       />
                     </div>
                     <div>
-                      <label htmlFor={`b-type-${b.id}`} className="block text-xs font-semibold text-sol-muted">
+                      <label htmlFor={`b-type-${b.id}`} className="block text-[14px] font-semibold text-[#222222]">
                         유형
                       </label>
                       <select
@@ -303,7 +303,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                       </select>
                     </div>
                     <div>
-                      <label htmlFor={`b-read-${b.id}`} className="block text-xs font-semibold text-sol-muted">
+                      <label htmlFor={`b-read-${b.id}`} className="block text-[14px] font-semibold text-[#222222]">
                         열람 권한
                       </label>
                       <select
@@ -318,7 +318,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                       </select>
                     </div>
                     <div>
-                      <label htmlFor={`b-write-${b.id}`} className="block text-xs font-semibold text-sol-muted">
+                      <label htmlFor={`b-write-${b.id}`} className="block text-[14px] font-semibold text-[#222222]">
                         작성 권한
                       </label>
                       <select
@@ -333,7 +333,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                       </select>
                     </div>
                     <div>
-                      <label htmlFor={`b-order-${b.id}`} className="block text-xs font-semibold text-sol-muted">
+                      <label htmlFor={`b-order-${b.id}`} className="block text-[14px] font-semibold text-[#222222]">
                         순서
                       </label>
                       <input
@@ -346,7 +346,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor={`b-cats-${b.id}`} className="block text-xs font-semibold text-sol-muted">
+                      <label htmlFor={`b-cats-${b.id}`} className="block text-[14px] font-semibold text-[#222222]">
                         말머리 (쉼표 구분)
                       </label>
                       <input
@@ -357,7 +357,7 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label htmlFor={`b-desc-${b.id}`} className="block text-xs font-semibold text-sol-muted">
+                      <label htmlFor={`b-desc-${b.id}`} className="block text-[14px] font-semibold text-[#222222]">
                         설명
                       </label>
                       <input
@@ -368,19 +368,19 @@ export default function AdminBoardManager({ boards, postCounts, boardsTableReady
                       />
                     </div>
                     <div className="flex items-end justify-between gap-2 sm:col-span-2">
-                      <label className="inline-flex items-center gap-2 pb-2 text-xs font-semibold text-sol-deep">
+                      <label className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-[#222222]">
                         <input
                           type="checkbox"
                           name="is_active"
                           defaultChecked={b.is_active}
-                          className="h-4 w-4 accent-sol-forest"
+                          className="h-4 w-4 accent-[#1b4d35]"
                         />
                         공개 노출
                       </label>
                       <button
                         type="submit"
                         disabled={isPending}
-                        className="rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
+                        className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
                       >
                         저장
                       </button>

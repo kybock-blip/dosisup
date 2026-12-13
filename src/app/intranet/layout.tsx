@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase-server';
 import { KufpaSymbol } from '@/components/KufpaLogo';
+import { IntranetMobileMenu, type IntranetNavLink } from '@/components/intranet/IntranetMobileMenu';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
 
 export default async function IntranetLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   if (!user) redirect('/login');
 
   const { data: profile } = await supabase
@@ -34,112 +37,136 @@ export default async function IntranetLayout({ children }: { children: React.Rea
     redirect('/login');
   }
 
-  return (
-    <div className="min-h-screen">
-      <header className="no-print sticky top-0 z-20 border-b border-sol-border bg-sol-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2.5 px-4 py-3 sm:px-8 sm:py-3.5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
-            <Link href="/intranet" className="flex shrink-0 items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sol-forest p-1.5"
-              >
-                <KufpaSymbol variant="reverse" className="h-full w-full" />
-              </span>
-              <span className="text-base font-bold text-sol-deep">전자결재</span>
-              <span className="hidden rounded-full bg-sol-recess px-2.5 py-0.5 font-[family-name:var(--font-display)] text-[10px] font-semibold text-sol-forest sm:inline">
-                KUFPA
-              </span>
-            </Link>
+  const userLabel = `${profile?.name ?? user.email} (${profile?.position ?? '담당자'})`;
+  const navLinks: IntranetNavLink[] = [
+    { href: '/intranet', label: '결재함' },
+    { href: '/intranet/new', label: '기안 작성' },
+    ...(profile?.role === 'admin'
+      ? [
+          { href: '/intranet/admin', label: '관리자' },
+          { href: '/intranet/admin/boards', label: '게시판 관리' },
+          { href: '/intranet/admin/events', label: '교육·행사' },
+          { href: '/intranet/admin/members', label: '회원 관리' },
+          { href: '/intranet/admin/accounting', label: '회계·예산' },
+          { href: '/intranet/admin/site', label: '홈페이지 편집' },
+        ]
+      : []),
+    { href: '/', label: '홈페이지 ↗' },
+    { href: '/intranet/password', label: '비밀번호 변경' },
+  ];
 
-            <nav
-              aria-label="전자결재 메뉴"
-              className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 text-sm font-medium sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-0"
-            >
-              <Link
-                href="/intranet"
-                className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
-              >
-                결재함
-              </Link>
-              <Link
-                href="/intranet/new"
-                className="shrink-0 whitespace-nowrap rounded-full bg-sol-sun px-3.5 py-1 text-xs font-bold text-sol-deep transition-colors hover:bg-[#ffe14a]"
-              >
-                + 기안 작성
-              </Link>
-              {profile?.role === 'admin' && (
-                <>
-                  <Link
-                    href="/intranet/admin"
-                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
-                  >
-                    관리
-                  </Link>
-                  <Link
-                    href="/intranet/admin/boards"
-                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
-                  >
-                    게시판 관리
-                  </Link>
-                  <Link
-                    href="/intranet/admin/events"
-                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
-                  >
-                    교육·행사
-                  </Link>
-                  <Link
-                    href="/intranet/admin/members"
-                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
-                  >
-                    회원 관리
-                  </Link>
-                  <Link
-                    href="/intranet/admin/accounting"
-                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
-                  >
-                    회계·예산
-                  </Link>
-                  <Link
-                    href="/intranet/admin/site"
-                    className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-sol-deep transition-colors hover:bg-sol-recess"
-                  >
-                    홈페이지 편집
-                  </Link>
-                </>
-              )}
-              <Link
-                href="/"
-                className="shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs text-sol-muted hover:text-sol-forest"
-              >
+  return (
+    <div className="min-h-screen bg-[#ffffff] text-[#222222]">
+      <header className="no-print sticky top-0 z-20 border-b border-[#d8ddd9] bg-white">
+        {/* 데스크톱 유틸리티 바 */}
+        <div className="hidden border-b border-[#d8ddd9] bg-[#f6f7f6] lg:block">
+          <div className="mx-auto flex max-w-[1200px] items-center justify-between px-8 py-1.5 text-[14px] text-[#555e59]">
+            <span>사단법인 한국도시숲진흥협회 · 임직원 전자결재 시스템</span>
+            <div className="flex items-center gap-4">
+              <span className="font-medium text-[#222222]">{userLabel}</span>
+              <span aria-hidden="true" className="text-[#d8ddd9]">|</span>
+              <Link href="/" className="text-[#222222] hover:text-[#1b4d35] hover:underline underline-offset-4">
                 홈페이지 ↗
               </Link>
-            </nav>
+              <span aria-hidden="true" className="text-[#d8ddd9]">|</span>
+              <Link
+                href="/intranet/password"
+                className="text-[#222222] hover:text-[#1b4d35] hover:underline underline-offset-4"
+              >
+                비밀번호 변경
+              </Link>
+              <span aria-hidden="true" className="text-[#d8ddd9]">|</span>
+              <form action={signOut}>
+                <button
+                  type="submit"
+                  className="font-medium text-[#222222] hover:text-[#1b4d35] hover:underline underline-offset-4"
+                >
+                  로그아웃
+                </button>
+              </form>
+            </div>
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:gap-3">
-            <span className="font-medium text-sol-muted">
-              {profile?.name ?? user.email} ({profile?.position ?? '담당자'})
-            </span>
+        {/* 주 헤더 바 */}
+        <div className="mx-auto flex min-h-[64px] max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-8">
+          <Link href="/intranet" className="flex shrink-0 items-center gap-2.5 py-2">
+            <KufpaSymbol variant="color" className="h-8 w-8 shrink-0" />
+            <span className="text-[17px] font-bold tracking-tight text-[#222222]">전자결재</span>
+          </Link>
+
+          <nav aria-label="전자결재 메뉴" className="hidden items-center gap-5 text-[15px] lg:flex">
             <Link
-              href="/intranet/password"
-              className="rounded-full border border-sol-border bg-sol-surface px-3.5 py-1 text-xs font-medium text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
+              href="/intranet"
+              className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
             >
-              비밀번호 변경
+              결재함
             </Link>
+            <Link
+              href="/intranet/new"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-4 text-[14px] font-semibold text-white hover:bg-[#143b28]"
+            >
+              기안 작성
+            </Link>
+            {profile?.role === 'admin' && (
+              <>
+                <Link
+                  href="/intranet/admin"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
+                >
+                  관리자
+                </Link>
+                <Link
+                  href="/intranet/admin/boards"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
+                >
+                  게시판
+                </Link>
+                <Link
+                  href="/intranet/admin/events"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
+                >
+                  교육·행사
+                </Link>
+                <Link
+                  href="/intranet/admin/members"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
+                >
+                  회원 관리
+                </Link>
+                <Link
+                  href="/intranet/admin/accounting"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
+                >
+                  회계·예산
+                </Link>
+                <Link
+                  href="/intranet/admin/site"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
+                >
+                  홈페이지 편집
+                </Link>
+              </>
+            )}
+          </nav>
+
+          <div className="flex items-center gap-2 lg:hidden">
             <form action={signOut}>
               <button
                 type="submit"
-                className="rounded-full border border-sol-border bg-sol-surface px-3.5 py-1 text-xs font-medium text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
+                className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[14px] font-medium text-[#222222] hover:bg-[#f6f7f6]"
               >
                 로그아웃
               </button>
             </form>
+            <IntranetMobileMenu links={navLinks} userLabel={userLabel} />
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-8 print:m-0 print:max-w-none print:p-0">{children}</main>
+      <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 print:m-0 print:max-w-none print:p-0">
+        {children}
+      </main>
     </div>
   );
 }

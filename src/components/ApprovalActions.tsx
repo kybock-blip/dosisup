@@ -69,7 +69,7 @@ export default function ApprovalActions({
         {canEditRevision && (
           <Link
             href={`/intranet/docs/${docId}/edit`}
-            className="rounded-full bg-sol-sun px-5 py-1.5 text-xs font-bold text-sol-deep transition-colors hover:bg-[#ffe14a]"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-5 text-[14px] font-semibold text-white hover:bg-[#143b28]"
           >
             수정 후 재상신 →
           </Link>
@@ -77,39 +77,36 @@ export default function ApprovalActions({
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
         >
           A4 인쇄 / PDF 저장
         </button>
       </div>
 
       {canAct && (
-        <div className="rounded-2xl border border-sol-mint bg-gradient-to-r from-sol-recess/80 to-sol-sun-soft/50 p-5">
-          <div className="flex items-center gap-2">
-            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-sol-sun" />
-            <p className="text-xs font-bold tracking-wider text-sol-forest uppercase">
-              결재 처리 · 본인 {currentLineType === 'agree' ? '합의' : '결재'} 차례
-            </p>
-          </div>
+        <div className="rounded-[4px] border border-[#1b4d35]/40 bg-[#edf4f0] p-5">
+          <p className="text-[15px] font-bold text-[#1b4d35]">
+            결재 처리 · 본인 {currentLineType === 'agree' ? '합의' : '결재'} 차례
+          </p>
           <textarea
             aria-label="결재 의견 또는 사유"
             rows={2}
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="결재 의견, 검토(수정) 요청 또는 반려 사유 (선택)"
-            className="mt-3 w-full rounded-xl border border-sol-border bg-sol-surface px-3.5 py-2 text-sm text-sol-deep focus:border-sol-forest focus:outline-none"
+            className="mt-3 w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2.5 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
           />
           {error && (
-            <p role="alert" className="mt-2 text-xs text-sol-crimson">
+            <p role="alert" className="mt-2 text-[14px] text-[#9e2a2b]">
               {error}
             </p>
           )}
-          <div className="mt-3 flex flex-wrap justify-end gap-2">
+          <div className="mt-4 flex flex-wrap justify-end gap-2">
             <button
               type="button"
               disabled={loading}
               onClick={() => act('rejected')}
-              className="rounded-full border border-sol-crimson bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-crimson transition-colors hover:bg-sol-crimson-soft disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#9e2a2b] bg-white px-4 text-[14px] font-semibold text-[#9e2a2b] transition-colors hover:bg-[#fbeaea] disabled:opacity-50"
             >
               반려
             </button>
@@ -117,7 +114,7 @@ export default function ApprovalActions({
               type="button"
               disabled={loading}
               onClick={() => act('revision')}
-              className="rounded-full border border-sol-amber/50 bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-amber transition-colors hover:bg-sol-sun-soft disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#7a4f0b]/50 bg-white px-4 text-[14px] font-semibold text-[#7a4f0b] transition-colors hover:bg-[#fbf6ec] disabled:opacity-50"
             >
               검토(재상신)
             </button>
@@ -125,7 +122,7 @@ export default function ApprovalActions({
               type="button"
               disabled={loading}
               onClick={() => act('hold')}
-              className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:bg-sol-recess disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6] disabled:opacity-50"
             >
               보류
             </button>
@@ -134,7 +131,7 @@ export default function ApprovalActions({
                 type="button"
                 disabled={loading}
                 onClick={() => act('final_approved')}
-                className="rounded-full border border-sol-forest bg-sol-recess px-4 py-1.5 text-xs font-bold text-sol-deep transition-colors hover:bg-sol-mint/50 disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 text-[14px] font-bold text-[#1b4d35] transition-colors hover:bg-[#f6f7f6] disabled:opacity-50"
               >
                 전결
               </button>
@@ -143,7 +140,7 @@ export default function ApprovalActions({
               type="button"
               disabled={loading}
               onClick={() => act('approved')}
-              className="rounded-full bg-sol-forest px-6 py-1.5 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
             >
               {loading ? '처리 중...' : currentLineType === 'agree' ? '합의 승인' : '승인'}
             </button>
@@ -152,32 +149,30 @@ export default function ApprovalActions({
       )}
 
       {!canAct && canDelegate && (
-        <div className="rounded-2xl border border-sol-border bg-sol-bg/80 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold text-sol-deep">
-              대결 처리 (부재 시 대신 결재)
-            </p>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
+        <div className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-5">
+          <p className="text-[15px] font-bold text-[#222222]">
+            대결 처리 (부재 시 대신 결재)
+          </p>
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <input
               type="text"
               aria-label="대결 사유"
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="대결 사유 입력 (예: 이사장 출장으로 인한 대결)"
-              className="min-w-[220px] flex-1 rounded-xl border border-sol-border bg-sol-surface px-3.5 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:outline-none"
+              className="min-h-[44px] flex-1 rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
             />
             <button
               type="button"
               disabled={loading}
               onClick={() => act('delegated')}
-              className="rounded-full border border-sol-forest bg-sol-surface px-5 py-1.5 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-recess disabled:opacity-50"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[6px] border border-[#1b4d35] bg-white px-5 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] disabled:opacity-50"
             >
               {loading ? '처리 중...' : '대결 승인'}
             </button>
           </div>
           {error && (
-            <p role="alert" className="mt-2 text-xs text-sol-crimson">
+            <p role="alert" className="mt-2 text-[14px] text-[#9e2a2b]">
               {error}
             </p>
           )}

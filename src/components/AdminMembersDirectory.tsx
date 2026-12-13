@@ -29,7 +29,7 @@ interface Props {
 }
 
 const INPUT_CLS =
-  'rounded-xl border border-sol-border bg-sol-bg px-2.5 py-1.5 text-xs text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[14px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 export default function AdminMembersDirectory({
   members,
@@ -92,7 +92,7 @@ export default function AdminMembersDirectory({
       {!membersTableReady && (
         <div
           role="status"
-          className="rounded-2xl border border-sol-amber/30 bg-sol-sun-soft p-4 text-xs leading-relaxed text-sol-amber"
+          className="rounded-[4px] border border-[#7a4f0b]/30 bg-[#fbf6ec] p-4 text-[14px] leading-relaxed text-[#7a4f0b]"
         >
           <strong>초기 DB 마이그레이션 필요:</strong> Supabase SQL Editor에서{' '}
           <code>supabase/migrations/003_events_members.sql</code>을 실행하면 일반회원 등급·분과·임직원 분리 관리가 활성화됩니다.
@@ -102,11 +102,11 @@ export default function AdminMembersDirectory({
       {/* 5대 분과별 현황 */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {divisionCounts.map((d) => (
-          <div key={d.name} className="rounded-2xl border border-sol-border bg-sol-surface p-4">
-            <p className="text-[11px] font-semibold text-sol-muted">{d.name}</p>
-            <p className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-sol-forest tabular-nums">
+          <div key={d.name} className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-4">
+            <p className="text-[13px] font-semibold text-[#555e59]">{d.name}</p>
+            <p className="mt-1 font-mono text-[24px] font-bold text-[#1b4d35] tabular-nums">
               {d.count}
-              <span className="ml-1 font-sans text-xs font-normal text-sol-muted">명</span>
+              <span className="ml-1 font-sans text-[14px] font-normal text-[#555e59]">명</span>
             </p>
           </div>
         ))}
@@ -115,10 +115,10 @@ export default function AdminMembersDirectory({
       {feedback && (
         <p
           role={feedback.ok ? 'status' : 'alert'}
-          className={`rounded-2xl border px-4 py-2.5 text-sm ${
+          className={`rounded-[4px] border px-4 py-3 text-[15px] ${
             feedback.ok
-              ? 'border-sol-forest/30 bg-sol-mint/35 text-sol-deep'
-              : 'border-sol-crimson/30 bg-sol-crimson-soft text-sol-crimson'
+              ? 'border-[#1b4d35]/30 bg-[#edf4f0] text-[#222222]'
+              : 'border-[#9e2a2b]/30 bg-[#fbeaea] text-[#9e2a2b]'
           }`}
         >
           {feedback.message}
@@ -126,7 +126,7 @@ export default function AdminMembersDirectory({
       )}
 
       {/* 필터 탭 & 검색 */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#d8ddd9] pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-2">
           {[
             { key: 'all' as const, label: `전체 (${members.length})` },
@@ -138,10 +138,10 @@ export default function AdminMembersDirectory({
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center rounded-[6px] px-4 text-[14px] font-semibold transition-colors ${
                 tab === t.key
-                  ? 'bg-sol-forest text-sol-surface'
-                  : 'border border-sol-border bg-sol-surface text-sol-muted hover:border-sol-forest'
+                  ? 'bg-[#1b4d35] text-white'
+                  : 'border border-[#d8ddd9] bg-white text-[#222222] hover:border-[#1b4d35]'
               }`}
             >
               {t.label}
@@ -156,11 +156,11 @@ export default function AdminMembersDirectory({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="이름·이메일·연락처·분과 검색"
-            className={`w-full sm:w-56 bg-sol-surface ${INPUT_CLS}`}
+            className={`w-full sm:w-56 ${INPUT_CLS}`}
           />
           <Link
             href="/intranet/admin#staff-accounts"
-            className="rounded-full border border-sol-border bg-sol-surface px-3.5 py-1.5 text-xs font-semibold text-sol-forest transition-colors hover:border-sol-forest hover:bg-sol-recess"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0]"
           >
             임직원 계정 생성·권한 관리 →
           </Link>
@@ -168,36 +168,36 @@ export default function AdminMembersDirectory({
       </div>
 
       {/* 회원 목록 */}
-      <section className="space-y-3 rounded-3xl border border-sol-border bg-sol-surface p-6">
+      <section className="rounded-[4px] border border-[#d8ddd9] bg-white p-4 sm:p-6">
         {visibleList.length === 0 ? (
-          <p className="py-6 text-center text-sm text-sol-muted">해당 조건의 회원이 없습니다.</p>
+          <p className="py-8 text-center text-[16px] text-[#555e59]">해당 조건의 회원이 없습니다.</p>
         ) : (
-          <div className="divide-y divide-sol-border">
+          <div className="divide-y divide-[#d8ddd9]">
             {visibleList.map((m) => {
               const isSelf = m.id === currentUserId;
               return (
                 <div key={m.id} className="space-y-3 py-4 first:pt-0 last:pb-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-sol-deep">{m.name}</span>
-                      <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${MEMBER_GRADE_BADGE[m.member_grade]}`}>
+                      <span className="text-[16px] font-bold text-[#222222]">{m.name}</span>
+                      <span className={`rounded-[4px] px-2.5 py-0.5 text-[13px] font-semibold ${MEMBER_GRADE_BADGE[m.member_grade]}`}>
                         {MEMBER_GRADE_LABEL[m.member_grade]}
                       </span>
                       {m.is_staff && (
-                        <span className="rounded-full bg-sol-forest px-2.5 py-0.5 text-[11px] font-semibold text-sol-surface">
+                        <span className="rounded-[4px] bg-[#1b4d35] px-2.5 py-0.5 text-[13px] font-semibold text-white">
                           임직원 ({m.position})
                         </span>
                       )}
                       {m.email && (
-                        <span className="font-mono text-xs text-sol-muted">{m.email}</span>
+                        <span className="font-mono text-[14px] text-[#555e59]">{m.email}</span>
                       )}
                       {m.phone && (
-                        <span className="font-mono text-xs text-sol-muted">· {m.phone}</span>
+                        <span className="font-mono text-[14px] text-[#555e59]">· {m.phone}</span>
                       )}
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] text-sol-muted tabular-nums">
+                      <span className="font-mono text-[14px] text-[#555e59] tabular-nums">
                         가입 {formatDate(m.created_at)}
                       </span>
                       {m.member_grade === 'pending' && (
@@ -205,7 +205,7 @@ export default function AdminMembersDirectory({
                           type="button"
                           disabled={isPending || !membersTableReady}
                           onClick={() => handleQuickApprove(m.id)}
-                          className="rounded-full bg-sol-sun px-3.5 py-1 text-xs font-bold text-sol-deep hover:bg-[#ffe14a] disabled:opacity-50"
+                          className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-4 text-[14px] font-semibold text-white hover:bg-[#143b28] disabled:opacity-50"
                         >
                           정회원 즉시 승인
                         </button>
@@ -215,7 +215,7 @@ export default function AdminMembersDirectory({
 
                   <form
                     action={handleSave}
-                    className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center"
+                    className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center"
                   >
                     <input type="hidden" name="id" value={m.id} />
 
@@ -273,13 +273,13 @@ export default function AdminMembersDirectory({
                       ))}
                     </select>
 
-                    <label className="inline-flex items-center gap-1.5 px-2 text-xs font-medium text-sol-deep">
+                    <label className="inline-flex min-h-[44px] items-center gap-2 px-2 text-[14px] font-medium text-[#222222]">
                       <input
                         type="checkbox"
                         name="is_staff"
                         defaultChecked={m.is_staff}
                         disabled={isSelf}
-                        className="h-3.5 w-3.5 accent-sol-forest"
+                        className="h-4 w-4 accent-[#1b4d35]"
                       />
                       임직원
                     </label>
@@ -287,7 +287,7 @@ export default function AdminMembersDirectory({
                     <button
                       type="submit"
                       disabled={isPending || !membersTableReady}
-                      className="rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface hover:bg-sol-deep disabled:opacity-50"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-4 text-[14px] font-semibold text-white hover:bg-[#143b28] disabled:opacity-50"
                     >
                       저장
                     </button>

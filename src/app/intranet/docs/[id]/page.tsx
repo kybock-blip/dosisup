@@ -93,14 +93,14 @@ export default async function DocumentDetailPage({
 
   return (
     <div className="space-y-5">
-      <div className="no-print flex items-center justify-between">
+      <div className="no-print flex items-center justify-between gap-3">
         <Link
           href="/intranet"
-          className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-muted transition-colors hover:border-sol-forest hover:text-sol-forest"
+          className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#222222] transition-colors hover:border-[#1b4d35]"
         >
           ← 결재함으로
         </Link>
-        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${STATUS_BADGE[doc.status]}`}>
+        <span className={`rounded-[4px] px-3 py-1 text-[14px] font-semibold ${STATUS_BADGE[doc.status]}`}>
           {STATUS_LABEL[doc.status]}
         </span>
       </div>

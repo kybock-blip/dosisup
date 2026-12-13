@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase-browser';
 
 const INPUT_CLS =
-  'mt-1.5 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[16px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 export default function PasswordChangePage() {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -35,7 +35,9 @@ export default function PasswordChangePage() {
 
     setLoading(true);
     const supabase = createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
     if (!user?.email) {
       setLoading(false);
@@ -72,27 +74,26 @@ export default function PasswordChangePage() {
 
   return (
     <div className="mx-auto max-w-md space-y-5">
-      <div className="flex items-center justify-between">
+      <div>
         <Link
           href="/intranet"
-          className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-muted transition-colors hover:border-sol-forest hover:text-sol-forest"
+          className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#222222] hover:border-[#1b4d35]"
         >
           ← 결재함으로
         </Link>
       </div>
 
-      <section className="rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-        <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-          ACCOUNT SECURITY
-        </p>
-        <h1 className="mt-1 text-xl font-bold text-sol-deep">비밀번호 변경</h1>
-        <p className="mt-1.5 text-xs text-sol-muted">
+      <section className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 sm:p-8">
+        <h1 className="border-b border-[#d8ddd9] pb-3 text-[22px] font-bold text-[#222222]">
+          비밀번호 변경
+        </h1>
+        <p className="mt-2 text-[14px] text-[#555e59]">
           현재 비밀번호를 확인한 뒤 새 비밀번호로 변경합니다.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="current-password" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="current-password" className="block text-[14px] font-semibold text-[#222222]">
               현재 비밀번호
             </label>
             <input
@@ -107,7 +108,7 @@ export default function PasswordChangePage() {
           </div>
 
           <div>
-            <label htmlFor="new-password" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="new-password" className="block text-[14px] font-semibold text-[#222222]">
               새 비밀번호 (6자 이상)
             </label>
             <input
@@ -124,7 +125,7 @@ export default function PasswordChangePage() {
           </div>
 
           <div>
-            <label htmlFor="confirm-password" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="confirm-password" className="block text-[14px] font-semibold text-[#222222]">
               새 비밀번호 확인
             </label>
             <input
@@ -140,13 +141,13 @@ export default function PasswordChangePage() {
           </div>
 
           {error && (
-            <p role="alert" className="rounded-xl border border-sol-crimson/30 bg-sol-crimson-soft px-3.5 py-2 text-xs text-sol-crimson">
+            <p role="alert" className="rounded-[4px] border border-[#9e2a2b]/30 bg-[#fbeaea] px-3.5 py-2.5 text-[14px] text-[#9e2a2b]">
               {error}
             </p>
           )}
 
           {success && (
-            <p role="status" className="rounded-xl border border-sol-forest/30 bg-sol-mint/35 px-3.5 py-2 text-xs font-medium text-sol-deep">
+            <p role="status" className="rounded-[4px] border border-[#1b4d35]/30 bg-[#edf4f0] px-3.5 py-2.5 text-[14px] font-medium text-[#1b4d35]">
               {success}
             </p>
           )}
@@ -154,7 +155,7 @@ export default function PasswordChangePage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-sol-forest py-2.5 text-sm font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep disabled:opacity-50"
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[6px] bg-[#1b4d35] text-[16px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
           >
             {loading ? '변경 중...' : '비밀번호 변경'}
           </button>
