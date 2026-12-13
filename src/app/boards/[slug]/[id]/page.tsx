@@ -34,24 +34,24 @@ export default async function BoardPostDetailPage({
   if (!canReadBoard(board, viewer)) {
     return (
       <PublicShell active="/boards">
-        <main className="mx-auto max-w-4xl px-5 pt-10 sm:px-8">
-          <div className="rounded-3xl border border-sol-border bg-sol-surface p-8 text-center">
-            <h1 className="text-xl font-bold text-sol-deep">열람 권한이 필요합니다</h1>
-            <p className="mt-2 text-sm text-sol-muted">
+        <main className="mx-auto max-w-[800px] px-4 py-12 sm:px-8">
+          <div className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-8">
+            <h1 className="text-[24px] font-bold text-[#222222]">열람 권한이 필요합니다</h1>
+            <p className="mt-2 text-[16px] text-[#555e59]">
               로그인 후 게시글 내용을 확인할 수 있습니다.
             </p>
-            <div className="mt-5 flex justify-center gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               {!viewer.userId && (
                 <Link
                   href={`/login?next=/boards/${board.slug}/${id}`}
-                  className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface hover:bg-sol-deep"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-5 text-[15px] font-semibold text-white hover:bg-[#143b28]"
                 >
                   로그인하기
                 </Link>
               )}
               <Link
                 href={`/boards/${board.slug}`}
-                className="rounded-full border border-sol-border bg-sol-bg px-5 py-2 text-xs font-semibold text-sol-deep"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[15px] font-semibold text-[#222222] hover:bg-[#f6f7f6]"
               >
                 목록으로
               </Link>
@@ -67,7 +67,7 @@ export default async function BoardPostDetailPage({
     supabase
       .from('board_posts')
       .select(
-        'id, board_id, category, title, content, author_id, author_name, is_pinned, view_count, thumbnail_url, attachments, external_links, created_at, updated_at'
+        'id, board_id, category, title, content, author_id, author_name, is_pinned, view_count, thumbnail_url, attachments, external_links, created_at, updated_at',
       )
       .eq('id', id)
       .eq('board_id', board.id)
@@ -93,11 +93,11 @@ export default async function BoardPostDetailPage({
     <PublicShell active="/boards">
       <PostViewCounter postId={post.id} />
 
-      <main className="mx-auto max-w-4xl space-y-6 px-5 pt-8 sm:px-8 sm:pt-10">
+      <main className="mx-auto max-w-[1000px] space-y-8 px-4 py-8 sm:px-8 sm:py-12">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href={`/boards/${board.slug}`}
-            className="text-xs font-semibold text-sol-forest hover:underline underline-offset-4"
+            className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#1b4d35] hover:underline underline-offset-4"
           >
             ← {board.name} 목록으로
           </Link>
@@ -106,7 +106,7 @@ export default async function BoardPostDetailPage({
             <div className="flex items-center gap-2">
               <Link
                 href={`/boards/${board.slug}/${post.id}/edit`}
-                className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:border-sol-forest hover:bg-sol-recess"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-4 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
               >
                 수정
               </Link>
@@ -115,24 +115,22 @@ export default async function BoardPostDetailPage({
           )}
         </div>
 
-        <article className="space-y-6 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-9">
-          <header className="space-y-3 border-b border-sol-border pb-5">
-            <div className="flex flex-wrap items-center gap-2">
+        <article className="space-y-6 border-t-2 border-[#222222] border-b border-[#d8ddd9] bg-white py-6">
+          <header className="space-y-3 border-b border-[#d8ddd9] pb-5">
+            <div className="flex flex-wrap items-center gap-2 text-[14px]">
               {post.is_pinned && (
-                <span className="rounded-full bg-sol-sun px-2.5 py-0.5 text-[11px] font-bold text-sol-deep">
+                <span className="rounded-[4px] border border-[#1b4d35]/30 bg-[#edf4f0] px-2.5 py-0.5 font-bold text-[#1b4d35]">
                   상단 고정
                 </span>
               )}
               {post.category && (
-                <span className="rounded-full bg-sol-recess px-3 py-0.5 text-xs font-semibold text-sol-forest">
-                  {post.category}
-                </span>
+                <span className="font-semibold text-[#1b4d35]">[{post.category}]</span>
               )}
             </div>
-            <h1 className="text-2xl leading-snug font-bold text-sol-deep sm:text-3xl">
+            <h1 className="text-[26px] leading-[1.35] font-bold text-[#222222] sm:text-[32px]">
               {post.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-sol-muted">
+            <div className="flex flex-wrap items-center gap-4 text-[14px] text-[#555e59]">
               <span>작성자: {post.author_name || '관리자'}</span>
               <span className="font-mono tabular-nums">작성일: {formatDate(post.created_at)}</span>
               <span className="font-mono tabular-nums">조회수: {post.view_count}</span>
@@ -140,7 +138,7 @@ export default async function BoardPostDetailPage({
           </header>
 
           {post.thumbnail_url && (
-            <div className="overflow-hidden rounded-2xl border border-sol-border bg-sol-bg">
+            <div className="overflow-hidden rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={post.thumbnail_url}
@@ -150,27 +148,27 @@ export default async function BoardPostDetailPage({
             </div>
           )}
 
-          <div className="min-h-[160px] whitespace-pre-wrap text-[15px] leading-[1.8] text-sol-deep">
+          <div className="min-h-[160px] whitespace-pre-wrap text-[16px] leading-[1.8] text-[#222222]">
             {post.content}
           </div>
 
           {(post.attachments.length > 0 || post.external_links.length > 0) && (
-            <section className="space-y-4 border-t border-sol-border pt-6">
+            <section className="space-y-4 border-t border-[#d8ddd9] pt-6">
               {post.attachments.length > 0 && (
                 <div className="space-y-2">
-                  <h2 className="text-xs font-bold tracking-wider text-sol-forest uppercase">
+                  <h2 className="text-[15px] font-bold text-[#222222]">
                     첨부파일 ({post.attachments.length})
                   </h2>
-                  <ul className="space-y-2">
+                  <ul className="divide-y divide-[#d8ddd9] rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6]">
                     {post.attachments.map((att, idx) => (
                       <li
                         key={`${att.url}-${idx}`}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sol-border bg-sol-bg px-4 py-2.5 text-xs"
+                        className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[14px]"
                       >
-                        <span className="font-medium text-sol-deep">
+                        <span className="font-medium text-[#222222]">
                           {att.name}
                           {att.size > 0 && (
-                            <span className="ml-2 font-mono text-sol-muted">
+                            <span className="ml-2 font-mono text-[#555e59]">
                               ({formatFileSize(att.size)})
                             </span>
                           )}
@@ -180,7 +178,7 @@ export default async function BoardPostDetailPage({
                           target="_blank"
                           rel="noreferrer"
                           download={att.name}
-                          className="rounded-full border border-sol-forest bg-sol-surface px-3.5 py-1 font-semibold text-sol-forest hover:bg-sol-recess"
+                          className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 font-semibold text-[#1b4d35] hover:bg-[#edf4f0]"
                         >
                           다운로드 ↗
                         </a>
@@ -192,9 +190,7 @@ export default async function BoardPostDetailPage({
 
               {post.external_links.length > 0 && (
                 <div className="space-y-2">
-                  <h2 className="text-xs font-bold tracking-wider text-sol-forest uppercase">
-                    외부 자료 링크
-                  </h2>
+                  <h2 className="text-[15px] font-bold text-[#222222]">외부 자료 링크</h2>
                   <div className="flex flex-wrap gap-2">
                     {post.external_links.map((link, idx) => (
                       <a
@@ -202,7 +198,7 @@ export default async function BoardPostDetailPage({
                         href={link.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-sol-mint bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-deep transition-colors hover:bg-sol-mint/50"
+                        className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-[#f6f7f6] px-4 text-[14px] font-semibold text-[#1b4d35] hover:border-[#1b4d35]"
                       >
                         {link.label} ↗
                       </a>

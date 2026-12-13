@@ -20,7 +20,7 @@ export const dynamic = 'force-dynamic';
 
 function buildPageHref(
   slug: string,
-  params: { cat?: string; q?: string; page?: number }
+  params: { cat?: string; q?: string; page?: number },
 ): string {
   const sp = new URLSearchParams();
   if (params.cat) sp.set('cat', params.cat);
@@ -58,27 +58,24 @@ export default async function BoardDetailPage({
   if (!readable) {
     return (
       <PublicShell active="/boards">
-        <main className="mx-auto max-w-4xl space-y-6 px-5 pt-10 sm:px-8">
-          <div className="rounded-3xl border border-sol-border bg-sol-surface p-8 text-center">
-            <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-              ACCESS RESTRICTED
-            </p>
-            <h1 className="mt-2 text-2xl font-bold text-sol-deep">{board.name}</h1>
-            <p className="mt-2 text-sm text-sol-muted">
+        <main className="mx-auto max-w-[800px] px-4 py-12 sm:px-8">
+          <div className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-8">
+            <h1 className="text-[24px] font-bold text-[#222222]">{board.name}</h1>
+            <p className="mt-3 text-[16px] text-[#555e59]">
               이 게시판은 <strong>{READ_SCOPE_LABEL[board.read_scope]}</strong> 전용 공간입니다.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               {!viewer.userId && (
                 <Link
                   href={`/login?next=/boards/${board.slug}`}
-                  className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface hover:bg-sol-deep"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-5 text-[15px] font-semibold text-white hover:bg-[#143b28]"
                 >
                   로그인하기
                 </Link>
               )}
               <Link
                 href="/boards"
-                className="rounded-full border border-sol-border bg-sol-bg px-5 py-2 text-xs font-semibold text-sol-deep hover:border-sol-forest"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[15px] font-semibold text-[#222222] hover:bg-[#f6f7f6]"
               >
                 게시판 목록으로
               </Link>
@@ -94,7 +91,7 @@ export default async function BoardDetailPage({
     .from('board_posts')
     .select(
       'id, board_id, category, title, author_id, author_name, is_pinned, view_count, thumbnail_url, attachments, external_links, created_at, updated_at',
-      { count: 'exact' }
+      { count: 'exact' },
     )
     .eq('board_id', board.id);
 
@@ -126,10 +123,13 @@ export default async function BoardDetailPage({
 
   return (
     <PublicShell active="/boards">
-      <main className="mx-auto max-w-6xl space-y-8 px-5 pt-8 sm:px-8 sm:pt-10">
+      <main className="mx-auto max-w-[1200px] space-y-8 px-4 py-8 sm:px-8 sm:py-12">
         {/* 게시판 전환 탭 */}
         {readableTabs.length > 0 && (
-          <nav aria-label="게시판 목록" className="flex flex-wrap gap-2">
+          <nav
+            aria-label="게시판 목록"
+            className="flex flex-nowrap gap-4 overflow-x-auto border-b border-[#d8ddd9] sm:flex-wrap sm:overflow-visible"
+          >
             {readableTabs.map((b) => {
               const isCurrent = b.slug === board.slug;
               return (
@@ -137,10 +137,10 @@ export default async function BoardDetailPage({
                   key={b.id}
                   href={`/boards/${b.slug}`}
                   aria-current={isCurrent ? 'page' : undefined}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex min-h-[44px] shrink-0 items-center border-b-2 px-1 text-[15px] whitespace-nowrap transition-colors ${
                     isCurrent
-                      ? 'bg-sol-forest text-sol-surface'
-                      : 'border border-sol-border bg-sol-surface text-sol-muted hover:border-sol-forest hover:text-sol-deep'
+                      ? 'border-[#1b4d35] font-bold text-[#1b4d35]'
+                      : 'border-transparent font-medium text-[#555e59] hover:text-[#222222]'
                   }`}
                 >
                   {b.name}
@@ -151,21 +151,19 @@ export default async function BoardDetailPage({
         )}
 
         {/* 게시판 헤더 */}
-        <section className="flex flex-wrap items-end justify-between gap-4 rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-9">
+        <section className="flex flex-wrap items-end justify-between gap-4 border-b border-[#d8ddd9] pb-6">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-sol-surface px-3 py-0.5 font-[family-name:var(--font-display)] text-[11px] font-bold text-sol-forest ring-1 ring-sol-border">
+            <div className="flex flex-wrap items-center gap-2 text-[14px]">
+              <span className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] px-2 py-0.5 font-semibold text-[#1b4d35]">
                 {BOARD_TYPE_LABEL[board.board_type]}
               </span>
-              <span className="font-mono text-xs text-sol-muted tabular-nums">
-                총 {totalCount}건
-              </span>
+              <span className="font-mono text-[#555e59] tabular-nums">총 {totalCount}건</span>
             </div>
-            <h1 className="mt-2.5 text-3xl font-bold tracking-tight text-sol-deep">
+            <h1 className="mt-2 text-[28px] leading-[1.3] font-bold tracking-tight text-[#222222] sm:text-[36px]">
               {board.name}
             </h1>
             {board.description && (
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-sol-muted">
+              <p className="mt-2 max-w-[720px] text-[16px] leading-[1.7] text-[#555e59]">
                 {board.description}
               </p>
             )}
@@ -174,24 +172,24 @@ export default async function BoardDetailPage({
           {writable && (
             <Link
               href={`/boards/${board.slug}/write`}
-              className="rounded-full bg-sol-forest px-5 py-2.5 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#143b28]"
             >
-              + 글쓰기
+              글쓰기
             </Link>
           )}
         </section>
 
         {/* 말머리 필터 & 검색 */}
-        <section className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <section className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-2">
             {board.categories.length > 0 && (
               <>
                 <Link
                   href={buildPageHref(board.slug, { q: searchQuery })}
-                  className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center rounded-[4px] border px-3.5 text-[14px] font-semibold transition-colors ${
                     !currentCat
-                      ? 'bg-sol-deep text-sol-surface'
-                      : 'border border-sol-border bg-sol-surface text-sol-muted hover:border-sol-forest'
+                      ? 'border-[#1b4d35] bg-[#1b4d35] text-white'
+                      : 'border-[#d8ddd9] bg-white text-[#222222] hover:bg-[#f6f7f6]'
                   }`}
                 >
                   전체
@@ -200,10 +198,10 @@ export default async function BoardDetailPage({
                   <Link
                     key={cat}
                     href={buildPageHref(board.slug, { cat, q: searchQuery })}
-                    className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
+                    className={`inline-flex min-h-[44px] items-center rounded-[4px] border px-3.5 text-[14px] font-semibold transition-colors ${
                       currentCat === cat
-                        ? 'bg-sol-deep text-sol-surface'
-                        : 'border border-sol-border bg-sol-surface text-sol-muted hover:border-sol-forest'
+                        ? 'border-[#1b4d35] bg-[#1b4d35] text-white'
+                        : 'border-[#d8ddd9] bg-white text-[#222222] hover:bg-[#f6f7f6]'
                     }`}
                   >
                     {cat}
@@ -221,63 +219,61 @@ export default async function BoardDetailPage({
               defaultValue={searchQuery}
               aria-label="제목 또는 본문 검색"
               placeholder="제목·본문 검색"
-              className="w-48 rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs text-sol-deep focus:border-sol-forest focus:outline-none sm:w-60"
+              className="min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none sm:w-64"
             />
             <button
               type="submit"
-              className="rounded-full border border-sol-border bg-sol-recess px-4 py-1.5 text-xs font-semibold text-sol-forest hover:border-sol-forest"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[6px] border border-[#222222] bg-white px-4 text-[15px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
             >
               검색
             </button>
           </form>
         </section>
 
-        {/* 게시글 목록 또는 갤러리 카드 */}
+        {/* 게시글 목록 또는 갤러리 */}
         {posts.length === 0 ? (
-          <div className="rounded-3xl border border-sol-border bg-sol-surface p-10 text-center text-sm text-sol-muted">
+          <div className="border-y border-[#d8ddd9] bg-[#f6f7f6] px-6 py-10 text-[16px] text-[#555e59]">
             {searchQuery || currentCat
               ? '검색 조건에 맞는 게시글이 없습니다.'
               : '등록된 게시글이 없습니다.'}
           </div>
         ) : board.board_type === 'gallery' ? (
-          <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((p) => (
               <Link
                 key={p.id}
                 href={`/boards/${board.slug}/${p.id}`}
-                className="group overflow-hidden rounded-3xl border border-sol-border bg-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5 hover:border-sol-forest/60 hover:shadow-[0_12px_30px_-18px_rgba(45,106,79,0.35)]"
+                className="group overflow-hidden rounded-[4px] border border-[#d8ddd9] bg-white transition-colors hover:border-[#1b4d35]"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-sol-recess">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#f6f7f6]">
                   {p.thumbnail_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={p.thumbnail_url}
                       alt={p.title}
-                      className="h-full w-full object-cover transition-transform duration-[350ms] group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-xs font-medium text-sol-muted">
+                    <div className="flex h-full w-full items-center justify-center text-[14px] text-[#555e59]">
                       이미지 없음
                     </div>
                   )}
                 </div>
                 <div className="p-5">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-2 text-[13px]">
                     {p.is_pinned && (
-                      <span className="rounded-full bg-sol-sun px-2 py-0.5 text-[10px] font-bold text-sol-deep">
+                      <span className="rounded-[4px] border border-[#1b4d35]/30 bg-[#edf4f0] px-2 py-0.5 font-bold text-[#1b4d35]">
                         고정
                       </span>
                     )}
                     {p.category && (
-                      <span className="rounded-full bg-sol-recess px-2.5 py-0.5 text-[11px] font-semibold text-sol-forest">
-                        {p.category}
-                      </span>
+                      <span className="font-semibold text-[#1b4d35]">[{p.category}]</span>
                     )}
                   </div>
-                  <h2 className="mt-2 line-clamp-2 text-base font-bold text-sol-deep group-hover:text-sol-forest">
+                  <h2 className="mt-2 line-clamp-2 text-[17px] font-bold text-[#222222] group-hover:text-[#1b4d35]">
                     {p.title}
                   </h2>
-                  <div className="mt-3 flex items-center justify-between text-xs text-sol-muted">
+                  <div className="mt-3 flex items-center justify-between text-[14px] text-[#555e59]">
                     <span>{p.author_name || '관리자'}</span>
                     <span className="font-mono tabular-nums">
                       {formatDate(p.created_at)} · 조회 {p.view_count}
@@ -288,47 +284,98 @@ export default async function BoardDetailPage({
             ))}
           </section>
         ) : (
-          <section className="divide-y divide-sol-border overflow-hidden rounded-2xl border border-sol-border bg-sol-surface">
-            {posts.map((p) => {
-              const attachCount = p.attachments.length + p.external_links.length;
-              return (
-                <Link
-                  key={p.id}
-                  href={`/boards/${board.slug}/${p.id}`}
-                  className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 transition-colors hover:bg-sol-bg/70 ${
-                    p.is_pinned ? 'bg-sol-sun-soft/35' : ''
-                  }`}
-                >
-                  <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
-                    {p.is_pinned && (
-                      <span className="shrink-0 rounded-full bg-sol-sun px-2.5 py-0.5 text-[11px] font-bold text-sol-deep">
-                        공지
-                      </span>
-                    )}
-                    {p.category && (
-                      <span className="shrink-0 rounded-full bg-sol-recess px-2.5 py-0.5 text-[11px] font-semibold text-sol-forest">
-                        {p.category}
-                      </span>
-                    )}
-                    <span className="truncate text-[15px] font-medium text-sol-deep">
-                      {p.title}
-                    </span>
-                    {attachCount > 0 && (
-                      <span className="shrink-0 rounded-full border border-sol-border bg-sol-bg px-2 py-0.5 font-mono text-[10px] text-sol-muted">
-                        첨부 {attachCount}
-                      </span>
-                    )}
-                  </div>
+          <>
+            {/* 데스크톱 목록 표 */}
+            <div className="hidden border-t-2 border-[#222222] border-b border-[#d8ddd9] bg-white md:block">
+              <table className="w-full border-collapse text-left text-[16px]">
+                <thead>
+                  <tr className="border-b border-[#d8ddd9] bg-[#ecefed] text-[14px] font-semibold text-[#222222]">
+                    <th scope="col" className="w-28 px-4 py-3.5">구분</th>
+                    <th scope="col" className="px-4 py-3.5">제목</th>
+                    <th scope="col" className="w-32 px-4 py-3.5">작성자</th>
+                    <th scope="col" className="w-32 px-4 py-3.5">작성일</th>
+                    <th scope="col" className="w-20 px-4 py-3.5 text-right">조회</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#d8ddd9]">
+                  {posts.map((p) => {
+                    const attachCount = p.attachments.length + p.external_links.length;
+                    return (
+                      <tr
+                        key={p.id}
+                        className={p.is_pinned ? 'bg-[#f6f7f6]' : 'hover:bg-[#f6f7f6]'}
+                      >
+                        <td className="px-4 py-4 text-[14px]">
+                          {p.is_pinned ? (
+                            <span className="rounded-[4px] border border-[#1b4d35]/30 bg-[#edf4f0] px-2 py-0.5 font-bold text-[#1b4d35]">
+                              공지
+                            </span>
+                          ) : (
+                            <span className="text-[#555e59]">{p.category || '일반'}</span>
+                          )}
+                        </td>
+                        <td className="px-4 py-4">
+                          <Link
+                            href={`/boards/${board.slug}/${p.id}`}
+                            className="font-medium text-[#222222] hover:text-[#1b4d35] hover:underline underline-offset-4"
+                          >
+                            {p.title}
+                          </Link>
+                          {attachCount > 0 && (
+                            <span className="ml-2 font-mono text-[13px] text-[#555e59]">
+                              [첨부 {attachCount}]
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-4 py-4 text-[14px] text-[#555e59]">
+                          {p.author_name || '관리자'}
+                        </td>
+                        <td className="px-4 py-4 font-mono text-[14px] text-[#555e59] tabular-nums">
+                          {formatDate(p.created_at)}
+                        </td>
+                        <td className="px-4 py-4 text-right font-mono text-[14px] text-[#555e59] tabular-nums">
+                          {p.view_count}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
 
-                  <div className="flex shrink-0 items-center gap-4 text-xs text-sol-muted">
-                    <span>{p.author_name || '관리자'}</span>
-                    <span className="font-mono tabular-nums">{formatDate(p.created_at)}</span>
-                    <span className="font-mono tabular-nums">조회 {p.view_count}</span>
-                  </div>
-                </Link>
-              );
-            })}
-          </section>
+            {/* 모바일 목록 */}
+            <ul className="divide-y divide-[#d8ddd9] border-t-2 border-[#222222] border-b border-[#d8ddd9] bg-white md:hidden">
+              {posts.map((p) => {
+                const attachCount = p.attachments.length + p.external_links.length;
+                return (
+                  <li key={p.id} className={p.is_pinned ? 'bg-[#f6f7f6]' : ''}>
+                    <Link href={`/boards/${board.slug}/${p.id}`} className="block px-3 py-4">
+                      <div className="flex flex-wrap items-center gap-2 text-[13px]">
+                        {p.is_pinned && (
+                          <span className="rounded-[4px] border border-[#1b4d35]/30 bg-[#edf4f0] px-2 py-0.5 font-bold text-[#1b4d35]">
+                            공지
+                          </span>
+                        )}
+                        {p.category && (
+                          <span className="font-semibold text-[#1b4d35]">[{p.category}]</span>
+                        )}
+                        {attachCount > 0 && (
+                          <span className="font-mono text-[#555e59]">첨부 {attachCount}</span>
+                        )}
+                      </div>
+                      <p className="mt-1.5 text-[16px] font-medium text-[#222222]">{p.title}</p>
+                      <div className="mt-2 flex items-center justify-between text-[14px] text-[#555e59]">
+                        <span>{p.author_name || '관리자'}</span>
+                        <span className="font-mono tabular-nums">
+                          {formatDate(p.created_at)} · 조회 {p.view_count}
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
         )}
 
         {/* 페이지네이션 */}
@@ -339,10 +386,10 @@ export default async function BoardDetailPage({
                 key={pNum}
                 href={buildPageHref(board.slug, { cat: currentCat, q: searchQuery, page: pNum })}
                 aria-current={pNum === page ? 'page' : undefined}
-                className={`inline-flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[4px] font-mono text-[14px] font-semibold transition-colors ${
                   pNum === page
-                    ? 'bg-sol-forest text-sol-surface'
-                    : 'border border-sol-border bg-sol-surface text-sol-deep hover:border-sol-forest'
+                    ? 'bg-[#1b4d35] text-white'
+                    : 'border border-[#d8ddd9] bg-white text-[#222222] hover:border-[#1b4d35]'
                 }`}
               >
                 {pNum}

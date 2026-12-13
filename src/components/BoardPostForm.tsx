@@ -22,7 +22,7 @@ interface Props {
 }
 
 const INPUT_CLS =
-  'mt-1.5 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[16px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 function buildSafeStorageKey(slug: string, userId: string, fileName: string): string {
   const rawExt = (fileName.split('.').pop() ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -36,17 +36,17 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
   const isEdit = Boolean(initialPost);
 
   const [category, setCategory] = useState(
-    initialPost?.category ?? board.categories[0] ?? ''
+    initialPost?.category ?? board.categories[0] ?? '',
   );
   const [title, setTitle] = useState(initialPost?.title ?? '');
   const [content, setContent] = useState(initialPost?.content ?? '');
   const [isPinned, setIsPinned] = useState(initialPost?.is_pinned ?? false);
   const [thumbnailUrl, setThumbnailUrl] = useState(initialPost?.thumbnail_url ?? '');
   const [attachments, setAttachments] = useState<BoardAttachment[]>(
-    initialPost?.attachments ?? []
+    initialPost?.attachments ?? [],
   );
   const [externalLinks, setExternalLinks] = useState<ExternalLink[]>(
-    initialPost?.external_links ?? []
+    initialPost?.external_links ?? [],
   );
 
   const [uploadingThumb, setUploadingThumb] = useState(false);
@@ -109,7 +109,7 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
         setError(
           f.type.startsWith('image/')
             ? `"${f.name}" 이미지 크기가 5MB를 초과했습니다.`
-            : `"${f.name}" 파일 크기가 10MB를 초과했습니다. 대용량 파일은 아래 외부 링크를 이용해주세요.`
+            : `"${f.name}" 파일 크기가 10MB를 초과했습니다. 대용량 파일은 아래 외부 링크를 이용해주세요.`,
         );
         return;
       }
@@ -144,9 +144,10 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
         attachments,
         externalLinks,
       };
-      const res = isEdit && initialPost
-        ? await updatePostAction(initialPost.id, payload)
-        : await createPostAction(payload);
+      const res =
+        isEdit && initialPost
+          ? await updatePostAction(initialPost.id, payload)
+          : await createPostAction(payload);
 
       if (!res.ok) {
         setError(res.message);
@@ -161,12 +162,12 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8"
+      className="space-y-6 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         {board.categories.length > 0 && (
           <div>
-            <label htmlFor="post-category" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="post-category" className="block text-[14px] font-semibold text-[#222222]">
               말머리
             </label>
             <select
@@ -187,12 +188,12 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
 
         {canPin && (
           <div className="flex items-end pb-2">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-sol-deep">
+            <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-[15px] font-medium text-[#222222]">
               <input
                 type="checkbox"
                 checked={isPinned}
                 onChange={(e) => setIsPinned(e.target.checked)}
-                className="h-4 w-4 accent-sol-forest"
+                className="h-4 w-4 accent-[#1b4d35]"
               />
               상단 공지로 고정
             </label>
@@ -201,7 +202,7 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
       </div>
 
       <div>
-        <label htmlFor="post-title" className="block text-xs font-semibold text-sol-muted">
+        <label htmlFor="post-title" className="block text-[14px] font-semibold text-[#222222]">
           제목
         </label>
         <input
@@ -216,7 +217,7 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
       </div>
 
       <div>
-        <label htmlFor="post-content" className="block text-xs font-semibold text-sol-muted">
+        <label htmlFor="post-content" className="block text-[14px] font-semibold text-[#222222]">
           본문
         </label>
         <textarea
@@ -226,20 +227,20 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="내용을 입력하세요"
-          className={INPUT_CLS}
+          className="mt-1.5 w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2.5 text-[16px] leading-[1.7] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
         />
       </div>
 
-      {/* 썸네일 이미지 (갤러리형 강조 / 목록형 선택) */}
-      <div className="space-y-3 rounded-2xl border border-sol-mint/70 bg-sol-bg/70 p-4">
+      {/* 대표 이미지 */}
+      <div className="space-y-3 rounded-[4px] border border-[#d8ddd9] bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-bold text-sol-forest">
-            대표 이미지 (썸네일, 선택 · 최대 5MB)
+          <span className="text-[14px] font-bold text-[#222222]">
+            대표 이미지 (선택 · 최대 5MB)
           </span>
           <div className="flex flex-wrap items-center gap-2">
             <label
               htmlFor="thumb-file"
-              className={`cursor-pointer rounded-full border border-sol-forest bg-sol-surface px-3.5 py-1 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-recess ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] ${
                 uploadingThumb ? 'pointer-events-none opacity-50' : ''
               }`}
             >
@@ -257,7 +258,7 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
               <button
                 type="button"
                 onClick={() => setThumbnailUrl('')}
-                className="rounded-full border border-sol-crimson/40 bg-sol-surface px-3 py-1 text-xs font-semibold text-sol-crimson hover:bg-sol-crimson-soft"
+                className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#9e2a2b] bg-white px-4 text-[14px] font-semibold text-[#9e2a2b] hover:bg-[#fbeaea]"
               >
                 제거
               </button>
@@ -266,7 +267,7 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
         </div>
 
         {thumbnailUrl && (
-          <div className="overflow-hidden rounded-xl border border-sol-border bg-sol-surface">
+          <div className="overflow-hidden rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={thumbnailUrl} alt="썸네일 미리보기" className="max-h-56 w-full object-cover" />
           </div>
@@ -278,21 +279,19 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
           value={thumbnailUrl}
           onChange={(e) => setThumbnailUrl(e.target.value)}
           placeholder="https://... (직접 URL 입력도 가능)"
-          className="w-full rounded-xl border border-sol-border bg-sol-surface px-3.5 py-2 text-sm text-sol-deep focus:border-sol-forest focus:outline-none"
+          className={INPUT_CLS}
         />
       </div>
 
       {/* 첨부파일 업로드 */}
-      <div className="space-y-3 rounded-2xl border border-sol-border bg-sol-bg/60 p-4">
+      <div className="space-y-3 rounded-[4px] border border-[#d8ddd9] bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span className="block text-xs font-bold text-sol-forest">
-              첨부파일 (HWP·HWPX·PDF·문서 10MB / 이미지 5MB 이하)
-            </span>
-          </div>
+          <span className="text-[14px] font-bold text-[#222222]">
+            첨부파일 (HWP·HWPX·PDF·문서 10MB / 이미지 5MB 이하)
+          </span>
           <label
             htmlFor="post-files"
-            className={`cursor-pointer rounded-full border border-sol-forest bg-sol-surface px-3.5 py-1 text-xs font-semibold text-sol-forest transition-colors hover:bg-sol-recess ${
+            className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-[6px] border border-[#1b4d35] bg-white px-4 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] ${
               uploadingFiles ? 'pointer-events-none opacity-50' : ''
             }`}
           >
@@ -309,16 +308,16 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
         </div>
 
         {attachments.length > 0 && (
-          <ul className="space-y-2">
+          <ul className="divide-y divide-[#d8ddd9] rounded-[4px] border border-[#d8ddd9]">
             {attachments.map((att, idx) => (
               <li
                 key={`${att.url}-${idx}`}
-                className="flex items-center justify-between gap-3 rounded-xl border border-sol-border bg-sol-surface px-3.5 py-2 text-xs"
+                className="flex items-center justify-between gap-3 px-4 py-2.5 text-[14px]"
               >
-                <span className="truncate font-medium text-sol-deep">
+                <span className="truncate font-medium text-[#222222]">
                   {att.name}
                   {att.size > 0 && (
-                    <span className="ml-2 font-mono text-sol-muted">
+                    <span className="ml-2 font-mono text-[#555e59]">
                       ({formatFileSize(att.size)})
                     </span>
                   )}
@@ -326,7 +325,7 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
                 <button
                   type="button"
                   onClick={() => setAttachments(attachments.filter((_, i) => i !== idx))}
-                  className="shrink-0 font-semibold text-sol-crimson hover:underline"
+                  className="min-h-[44px] shrink-0 px-2 font-semibold text-[#9e2a2b] hover:underline"
                 >
                   삭제
                 </button>
@@ -337,15 +336,15 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
       </div>
 
       {/* 대용량 파일용 외부 링크 */}
-      <div className="space-y-3 rounded-2xl border border-sol-border bg-sol-bg/60 p-4">
+      <div className="space-y-3 rounded-[4px] border border-[#d8ddd9] bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-bold text-sol-forest">
-            대용량 파일 · 외부 자료 링크 (Google Drive 등)
+          <span className="text-[14px] font-bold text-[#222222]">
+            대용량 파일 · 외부 자료 링크
           </span>
           <button
             type="button"
             onClick={() => setExternalLinks([...externalLinks, { label: '', url: '' }])}
-            className="text-xs font-semibold text-sol-forest underline-offset-4 hover:underline"
+            className="min-h-[44px] px-2 text-[14px] font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
           >
             + 링크 추가
           </button>
@@ -363,7 +362,7 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
                 setExternalLinks(next);
               }}
               placeholder="표시 이름 (예: 회의자료 전체 PDF)"
-              className="rounded-xl border border-sol-border bg-sol-surface px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:outline-none sm:col-span-4"
+              className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none sm:col-span-4"
             />
             <input
               aria-label={`외부 URL ${idx + 1}`}
@@ -375,12 +374,12 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
                 setExternalLinks(next);
               }}
               placeholder="https://drive.google.com/..."
-              className="rounded-xl border border-sol-border bg-sol-surface px-3 py-1.5 text-sm text-sol-deep focus:border-sol-forest focus:outline-none sm:col-span-7"
+              className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-white px-3 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none sm:col-span-7"
             />
             <button
               type="button"
               onClick={() => setExternalLinks(externalLinks.filter((_, i) => i !== idx))}
-              className="text-xs font-semibold text-sol-crimson hover:underline sm:col-span-1"
+              className="min-h-[44px] text-[14px] font-semibold text-[#9e2a2b] hover:underline sm:col-span-1"
             >
               삭제
             </button>
@@ -389,23 +388,23 @@ export default function BoardPostForm({ board, userId, canPin, initialPost }: Pr
       </div>
 
       {error && (
-        <p role="alert" className="rounded-2xl border border-sol-crimson/30 bg-sol-crimson-soft px-4 py-2.5 text-sm text-sol-crimson">
+        <p role="alert" className="rounded-[4px] border border-[#9e2a2b]/30 bg-[#fbeaea] px-4 py-3 text-[15px] text-[#9e2a2b]">
           {error}
         </p>
       )}
 
-      <div className="flex justify-end gap-2.5 border-t border-sol-border pt-5">
+      <div className="flex justify-end gap-3 border-t border-[#d8ddd9] pt-5">
         <button
           type="button"
           onClick={() => router.back()}
-          className="rounded-full border border-sol-border bg-sol-bg px-5 py-2 text-sm font-medium text-sol-deep transition-colors hover:border-sol-forest"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[15px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
         >
           취소
         </button>
         <button
           type="submit"
           disabled={isPending || uploadingThumb || uploadingFiles}
-          className="rounded-full bg-sol-forest px-6 py-2 text-sm font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
         >
           {isPending ? '저장 중...' : isEdit ? '수정 저장' : '등록하기'}
         </button>

@@ -14,124 +14,177 @@ export default async function ProgramsPage() {
 
   return (
     <PublicShell active="/programs" common={common}>
-      <main className="mx-auto max-w-6xl space-y-14 px-5 pt-8 sm:px-8 sm:pt-10">
-        <section className="relative overflow-hidden rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-sol-surface px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-sol-forest ring-1 ring-sol-border">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
-            PROGRAMS &amp; ROADMAP
-          </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-sol-deep sm:text-4xl">
-            주요사업 안내
-          </h1>
-          <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
-            {programs.pageDesc}
-          </p>
-        </section>
+      <main>
+        {/* 페이지 머리글 */}
+        <section className="border-b border-[#d8ddd9] bg-[#ffffff] py-12 sm:py-16">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            <h1 className="text-[32px] leading-[1.3] font-bold tracking-tight text-[#222222] sm:text-[40px]">
+              주요사업 안내
+            </h1>
+            <p className="mt-4 max-w-[720px] text-[16px] leading-[1.7] text-[#555e59]">
+              {programs.pageDesc}
+            </p>
 
-        {programs.bannerImageUrl && (
-          <figure className="overflow-hidden rounded-3xl border border-sol-border bg-sol-surface">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={programs.bannerImageUrl}
-              alt={programs.bannerCaption || '주요사업 대표 이미지'}
-              className="h-64 w-full object-cover sm:h-80"
-            />
-            {programs.bannerCaption && (
-              <figcaption className="border-t border-sol-border px-6 py-3 text-xs text-sol-muted">
-                {programs.bannerCaption}
-              </figcaption>
+            {programs.bannerImageUrl && (
+              <figure className="mt-8 overflow-hidden rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={programs.bannerImageUrl}
+                  alt={programs.bannerCaption || '사단법인 한국도시숲진흥협회 주요사업 이미지'}
+                  className="h-64 w-full object-cover sm:h-80"
+                />
+                {programs.bannerCaption && (
+                  <figcaption className="border-t border-[#d8ddd9] px-4 py-3 text-[14px] text-[#555e59]">
+                    {programs.bannerCaption}
+                  </figcaption>
+                )}
+              </figure>
             )}
-          </figure>
-        )}
+          </div>
+        </section>
 
-        {/* 6대 중점 사업 */}
-        <section>
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            SIX CORE INITIATIVES
-          </p>
-          <h2 className="mt-1 text-2xl font-bold text-sol-deep">6대 중점 추진사업</h2>
+        {/* 6대 중점 추진사업 */}
+        <section className="border-b border-[#d8ddd9] bg-[#f6f7f6] py-16 sm:py-20">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            <h2 className="border-b-2 border-[#1b4d35] pb-4 text-[24px] leading-[1.35] font-bold text-[#222222] sm:text-[28px]">
+              6대 중점 추진사업
+            </h2>
 
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
-            {programs.annualPrograms.map((p, idx) => (
-              <div
-                key={p.name + idx}
-                className="flex flex-col justify-between rounded-2xl border border-sol-border bg-sol-surface p-6 transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5 hover:border-sol-forest/60"
-              >
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="rounded-full bg-sol-recess px-3 py-0.5 font-[family-name:var(--font-display)] text-xs font-bold text-sol-forest">
-                      사업 {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <h3 className="text-lg font-bold text-sol-deep">{p.name}</h3>
+            {/* 데스크톱 표 */}
+            <div className="hidden border-b border-[#d8ddd9] bg-white md:block">
+              <table className="w-full border-collapse text-left text-[16px]">
+                <thead>
+                  <tr className="border-b border-[#d8ddd9] bg-[#ecefed] text-[14px] font-semibold text-[#222222]">
+                    <th scope="col" className="w-60 px-6 py-4">사업명</th>
+                    <th scope="col" className="px-6 py-4">주요 내용</th>
+                    <th scope="col" className="w-72 px-6 py-4">추진 방법</th>
+                    <th scope="col" className="w-32 px-6 py-4">정관 근거</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#d8ddd9]">
+                  {programs.annualPrograms.map((p, idx) => (
+                    <tr key={p.name + idx} className="hover:bg-[#f6f7f6]">
+                      <th scope="row" className="px-6 py-5 align-top font-bold text-[#222222]">
+                        {p.name}
+                      </th>
+                      <td className="px-6 py-5 align-top leading-[1.7] text-[#222222]">{p.detail}</td>
+                      <td className="px-6 py-5 align-top leading-[1.7] text-[#555e59]">{p.method}</td>
+                      <td className="px-6 py-5 align-top text-[14px] text-[#555e59]">정관 제4조</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* 모바일 목록 */}
+            <ul className="divide-y divide-[#d8ddd9] border-b border-[#d8ddd9] bg-white md:hidden">
+              {programs.annualPrograms.map((p, idx) => (
+                <li key={p.name + idx} className="px-4 py-5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="text-[17px] font-bold text-[#222222]">{p.name}</h3>
+                    <span className="shrink-0 text-[14px] text-[#555e59]">정관 제4조</span>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-sol-deep/90">{p.detail}</p>
-                </div>
-                <p className="mt-4 rounded-xl bg-sol-bg px-3.5 py-2 text-xs text-sol-muted">
-                  <span className="font-semibold text-sol-forest">추진 방법 · </span>
-                  {p.method}
-                </p>
-              </div>
-            ))}
-          </div>
-          {programs.programFootnote && (
-            <p className="mt-4 text-xs text-sol-muted">{programs.programFootnote}</p>
-          )}
-        </section>
+                  <p className="mt-2 text-[16px] leading-[1.7] text-[#222222]">{p.detail}</p>
+                  <p className="mt-2 text-[14px] leading-[1.6] text-[#555e59]">
+                    <span className="font-semibold text-[#1b4d35]">추진 방법:</span> {p.method}
+                  </p>
+                </li>
+              ))}
+            </ul>
 
-        {/* 분기별 추진 일정 */}
-        <section className="rounded-3xl border border-sol-border bg-sol-surface p-7">
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            ANNUAL SCHEDULE
-          </p>
-          <h2 className="mt-1 text-2xl font-bold text-sol-deep">연간 사업 추진 일정 (2027년)</h2>
-
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {programs.quarters.map((item) => (
-              <div
-                key={item.code}
-                className="rounded-2xl border border-sol-mint/70 bg-sol-bg/80 p-5"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sol-forest px-3 py-0.5 font-[family-name:var(--font-display)] text-xs font-bold text-sol-sun">
-                    {item.code}
-                  </span>
-                  <span className="text-xs font-semibold text-sol-muted">{item.q}</span>
-                </div>
-                <p className="mt-3.5 text-sm leading-relaxed text-sol-deep/90">{item.plan}</p>
-              </div>
-            ))}
+            {programs.programFootnote && (
+              <p className="mt-4 text-[14px] text-[#555e59]">{programs.programFootnote}</p>
+            )}
           </div>
         </section>
 
-        {/* 중기 로드맵 */}
-        <section id="roadmap">
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            3-YEAR ROADMAP
-          </p>
-          <h2 className="mt-1 text-2xl font-bold text-sol-deep">2027~2029 중기 발전 로드맵</h2>
+        {/* 연간 분기별 추진 일정 */}
+        <section className="border-b border-[#d8ddd9] bg-[#ffffff] py-14 sm:py-16">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            <h2 className="border-b-2 border-[#222222] pb-4 text-[24px] leading-[1.35] font-bold text-[#222222] sm:text-[28px]">
+              연간 사업 추진 일정 (2027년)
+            </h2>
 
-          <div className="mt-5 grid gap-5 md:grid-cols-3">
-            {programs.roadmap.map((r, i) => (
-              <div
-                key={r.year + i}
-                className="rounded-3xl border border-sol-mint bg-sol-surface p-6 transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5"
-              >
-                <div className="flex items-baseline justify-between border-b border-sol-border pb-3">
-                  <span className="font-[family-name:var(--font-display)] text-3xl font-bold text-sol-forest tabular-nums">
-                    {r.year}
-                  </span>
-                  <span className="rounded-full bg-sol-sun-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sol-amber">
-                    PHASE 0{i + 1}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-base font-bold text-sol-deep">{r.goal}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-sol-muted">{r.desc}</p>
-              </div>
-            ))}
+            <div className="hidden border-b border-[#d8ddd9] md:block">
+              <table className="w-full border-collapse text-left text-[16px]">
+                <thead>
+                  <tr className="border-b border-[#d8ddd9] bg-[#ecefed] text-[14px] font-semibold text-[#222222]">
+                    <th scope="col" className="w-36 px-6 py-4">분기</th>
+                    <th scope="col" className="px-6 py-4">주요 추진 계획</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#d8ddd9]">
+                  {programs.quarters.map((item) => (
+                    <tr key={item.code} className="hover:bg-[#f6f7f6]">
+                      <th scope="row" className="px-6 py-4 font-bold text-[#1b4d35]">
+                        {item.q}
+                      </th>
+                      <td className="px-6 py-4 leading-[1.7] text-[#222222]">{item.plan}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <ul className="divide-y divide-[#d8ddd9] border-b border-[#d8ddd9] md:hidden">
+              {programs.quarters.map((item) => (
+                <li key={item.code} className="py-4">
+                  <h3 className="text-[16px] font-bold text-[#1b4d35]">{item.q}</h3>
+                  <p className="mt-1.5 text-[16px] leading-[1.7] text-[#222222]">{item.plan}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-          {programs.roadmapFootnote && (
-            <p className="mt-4 text-xs text-sol-muted">{programs.roadmapFootnote}</p>
-          )}
+        </section>
+
+        {/* 2027~2029 중기 발전 계획 */}
+        <section id="roadmap" className="bg-[#f6f7f6] py-14 sm:py-16">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            <h2 className="border-b-2 border-[#1b4d35] pb-4 text-[24px] leading-[1.35] font-bold text-[#222222] sm:text-[28px]">
+              2027~2029 중기 발전 계획
+            </h2>
+
+            <div className="hidden border-b border-[#d8ddd9] bg-white md:block">
+              <table className="w-full border-collapse text-left text-[16px]">
+                <thead>
+                  <tr className="border-b border-[#d8ddd9] bg-[#ecefed] text-[14px] font-semibold text-[#222222]">
+                    <th scope="col" className="w-32 px-6 py-4">연도</th>
+                    <th scope="col" className="w-64 px-6 py-4">단계 목표</th>
+                    <th scope="col" className="px-6 py-4">세부 추진 방향</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#d8ddd9]">
+                  {programs.roadmap.map((r, i) => (
+                    <tr key={r.year + i} className="hover:bg-[#f6f7f6]">
+                      <th scope="row" className="px-6 py-5 align-top font-mono font-bold text-[#1b4d35] tabular-nums">
+                        {r.year}년
+                      </th>
+                      <td className="px-6 py-5 align-top font-bold text-[#222222]">{r.goal}</td>
+                      <td className="px-6 py-5 align-top leading-[1.7] text-[#555e59]">{r.desc}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <ul className="divide-y divide-[#d8ddd9] border-b border-[#d8ddd9] bg-white md:hidden">
+              {programs.roadmap.map((r, i) => (
+                <li key={r.year + i} className="px-4 py-5">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[16px] font-bold text-[#1b4d35] tabular-nums">
+                      {r.year}년
+                    </span>
+                    <h3 className="text-[17px] font-bold text-[#222222]">{r.goal}</h3>
+                  </div>
+                  <p className="mt-2 text-[16px] leading-[1.7] text-[#555e59]">{r.desc}</p>
+                </li>
+              ))}
+            </ul>
+
+            {programs.roadmapFootnote && (
+              <p className="mt-4 text-[14px] text-[#555e59]">{programs.roadmapFootnote}</p>
+            )}
+          </div>
         </section>
       </main>
     </PublicShell>

@@ -21,7 +21,7 @@ interface Props {
 }
 
 const INPUT_CLS =
-  'mt-1.5 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[16px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 export default function EventRegisterForm({
   eventId,
@@ -44,26 +44,23 @@ export default function EventRegisterForm({
 
   if (submitted || alreadyApplied) {
     return (
-      <div className="rounded-3xl border border-sol-mint bg-sol-recess/60 p-7">
-        <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-          REGISTRATION CONFIRMED
-        </p>
-        <h2 className="mt-1.5 text-xl font-bold text-sol-deep">
+      <div className="rounded-[4px] border border-[#1b4d35]/30 bg-[#edf4f0] p-6 sm:p-8">
+        <h2 className="text-[20px] font-bold text-[#222222]">
           {submitted ? '접수가 완료되었습니다' : '이미 신청하신 행사입니다'}
         </h2>
-        <p className="mt-2 text-sm text-sol-muted">
+        <p className="mt-2 text-[16px] leading-[1.7] text-[#555e59]">
           &ldquo;{eventTitle}&rdquo; 신청 내역이 등록되었습니다. 로그인 회원은 마이페이지에서 진행 상태(접수·확정·취소)를 확인할 수 있습니다.
         </p>
-        <div className="mt-5 flex flex-wrap gap-2.5">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/mypage"
-            className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface hover:bg-sol-deep"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-5 text-[15px] font-semibold text-white hover:bg-[#143b28]"
           >
-            마이페이지에서 확인 →
+            마이페이지에서 확인
           </Link>
           <Link
             href="/events"
-            className="rounded-full border border-sol-border bg-sol-surface px-5 py-2 text-xs font-semibold text-sol-deep hover:border-sol-forest"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[15px] font-semibold text-[#222222] hover:bg-[#f6f7f6]"
           >
             다른 교육·행사 보기
           </Link>
@@ -74,10 +71,8 @@ export default function EventRegisterForm({
 
   if (!canApply) {
     return (
-      <div className="rounded-3xl border border-sol-border bg-sol-bg p-7 text-center">
-        <p className="text-sm font-semibold text-sol-deep">
-          현재 온라인 접수가 마감되었거나 접수 기간이 아닙니다. ({statusLabel})
-        </p>
+      <div className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 text-[16px] font-semibold text-[#555e59]">
+        현재 온라인 접수가 마감되었거나 접수 기간이 아닙니다. ({statusLabel})
       </div>
     );
   }
@@ -112,18 +107,15 @@ export default function EventRegisterForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-3xl border border-sol-mint bg-sol-surface p-6 sm:p-8"
+      className="space-y-6 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 sm:p-8"
     >
-      <div>
-        <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-          ONLINE APPLICATION
-        </p>
-        <h2 className="mt-1 text-xl font-bold text-sol-deep">온라인 신청서 작성</h2>
-      </div>
+      <h2 className="border-b border-[#d8ddd9] pb-3 text-[20px] font-bold text-[#222222]">
+        온라인 신청서 작성
+      </h2>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="reg-name" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="reg-name" className="block text-[14px] font-semibold text-[#222222]">
             성명
           </label>
           <input
@@ -136,7 +128,7 @@ export default function EventRegisterForm({
           />
         </div>
         <div>
-          <label htmlFor="reg-phone" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="reg-phone" className="block text-[14px] font-semibold text-[#222222]">
             연락처
           </label>
           <input
@@ -150,7 +142,7 @@ export default function EventRegisterForm({
           />
         </div>
         <div>
-          <label htmlFor="reg-email" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="reg-email" className="block text-[14px] font-semibold text-[#222222]">
             이메일
           </label>
           <input
@@ -163,7 +155,7 @@ export default function EventRegisterForm({
           />
         </div>
         <div>
-          <label htmlFor="reg-spec" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="reg-spec" className="block text-[14px] font-semibold text-[#222222]">
             자격·활동 분야 (6대 분야)
           </label>
           <select
@@ -182,7 +174,7 @@ export default function EventRegisterForm({
       </div>
 
       <div>
-        <label htmlFor="reg-note" className="block text-xs font-semibold text-sol-muted">
+        <label htmlFor="reg-note" className="block text-[14px] font-semibold text-[#222222]">
           소속·문의사항 (선택)
         </label>
         <textarea
@@ -191,21 +183,21 @@ export default function EventRegisterForm({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="소속 기관명 또는 전달 사항을 입력하세요"
-          className={INPUT_CLS}
+          className="mt-1.5 w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2.5 text-[16px] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
         />
       </div>
 
-      <div className="space-y-2 rounded-2xl border border-sol-mint/70 bg-sol-bg/70 p-4 text-xs text-sol-deep">
-        <p className="leading-relaxed text-sol-muted">
+      <div className="space-y-3 rounded-[4px] border border-[#d8ddd9] bg-white p-4 text-[14px] text-[#222222]">
+        <p className="leading-relaxed text-[#555e59]">
           수집 항목: 성명, 연락처, 이메일, 자격·활동 분야, 소속·문의사항 · 목적: 교육·행사 접수 확인 및 안내 · 보유기간: 행사 종료 후 1년
         </p>
-        <label className="flex cursor-pointer items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2">
+        <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2.5 text-[15px]">
             <input
               type="checkbox"
               checked={agreePrivacy}
               onChange={(e) => setAgreePrivacy(e.target.checked)}
-              className="h-4 w-4 accent-sol-forest"
+              className="h-4 w-4 accent-[#1b4d35]"
             />
             <span>[필수] 개인정보 수집 및 이용에 동의합니다.</span>
           </span>
@@ -213,7 +205,7 @@ export default function EventRegisterForm({
             href="/privacy"
             target="_blank"
             rel="noreferrer"
-            className="shrink-0 font-semibold text-sol-forest underline-offset-4 hover:underline"
+            className="shrink-0 font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
           >
             개인정보처리방침 ↗
           </Link>
@@ -221,7 +213,7 @@ export default function EventRegisterForm({
       </div>
 
       {error && (
-        <p role="alert" className="rounded-2xl border border-sol-crimson/30 bg-sol-crimson-soft px-4 py-2.5 text-sm text-sol-crimson">
+        <p role="alert" className="rounded-[4px] border border-[#9e2a2b]/30 bg-[#fbeaea] px-4 py-3 text-[15px] text-[#9e2a2b]">
           {error}
         </p>
       )}
@@ -230,7 +222,7 @@ export default function EventRegisterForm({
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-full bg-sol-forest px-7 py-2.5 text-sm font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-7 text-[16px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
         >
           {isPending ? '접수 중...' : '신청 접수하기'}
         </button>

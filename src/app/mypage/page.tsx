@@ -42,7 +42,7 @@ export default async function MyPage() {
 
   return (
     <PublicShell active="/mypage">
-      <main className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-10">
+      <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 sm:py-12">
         <MyPageClient
           profile={profile}
           email={user.email ?? ''}

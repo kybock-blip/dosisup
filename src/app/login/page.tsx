@@ -57,17 +57,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-5 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-sol-mint bg-sol-surface p-8 shadow-[0_16px_40px_-24px_rgba(27,67,50,0.3)]">
-        <div className="border-b border-sol-border pb-5">
+    <div className="flex min-h-screen items-center justify-center bg-[#f6f7f6] px-4 py-12">
+      <div className="w-full max-w-md rounded-[4px] border border-[#d8ddd9] bg-white p-8">
+        <div className="border-b border-[#d8ddd9] pb-5">
           <KufpaLockup variant="color" lang="en" size="sm" />
-          <h1 className="sr-only">사단법인 한국도시숲진흥협회 임직원 전자결재 로그인</h1>
-          <p className="mt-3 text-sm text-sol-muted">회원 · 임직원 포털 로그인</p>
+          <h1 className="sr-only">사단법인 한국도시숲진흥협회 회원 · 임직원 포털 로그인</h1>
+          <p className="mt-3 text-[15px] text-[#555e59]">회원 · 임직원 포털 로그인</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5">
           <div>
-            <label htmlFor="email" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="email" className="block text-[14px] font-semibold text-[#222222]">
               이메일
             </label>
             <input
@@ -76,11 +76,11 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 text-[16px] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="password" className="block text-xs font-semibold text-sol-muted">
+            <label htmlFor="password" className="block text-[14px] font-semibold text-[#222222]">
               비밀번호
             </label>
             <input
@@ -89,12 +89,12 @@ export default function LoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 text-[16px] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
             />
           </div>
 
           {error && (
-            <p role="alert" className="rounded-xl border border-sol-crimson/30 bg-sol-crimson-soft px-3.5 py-2 text-xs text-sol-crimson">
+            <p role="alert" className="rounded-[4px] border border-[#9e2a2b]/30 bg-[#fbeaea] px-3.5 py-2.5 text-[14px] text-[#9e2a2b]">
               {error}
             </p>
           )}
@@ -102,17 +102,17 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-sol-forest py-2.5 text-sm font-semibold text-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:bg-sol-deep disabled:opacity-50"
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[6px] bg-[#1b4d35] text-[16px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
           >
             {loading ? '로그인 중...' : '로그인'}
           </button>
         </form>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-sol-border pt-4 text-xs">
-          <Link href="/" className="font-medium text-sol-muted hover:text-sol-forest hover:underline underline-offset-4">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#d8ddd9] pt-4 text-[14px]">
+          <Link href="/" className="inline-flex min-h-[44px] items-center font-medium text-[#555e59] hover:text-[#1b4d35] hover:underline underline-offset-4">
             ← 홈페이지로 돌아가기
           </Link>
-          <Link href="/signup" className="font-semibold text-sol-forest hover:underline underline-offset-4">
+          <Link href="/signup" className="inline-flex min-h-[44px] items-center font-semibold text-[#1b4d35] hover:underline underline-offset-4">
             일반회원 가입하기 →
           </Link>
         </div>

@@ -8,7 +8,7 @@ import { notifySignupPendingAction } from '@/app/signup/actions';
 import { MEMBER_DIVISIONS, SPECIALTY_OPTIONS } from '@/lib/events-members';
 
 const INPUT_CLS =
-  'mt-1.5 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[16px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 export default function SignupForm() {
   const router = useRouter();
@@ -79,28 +79,25 @@ export default function SignupForm() {
     }
 
     setDoneMsg(
-      '가입 신청이 접수되었습니다. 인증 이메일 확인이 설정된 경우 메일함을 확인한 뒤 로그인해 주세요. 관리자 승인 후 정식 회원 등급이 부여됩니다.'
+      '가입 신청이 접수되었습니다. 인증 이메일 확인이 설정된 경우 메일함을 확인한 뒤 로그인해 주세요. 관리자 승인 후 정식 회원 등급이 부여됩니다.',
     );
   }
 
   if (doneMsg) {
     return (
-      <div className="rounded-3xl border border-sol-mint bg-sol-surface p-8">
-        <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-          APPLICATION RECEIVED
-        </p>
-        <h2 className="mt-2 text-2xl font-bold text-sol-deep">회원 가입 신청 완료</h2>
-        <p className="mt-3 text-sm leading-relaxed text-sol-muted">{doneMsg}</p>
+      <div className="rounded-[4px] border border-[#1b4d35]/30 bg-white p-8">
+        <h2 className="text-[22px] font-bold text-[#222222]">회원 가입 신청 완료</h2>
+        <p className="mt-3 text-[16px] leading-[1.7] text-[#555e59]">{doneMsg}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/login?next=/mypage"
-            className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface hover:bg-sol-deep"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-5 text-[15px] font-semibold text-white hover:bg-[#143b28]"
           >
-            로그인 페이지로 →
+            로그인 페이지로
           </Link>
           <Link
             href="/"
-            className="rounded-full border border-sol-border bg-sol-bg px-5 py-2 text-xs font-semibold text-sol-deep"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[15px] font-semibold text-[#222222] hover:bg-[#f6f7f6]"
           >
             홈으로 돌아가기
           </Link>
@@ -112,11 +109,11 @@ export default function SignupForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8"
+      className="space-y-6 rounded-[4px] border border-[#d8ddd9] bg-white p-6 sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="su-email" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="su-email" className="block text-[14px] font-semibold text-[#222222]">
             이메일 (로그인 아이디)
           </label>
           <input
@@ -130,7 +127,7 @@ export default function SignupForm() {
           />
         </div>
         <div>
-          <label htmlFor="su-pw" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="su-pw" className="block text-[14px] font-semibold text-[#222222]">
             비밀번호 (6자 이상)
           </label>
           <input
@@ -145,7 +142,7 @@ export default function SignupForm() {
           />
         </div>
         <div>
-          <label htmlFor="su-name" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="su-name" className="block text-[14px] font-semibold text-[#222222]">
             성명
           </label>
           <input
@@ -159,7 +156,7 @@ export default function SignupForm() {
           />
         </div>
         <div>
-          <label htmlFor="su-phone" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="su-phone" className="block text-[14px] font-semibold text-[#222222]">
             연락처
           </label>
           <input
@@ -173,7 +170,7 @@ export default function SignupForm() {
           />
         </div>
         <div>
-          <label htmlFor="su-div" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="su-div" className="block text-[14px] font-semibold text-[#222222]">
             희망 소속 분과 (5대 분과)
           </label>
           <select
@@ -190,7 +187,7 @@ export default function SignupForm() {
           </select>
         </div>
         <div>
-          <label htmlFor="su-spec" className="block text-xs font-semibold text-sol-muted">
+          <label htmlFor="su-spec" className="block text-[14px] font-semibold text-[#222222]">
             자격·활동 분야 (6대 분야)
           </label>
           <select
@@ -208,25 +205,23 @@ export default function SignupForm() {
         </div>
       </div>
 
-      <p className="rounded-2xl border border-sol-border bg-sol-bg px-4 py-3 text-xs leading-relaxed text-sol-muted">
+      <p className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] px-4 py-3 text-[14px] leading-relaxed text-[#555e59]">
         가입 즉시 <strong>승인대기</strong> 상태의 일반회원 계정이 생성되며, 관리자 승인 후 정회원·준회원·후원회원·명예회원 등급 및 분과가 확정됩니다.
       </p>
 
-      <div className="space-y-2.5 rounded-2xl border border-sol-mint/70 bg-sol-bg/70 p-4 text-xs text-sol-deep">
-        <p className="font-semibold text-sol-forest">
-          약관 및 개인정보 수집·이용 동의
-        </p>
-        <p className="leading-relaxed text-sol-muted">
+      <div className="space-y-3 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-4 text-[14px] text-[#222222]">
+        <p className="font-semibold text-[#222222]">약관 및 개인정보 수집·이용 동의</p>
+        <p className="leading-relaxed text-[#555e59]">
           수집 항목: 이메일, 비밀번호, 성명, 연락처, 희망 분과, 자격·활동 분야 · 목적: 회원 승인·분과 배정·연회비 및 안내 · 보유기간: 회원 탈퇴 시까지
         </p>
-        <div className="space-y-2 pt-1">
-          <label className="flex cursor-pointer items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2">
+        <div className="space-y-1 pt-1">
+          <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2.5 text-[15px]">
               <input
                 type="checkbox"
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
-                className="h-4 w-4 accent-sol-forest"
+                className="h-4 w-4 accent-[#1b4d35]"
               />
               <span>[필수] 서비스 이용약관에 동의합니다.</span>
             </span>
@@ -234,18 +229,18 @@ export default function SignupForm() {
               href="/terms"
               target="_blank"
               rel="noreferrer"
-              className="shrink-0 font-semibold text-sol-forest underline-offset-4 hover:underline"
+              className="shrink-0 font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
             >
               내용 보기 ↗
             </Link>
           </label>
-          <label className="flex cursor-pointer items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2">
+          <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2.5 text-[15px]">
               <input
                 type="checkbox"
                 checked={agreePrivacy}
                 onChange={(e) => setAgreePrivacy(e.target.checked)}
-                className="h-4 w-4 accent-sol-forest"
+                className="h-4 w-4 accent-[#1b4d35]"
               />
               <span>[필수] 개인정보 수집 및 이용에 동의합니다.</span>
             </span>
@@ -253,7 +248,7 @@ export default function SignupForm() {
               href="/privacy"
               target="_blank"
               rel="noreferrer"
-              className="shrink-0 font-semibold text-sol-forest underline-offset-4 hover:underline"
+              className="shrink-0 font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
             >
               내용 보기 ↗
             </Link>
@@ -262,19 +257,19 @@ export default function SignupForm() {
       </div>
 
       {error && (
-        <p role="alert" className="rounded-2xl border border-sol-crimson/30 bg-sol-crimson-soft px-4 py-2.5 text-sm text-sol-crimson">
+        <p role="alert" className="rounded-[4px] border border-[#9e2a2b]/30 bg-[#fbeaea] px-4 py-3 text-[15px] text-[#9e2a2b]">
           {error}
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-sol-border pt-5">
-        <Link href="/login" className="text-xs font-semibold text-sol-forest hover:underline underline-offset-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#d8ddd9] pt-5">
+        <Link href="/login" className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-[#1b4d35] hover:underline underline-offset-4">
           이미 회원이신가요? 로그인 →
         </Link>
         <button
           type="submit"
           disabled={loading}
-          className="rounded-full bg-sol-forest px-7 py-2.5 text-sm font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-7 text-[16px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
         >
           {loading ? '신청 중...' : '회원 가입 신청'}
         </button>

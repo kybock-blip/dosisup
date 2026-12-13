@@ -50,11 +50,11 @@ export function PostDeleteButton({ slug, postId }: { slug: string; postId: strin
         type="button"
         disabled={isPending}
         onClick={handleDelete}
-        className="rounded-full border border-sol-crimson/40 bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-crimson transition-colors hover:bg-sol-crimson-soft disabled:opacity-50"
+        className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#9e2a2b] bg-white px-4 text-[14px] font-semibold text-[#9e2a2b] transition-colors hover:bg-[#fbeaea] disabled:opacity-50"
       >
         {isPending ? '삭제 중...' : '삭제'}
       </button>
-      {error && <span className="text-xs text-sol-crimson">{error}</span>}
+      {error && <span className="text-[14px] text-[#9e2a2b]">{error}</span>}
     </div>
   );
 }
@@ -104,27 +104,25 @@ export function BoardCommentsSection({
   }
 
   return (
-    <section className="rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-      <div className="flex items-center justify-between">
-        <h2 className="text-base font-bold text-sol-deep">
-          댓글 <span className="font-mono text-sol-forest">{comments.length}</span>
-        </h2>
-      </div>
+    <section className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 sm:p-8">
+      <h2 className="border-b border-[#d8ddd9] pb-3 text-[18px] font-bold text-[#222222]">
+        댓글 <span className="font-mono text-[#1b4d35]">{comments.length}</span>
+      </h2>
 
       {comments.length === 0 ? (
-        <p className="mt-4 text-sm text-sol-muted">첫 번째 댓글을 남겨보세요.</p>
+        <p className="mt-4 text-[15px] text-[#555e59]">등록된 댓글이 없습니다.</p>
       ) : (
-        <ul className="mt-4 divide-y divide-sol-border">
+        <ul className="divide-y divide-[#d8ddd9]">
           {comments.map((c) => {
             const canDelete = canManagePost(c.author_id, viewer);
             return (
-              <li key={c.id} className="py-3.5 first:pt-0 last:pb-0">
-                <div className="flex items-center justify-between gap-2 text-xs">
+              <li key={c.id} className="py-4">
+                <div className="flex items-center justify-between gap-2 text-[14px]">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-sol-deep">
+                    <span className="font-semibold text-[#222222]">
                       {c.author_name || '회원'}
                     </span>
-                    <span className="font-mono text-sol-muted tabular-nums">
+                    <span className="font-mono text-[#555e59] tabular-nums">
                       {formatDate(c.created_at)}
                     </span>
                   </div>
@@ -133,13 +131,13 @@ export function BoardCommentsSection({
                       type="button"
                       disabled={isPending}
                       onClick={() => handleDeleteComment(c.id)}
-                      className="text-xs font-semibold text-sol-crimson hover:underline disabled:opacity-50"
+                      className="min-h-[44px] px-2 text-[14px] font-semibold text-[#9e2a2b] hover:underline disabled:opacity-50"
                     >
                       삭제
                     </button>
                   )}
                 </div>
-                <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-sol-deep/90">
+                <p className="mt-1 whitespace-pre-wrap text-[16px] leading-[1.7] text-[#222222]">
                   {c.content}
                 </p>
               </li>
@@ -149,8 +147,8 @@ export function BoardCommentsSection({
       )}
 
       {viewer.userId ? (
-        <form onSubmit={handleSubmit} className="mt-6 space-y-3 border-t border-sol-border pt-5">
-          <label htmlFor="comment-input" className="block text-xs font-semibold text-sol-muted">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-3 border-t border-[#d8ddd9] pt-5">
+          <label htmlFor="comment-input" className="block text-[14px] font-semibold text-[#222222]">
             댓글 작성 ({viewer.name})
           </label>
           <textarea
@@ -160,10 +158,10 @@ export function BoardCommentsSection({
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="의견을 입력하세요"
-            className="w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2.5 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none"
+            className="w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2.5 text-[16px] text-[#222222] focus:border-[#1b4d35] focus:outline-none"
           />
           {feedback && (
-            <p role="alert" className="text-xs text-sol-crimson">
+            <p role="alert" className="text-[14px] text-[#9e2a2b]">
               {feedback}
             </p>
           )}
@@ -171,18 +169,18 @@ export function BoardCommentsSection({
             <button
               type="submit"
               disabled={isPending}
-              className="rounded-full bg-sol-forest px-5 py-2 text-xs font-semibold text-sol-surface transition-colors hover:bg-sol-deep disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#143b28] disabled:opacity-50"
             >
               {isPending ? '등록 중...' : '댓글 등록'}
             </button>
           </div>
         </form>
       ) : (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sol-border bg-sol-bg px-4 py-3 text-xs text-sol-muted">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[#d8ddd9] bg-white px-4 py-3 text-[15px] text-[#555e59]">
           <span>댓글을 작성하려면 로그인이 필요합니다.</span>
           <Link
             href={`/login?next=/boards/${slug}/${postId}`}
-            className="rounded-full bg-sol-forest px-4 py-1.5 font-semibold text-sol-surface hover:bg-sol-deep"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-4 text-[14px] font-semibold text-white hover:bg-[#143b28]"
           >
             로그인하기
           </Link>

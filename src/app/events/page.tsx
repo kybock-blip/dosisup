@@ -33,94 +33,94 @@ export default async function EventsPage() {
 
   return (
     <PublicShell active="/events">
-      <main className="mx-auto max-w-6xl space-y-10 px-5 pt-8 sm:px-8 sm:pt-10">
-        <section className="rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-sol-surface px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-sol-forest ring-1 ring-sol-border">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
-            EDUCATION &amp; EVENTS
+      <main>
+        <section className="border-b border-[#d8ddd9] bg-[#ffffff] py-12 sm:py-16">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            <h1 className="text-[32px] leading-[1.3] font-bold tracking-tight text-[#222222] sm:text-[40px]">
+              교육·행사 일정
+            </h1>
+            <p className="mt-4 max-w-[720px] text-[16px] leading-[1.7] text-[#555e59]">
+              역량강화 세미나, 현장 워크숍, 시민 산림교육 및 협회 공식 행사 일정을 확인하고 온라인으로 신청할 수 있습니다.
+            </p>
           </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-sol-deep sm:text-4xl">
-            교육·행사 온라인 접수
-          </h1>
-          <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
-            역량강화 세미나, 현장 워크숍, 시민 산림교육 및 협회 공식 행사 일정을 확인하고 온라인으로 신청할 수 있습니다.
-          </p>
         </section>
 
-        {events.length === 0 ? (
-          <div className="rounded-3xl border border-sol-border bg-sol-surface p-10 text-center text-sm text-sol-muted">
-            현재 등록된 교육·행사가 없습니다. (관리자가 교육·행사를 등록하면 표시됩니다.)
-          </div>
-        ) : (
-          <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {events.map((ev) => {
-              const activeCount = countMap.get(ev.id) ?? 0;
-              const statusInfo = computeEventStatus(ev, activeCount);
-              return (
-                <Link
-                  key={ev.id}
-                  href={`/events/${ev.id}`}
-                  className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-sol-border bg-sol-surface transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5 hover:border-sol-forest/60 hover:shadow-[0_12px_30px_-18px_rgba(45,106,79,0.35)]"
-                >
-                  <div>
-                    {ev.poster_url ? (
-                      <div className="aspect-[16/9] w-full overflow-hidden bg-sol-recess">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={ev.poster_url}
-                          alt={ev.title}
-                          className="h-full w-full object-cover transition-transform duration-[350ms] group-hover:scale-[1.03]"
-                        />
-                      </div>
-                    ) : null}
+        <section className="bg-[#ffffff] py-12 sm:py-16">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            {events.length === 0 ? (
+              <div className="border-y border-[#d8ddd9] bg-[#f6f7f6] px-6 py-10 text-[16px] text-[#555e59]">
+                현재 등록된 교육·행사 일정이 없습니다. 새로운 일정이 확정되는 대로 공지하겠습니다.
+              </div>
+            ) : (
+              <ul className="divide-y divide-[#d8ddd9] border-t-2 border-[#222222] border-b border-[#d8ddd9]">
+                {events.map((ev) => {
+                  const activeCount = countMap.get(ev.id) ?? 0;
+                  const statusInfo = computeEventStatus(ev, activeCount);
+                  return (
+                    <li
+                      key={ev.id}
+                      className="flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between md:gap-6"
+                    >
+                      <div className="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-row md:items-center md:gap-6">
+                        <div className="shrink-0 space-y-0.5 md:w-52">
+                          <div className="font-mono text-[15px] text-[#555e59] tabular-nums">
+                            {ev.apply_start} ~ {ev.apply_end}
+                          </div>
+                          {ev.event_date && (
+                            <div className="text-[14px] text-[#555e59]">{ev.event_date}</div>
+                          )}
+                        </div>
 
-                    <div className="p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-full bg-sol-recess px-3 py-0.5 text-[11px] font-semibold text-sol-forest">
-                          {ev.category}
-                        </span>
-                        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusInfo.badge}`}>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[14px] font-semibold text-[#1b4d35]">{ev.category}</div>
+                          <Link
+                            href={`/events/${ev.id}`}
+                            className="mt-0.5 block text-[18px] font-bold text-[#222222] hover:text-[#1b4d35] hover:underline underline-offset-4"
+                          >
+                            {ev.title}
+                          </Link>
+                          {ev.summary && (
+                            <p className="mt-1 line-clamp-1 text-[15px] text-[#555e59]">{ev.summary}</p>
+                          )}
+                        </div>
+
+                        <div className="text-[15px] text-[#555e59] md:w-44">
+                          <div className="truncate">{ev.location || '장소 추후 공지'}</div>
+                          <div className="font-mono text-[14px] tabular-nums">
+                            신청 {activeCount}
+                            {ev.capacity > 0 ? ` / ${ev.capacity}명` : '명'}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 items-center justify-between gap-3 md:justify-end">
+                        <span
+                          className={`inline-block rounded-[4px] border px-2.5 py-1 text-[14px] font-semibold ${
+                            statusInfo.canApply
+                              ? 'border-[#1b4d35]/30 bg-[#edf4f0] text-[#1b4d35]'
+                              : 'border-[#d8ddd9] bg-[#f6f7f6] text-[#555e59]'
+                          }`}
+                        >
                           {statusInfo.label}
                         </span>
+                        <Link
+                          href={`/events/${ev.id}`}
+                          className={`inline-flex min-h-[44px] items-center justify-center rounded-[6px] px-5 text-[15px] font-semibold transition-colors ${
+                            statusInfo.canApply
+                              ? 'bg-[#1b4d35] text-white hover:bg-[#143b28]'
+                              : 'border border-[#222222] bg-white text-[#222222] hover:bg-[#f6f7f6]'
+                          }`}
+                        >
+                          {statusInfo.canApply ? '신청하기' : '상세 보기'}
+                        </Link>
                       </div>
-
-                      <h2 className="mt-3 text-lg font-bold text-sol-deep group-hover:text-sol-forest">
-                        {ev.title}
-                      </h2>
-                      {ev.summary && (
-                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-sol-muted">
-                          {ev.summary}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5 border-t border-sol-border/70 bg-sol-bg/50 px-6 py-4 text-xs text-sol-muted">
-                    <div className="flex justify-between gap-2">
-                      <span>신청기간</span>
-                      <span className="font-mono text-sol-deep tabular-nums">
-                        {ev.apply_start} ~ {ev.apply_end}
-                      </span>
-                    </div>
-                    {ev.event_date && (
-                      <div className="flex justify-between gap-2">
-                        <span>일시</span>
-                        <span className="text-sol-deep">{ev.event_date}</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between gap-2">
-                      <span>신청현황</span>
-                      <span className="font-mono font-semibold text-sol-forest tabular-nums">
-                        {activeCount}
-                        {ev.capacity > 0 ? ` / ${ev.capacity}명` : '명'}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </section>
-        )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </section>
       </main>
     </PublicShell>
   );

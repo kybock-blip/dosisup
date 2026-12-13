@@ -26,7 +26,7 @@ interface Props {
 }
 
 const INPUT_CLS =
-  'mt-1.5 w-full rounded-xl border border-sol-border bg-sol-bg px-3.5 py-2 text-sm text-sol-deep focus:border-sol-forest focus:bg-sol-surface focus:outline-none';
+  'mt-1.5 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[16px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
 
 export default function MyPageClient({ profile, email, registrations }: Props) {
   const router = useRouter();
@@ -80,33 +80,33 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
 
   return (
     <div className="space-y-8">
-      {/* 회원 요약 배너 */}
-      <section className="flex flex-wrap items-start justify-between gap-4 rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-9">
+      {/* 회원 요약 머리글 */}
+      <section className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#222222] pb-6">
         <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${MEMBER_GRADE_BADGE[profile.member_grade]}`}>
+          <div className="flex flex-wrap items-center gap-2 text-[14px]">
+            <span className={`rounded-[4px] px-2.5 py-0.5 font-semibold ${MEMBER_GRADE_BADGE[profile.member_grade]}`}>
               {MEMBER_GRADE_LABEL[profile.member_grade]}
             </span>
-            <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${FEE_STATUS_BADGE[profile.fee_status]}`}>
+            <span className={`rounded-[4px] px-2.5 py-0.5 font-semibold ${FEE_STATUS_BADGE[profile.fee_status]}`}>
               연회비: {FEE_STATUS_LABEL[profile.fee_status]}
             </span>
             {profile.division && (
-              <span className="rounded-full bg-sol-surface px-3 py-0.5 text-xs font-semibold text-sol-forest ring-1 ring-sol-border">
+              <span className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] px-2.5 py-0.5 font-semibold text-[#1b4d35]">
                 {profile.division}
               </span>
             )}
           </div>
-          <h1 className="text-2xl font-bold text-sol-deep sm:text-3xl">
+          <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222] sm:text-[34px]">
             {profile.name}님 마이페이지
           </h1>
-          <p className="font-mono text-xs text-sol-muted">{email}</p>
+          <p className="font-mono text-[14px] text-[#555e59]">{email}</p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           {profile.is_staff && (
             <Link
               href="/intranet"
-              className="rounded-full bg-sol-forest px-4 py-1.5 text-xs font-semibold text-sol-surface hover:bg-sol-deep"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-5 text-[15px] font-semibold text-white hover:bg-[#143b28]"
             >
               임직원 전자결재 ↗
             </Link>
@@ -114,7 +114,7 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
           <button
             type="button"
             onClick={handleSignOut}
-            className="rounded-full border border-sol-border bg-sol-surface px-4 py-1.5 text-xs font-semibold text-sol-deep hover:border-sol-forest"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[15px] font-semibold text-[#222222] hover:bg-[#f6f7f6]"
           >
             로그아웃
           </button>
@@ -124,7 +124,7 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
       {profile.member_grade === 'pending' && (
         <div
           role="status"
-          className="rounded-2xl border border-sol-amber/30 bg-sol-sun-soft px-5 py-4 text-xs leading-relaxed text-sol-amber"
+          className="rounded-[4px] border border-[#7a4f0b]/30 bg-[#fbf6ec] px-5 py-4 text-[15px] leading-[1.7] text-[#7a4f0b]"
         >
           <strong>관리자 승인 대기 중입니다.</strong> 협회 사무국에서 확인 후 정회원·준회원 등 회원 등급과 소속 분과를 확정합니다.
         </div>
@@ -133,10 +133,10 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
       {feedback && (
         <p
           role={feedback.ok ? 'status' : 'alert'}
-          className={`rounded-2xl border px-4 py-2.5 text-sm ${
+          className={`rounded-[4px] border px-4 py-3 text-[15px] ${
             feedback.ok
-              ? 'border-sol-forest/30 bg-sol-mint/35 text-sol-deep'
-              : 'border-sol-crimson/30 bg-sol-crimson-soft text-sol-crimson'
+              ? 'border-[#1b4d35]/30 bg-[#edf4f0] text-[#222222]'
+              : 'border-[#9e2a2b]/30 bg-[#fbeaea] text-[#9e2a2b]'
           }`}
         >
           {feedback.message}
@@ -147,12 +147,16 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
         {/* 본인 정보 수정 */}
         <form
           onSubmit={handleSaveProfile}
-          className="space-y-4 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8 lg:col-span-7"
+          className="space-y-5 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 sm:p-8 lg:col-span-7"
         >
-          <h2 className="text-lg font-bold text-sol-deep">회원 정보 및 소속 분과</h2>
+          <h2 className="border-b border-[#d8ddd9] pb-3 text-[20px] font-bold text-[#222222]">
+            회원 정보 및 소속 분과
+          </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="mp-name" className="block text-xs font-semibold text-sol-muted">성명</label>
+              <label htmlFor="mp-name" className="block text-[14px] font-semibold text-[#222222]">
+                성명
+              </label>
               <input
                 id="mp-name"
                 type="text"
@@ -163,7 +167,9 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
               />
             </div>
             <div>
-              <label htmlFor="mp-phone" className="block text-xs font-semibold text-sol-muted">연락처</label>
+              <label htmlFor="mp-phone" className="block text-[14px] font-semibold text-[#222222]">
+                연락처
+              </label>
               <input
                 id="mp-phone"
                 type="tel"
@@ -173,7 +179,9 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
               />
             </div>
             <div>
-              <label htmlFor="mp-div" className="block text-xs font-semibold text-sol-muted">소속 분과 (5대 분과)</label>
+              <label htmlFor="mp-div" className="block text-[14px] font-semibold text-[#222222]">
+                소속 분과 (5대 분과)
+              </label>
               <select
                 id="mp-div"
                 value={division}
@@ -181,12 +189,16 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
                 className={INPUT_CLS}
               >
                 {MEMBER_DIVISIONS.map((d) => (
-                  <option key={d} value={d}>{d}</option>
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
                 ))}
               </select>
             </div>
             <div>
-              <label htmlFor="mp-spec" className="block text-xs font-semibold text-sol-muted">자격·활동 분야</label>
+              <label htmlFor="mp-spec" className="block text-[14px] font-semibold text-[#222222]">
+                자격·활동 분야
+              </label>
               <select
                 id="mp-spec"
                 value={specialty}
@@ -194,7 +206,9 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
                 className={INPUT_CLS}
               >
                 {SPECIALTY_OPTIONS.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
                 ))}
               </select>
             </div>
@@ -204,84 +218,83 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
             <button
               type="submit"
               disabled={isPending}
-              className="rounded-full bg-sol-forest px-6 py-2 text-xs font-semibold text-sol-surface hover:bg-sol-deep disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-6 text-[15px] font-semibold text-white hover:bg-[#143b28] disabled:opacity-50"
             >
               {isPending ? '저장 중...' : '정보 저장'}
             </button>
           </div>
         </form>
 
-        {/* 연회비·후원 계좌이체 안내 */}
-        <aside className="space-y-4 rounded-3xl border border-sol-mint bg-sol-surface p-6 sm:p-8 lg:col-span-5">
-          <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-            MEMBERSHIP FEE &amp; DONATION
-          </p>
-          <h2 className="text-lg font-bold text-sol-deep">연회비 · 후원 납부 안내</h2>
-          <div className="space-y-2 rounded-2xl border border-sol-border bg-sol-bg p-4 text-xs leading-relaxed text-sol-deep">
+        {/* 연회비·후원 안내 */}
+        <aside className="space-y-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6 sm:p-8 lg:col-span-5">
+          <h2 className="border-b border-[#d8ddd9] pb-3 text-[20px] font-bold text-[#222222]">
+            연회비 · 후원 납부 안내
+          </h2>
+          <div className="space-y-3 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-4 text-[15px] leading-[1.7] text-[#222222]">
             <p>
               <strong>납부 상태:</strong>{' '}
-              <span className={`inline-block rounded-full px-2.5 py-0.5 font-semibold ${FEE_STATUS_BADGE[profile.fee_status]}`}>
+              <span className={`inline-block rounded-[4px] px-2.5 py-0.5 text-[14px] font-semibold ${FEE_STATUS_BADGE[profile.fee_status]}`}>
                 {FEE_STATUS_LABEL[profile.fee_status]}
               </span>
             </p>
             <p>
               <strong>정회원 기준 연회비:</strong> 연 50,000원 (이사회 의결 기준)
             </p>
-            <p className="text-sol-muted">
+            <p className="text-[14px] text-[#555e59]">
               법인 설립 허가 완료 후 공지사항을 통해 협회 공식 법인 계좌가 안내됩니다. 계좌이체 시 입금자명에 성명을 기재하시면 사무국 확인 후 납부 상태가 반영됩니다.
             </p>
           </div>
           <Link
             href="/boards/divisions"
-            className="inline-block text-xs font-semibold text-sol-forest hover:underline underline-offset-4"
+            className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#1b4d35] hover:underline underline-offset-4"
           >
             분과 소식 게시판 바로가기 →
           </Link>
         </aside>
       </div>
 
-      {/* 교육·행사 신청 및 이수 내역 */}
-      <section className="space-y-4 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-bold text-sol-deep">
+      {/* 교육·행사 신청 내역 */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
+          <h2 className="text-[22px] font-bold text-[#222222]">
             나의 교육·행사 신청 내역 ({registrations.length}건)
           </h2>
           <Link
             href="/events"
-            className="text-xs font-semibold text-sol-forest hover:underline underline-offset-4"
+            className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#1b4d35] hover:underline underline-offset-4"
           >
             교육·행사 일정 보기 →
           </Link>
         </div>
 
         {registrations.length === 0 ? (
-          <p className="rounded-2xl border border-sol-border bg-sol-bg p-6 text-sm text-sol-muted">
+          <p className="border-y border-[#d8ddd9] bg-[#f6f7f6] px-6 py-8 text-[16px] text-[#555e59]">
             아직 신청한 교육·행사가 없습니다.
           </p>
         ) : (
-          <div className="divide-y divide-sol-border rounded-2xl border border-sol-border">
+          <div className="divide-y divide-[#d8ddd9] border-t-2 border-[#222222] border-b border-[#d8ddd9] bg-white">
             {registrations.map((r) => (
               <div
                 key={r.id}
-                className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm"
+                className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${REG_STATUS_BADGE[r.status]}`}>
+                    <span className={`rounded-[4px] px-2.5 py-0.5 text-[14px] font-semibold ${REG_STATUS_BADGE[r.status]}`}>
                       {REG_STATUS_LABEL[r.status]}
                     </span>
                     {r.event ? (
                       <Link
                         href={`/events/${r.event.id}`}
-                        className="font-bold text-sol-deep hover:text-sol-forest hover:underline underline-offset-4"
+                        className="text-[17px] font-bold text-[#222222] hover:text-[#1b4d35] hover:underline underline-offset-4"
                       >
                         {r.event.title}
                       </Link>
                     ) : (
-                      <span className="font-bold text-sol-deep">교육·행사</span>
+                      <span className="text-[17px] font-bold text-[#222222]">교육·행사</span>
                     )}
                   </div>
-                  <p className="text-xs text-sol-muted">
+                  <p className="text-[14px] text-[#555e59]">
                     {r.event?.event_date || '일시 추후 공지'} · {r.event?.location || '장소 추후 공지'} · 신청일{' '}
                     <span className="font-mono tabular-nums">{formatDate(r.created_at)}</span>
                   </p>
@@ -292,7 +305,7 @@ export default function MyPageClient({ profile, email, registrations }: Props) {
                     type="button"
                     disabled={isPending}
                     onClick={() => handleCancelReg(r.id)}
-                    className="rounded-full border border-sol-crimson/40 px-3.5 py-1 text-xs font-semibold text-sol-crimson hover:bg-sol-crimson-soft disabled:opacity-50"
+                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[6px] border border-[#9e2a2b] bg-white px-4 text-[14px] font-semibold text-[#9e2a2b] hover:bg-[#fbeaea] disabled:opacity-50"
                   >
                     신청 취소
                   </button>

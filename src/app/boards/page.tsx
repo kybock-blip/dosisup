@@ -13,7 +13,7 @@ import { getActiveBoards, getViewerContext } from '@/lib/boards-server';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: '게시판',
+  title: '자료실 · 게시판',
   description: '공지사항, 정관·연구·서식 자료실, 활동사진 갤러리 및 5대 전문 분과 소식',
 };
 
@@ -37,59 +37,68 @@ export default async function BoardsIndexPage() {
 
   return (
     <PublicShell active="/boards">
-      <main className="mx-auto max-w-6xl space-y-10 px-5 pt-8 sm:px-8 sm:pt-10">
-        <section className="rounded-[2rem] border border-sol-mint/70 bg-gradient-to-r from-sol-recess via-sol-surface to-sol-sun-soft/65 p-7 sm:p-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-sol-surface px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-sol-forest ring-1 ring-sol-border">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-sol-sun" />
-            COMMUNITY BOARDS
+      <main>
+        <section className="border-b border-[#d8ddd9] bg-[#ffffff] py-12 sm:py-16">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            <h1 className="text-[32px] leading-[1.3] font-bold tracking-tight text-[#222222] sm:text-[40px]">
+              자료실 · 게시판
+            </h1>
+            <p className="mt-4 max-w-[720px] text-[16px] leading-[1.7] text-[#555e59]">
+              공지사항, 정관·연구·서식 자료실, 현장 활동사진 갤러리, 5대 전문 분과 소식을 확인하고 참여할 수 있습니다.
+            </p>
           </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-sol-deep sm:text-4xl">
-            협회 게시판
-          </h1>
-          <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-sol-muted">
-            공지사항, 연구·서식 자료실, 현장 활동사진 갤러리, 5대 전문 분과 소식을 확인하고 참여할 수 있습니다.
-          </p>
         </section>
 
-        {visibleBoards.length === 0 ? (
-          <div className="rounded-3xl border border-sol-border bg-sol-surface p-8 text-center text-sm text-sol-muted">
-            열람 가능한 게시판이 없습니다. (관리자가 게시판을 개설하거나 DB 마이그레이션을 실행하면 표시됩니다.)
-          </div>
-        ) : (
-          <section className="grid gap-5 sm:grid-cols-2">
-            {visibleBoards.map((b) => (
-              <Link
-                key={b.id}
-                href={`/boards/${b.slug}`}
-                className="group flex flex-col justify-between rounded-3xl border border-sol-border bg-sol-surface p-6 transition-all duration-[350ms] ease-[var(--ease-sol)] hover:-translate-y-0.5 hover:border-sol-forest/60 hover:shadow-[0_12px_30px_-18px_rgba(45,106,79,0.35)]"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-sol-recess px-3 py-0.5 text-[11px] font-semibold text-sol-forest">
-                      {BOARD_TYPE_LABEL[b.board_type]}
-                    </span>
-                    <span className="font-mono text-xs text-sol-muted tabular-nums">
-                      게시글 {countMap[b.id] ?? 0}건
-                    </span>
-                  </div>
-                  <h2 className="mt-3 text-xl font-bold text-sol-deep group-hover:text-sol-forest">
-                    {b.name}
-                  </h2>
-                  {b.description && (
-                    <p className="mt-2 text-sm leading-relaxed text-sol-muted">{b.description}</p>
-                  )}
-                </div>
+        <section className="bg-[#ffffff] py-12 sm:py-16">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+            {visibleBoards.length === 0 ? (
+              <div className="border-y border-[#d8ddd9] bg-[#f6f7f6] px-6 py-10 text-[16px] text-[#555e59]">
+                열람 가능한 게시판이 없습니다.
+              </div>
+            ) : (
+              <ul className="divide-y divide-[#d8ddd9] border-t-2 border-[#222222] border-b border-[#d8ddd9]">
+                {visibleBoards.map((b) => (
+                  <li
+                    key={b.id}
+                    className="flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between md:gap-6"
+                  >
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                        <span className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] px-2 py-0.5 font-semibold text-[#1b4d35]">
+                          {BOARD_TYPE_LABEL[b.board_type]}
+                        </span>
+                        <span className="font-mono text-[#555e59] tabular-nums">
+                          게시글 {countMap[b.id] ?? 0}건
+                        </span>
+                      </div>
+                      <h2 className="text-[19px] font-bold text-[#222222]">
+                        <Link
+                          href={`/boards/${b.slug}`}
+                          className="hover:text-[#1b4d35] hover:underline underline-offset-4"
+                        >
+                          {b.name}
+                        </Link>
+                      </h2>
+                      {b.description && (
+                        <p className="text-[16px] leading-[1.7] text-[#555e59]">{b.description}</p>
+                      )}
+                      <p className="text-[14px] text-[#555e59]">
+                        열람: {READ_SCOPE_LABEL[b.read_scope]} · 작성: {WRITE_SCOPE_LABEL[b.write_scope]}
+                      </p>
+                    </div>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-sol-border/70 pt-4 text-xs text-sol-muted">
-                  <span>
-                    열람: {READ_SCOPE_LABEL[b.read_scope]} · 작성: {WRITE_SCOPE_LABEL[b.write_scope]}
-                  </span>
-                  <span className="font-semibold text-sol-forest">들어가기 →</span>
-                </div>
-              </Link>
-            ))}
-          </section>
-        )}
+                    <Link
+                      href={`/boards/${b.slug}`}
+                      className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[15px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
+                    >
+                      들어가기
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
       </main>
     </PublicShell>
   );

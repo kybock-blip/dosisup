@@ -21,17 +21,12 @@ export default async function BoardWritePage({
 
   return (
     <PublicShell active="/boards">
-      <main className="mx-auto max-w-4xl space-y-6 px-5 pt-8 sm:px-8 sm:pt-10">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-wider text-sol-forest uppercase">
-              NEW POST
-            </p>
-            <h1 className="mt-1 text-2xl font-bold text-sol-deep">{board.name} 글쓰기</h1>
-          </div>
+      <main className="mx-auto max-w-[960px] space-y-6 px-4 py-8 sm:px-8 sm:py-12">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d8ddd9] pb-4">
+          <h1 className="text-[28px] font-bold text-[#222222]">{board.name} 글쓰기</h1>
           <Link
             href={`/boards/${board.slug}`}
-            className="text-xs font-semibold text-sol-forest hover:underline underline-offset-4"
+            className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#1b4d35] hover:underline underline-offset-4"
           >
             ← 목록으로
           </Link>

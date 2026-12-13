@@ -26,7 +26,7 @@ export default async function EventDetailPage({
   const ev = evRow as EventRow;
   const activeCount =
     ((counts as { event_id: string; active_count: number }[] | null) ?? []).find(
-      (c) => c.event_id === ev.id
+      (c) => c.event_id === ev.id,
     )?.active_count ?? 0;
 
   const statusInfo = computeEventStatus(ev, Number(activeCount));
@@ -59,55 +59,61 @@ export default async function EventDetailPage({
 
   return (
     <PublicShell active="/events">
-      <main className="mx-auto max-w-4xl space-y-6 px-5 pt-8 sm:px-8 sm:pt-10">
+      <main className="mx-auto max-w-[1000px] space-y-8 px-4 py-8 sm:px-8 sm:py-12">
         <Link
           href="/events"
-          className="inline-block text-xs font-semibold text-sol-forest hover:underline underline-offset-4"
+          className="inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#1b4d35] hover:underline underline-offset-4"
         >
           ← 교육·행사 목록으로
         </Link>
 
-        <article className="space-y-6 rounded-3xl border border-sol-border bg-sol-surface p-6 sm:p-9">
-          <header className="space-y-3 border-b border-sol-border pb-5">
+        <article className="space-y-8 border-t-2 border-[#222222] bg-white pt-6">
+          <header className="space-y-3 border-b border-[#d8ddd9] pb-6">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-sol-recess px-3 py-0.5 text-xs font-semibold text-sol-forest">
+              <span className="rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] px-2.5 py-1 text-[14px] font-semibold text-[#222222]">
                 {ev.category}
               </span>
-              <span className={`rounded-full px-3 py-0.5 text-xs font-semibold ${statusInfo.badge}`}>
+              <span
+                className={`rounded-[4px] border px-2.5 py-1 text-[14px] font-semibold ${
+                  statusInfo.canApply
+                    ? 'border-[#1b4d35]/30 bg-[#edf4f0] text-[#1b4d35]'
+                    : 'border-[#d8ddd9] bg-[#f6f7f6] text-[#555e59]'
+                }`}
+              >
                 {statusInfo.label}
               </span>
             </div>
-            <h1 className="text-2xl leading-snug font-bold text-sol-deep sm:text-3xl">
+            <h1 className="text-[28px] leading-[1.35] font-bold text-[#222222] sm:text-[34px]">
               {ev.title}
             </h1>
-            {ev.summary && <p className="text-sm text-sol-muted">{ev.summary}</p>}
+            {ev.summary && <p className="text-[16px] text-[#555e59]">{ev.summary}</p>}
           </header>
 
           {ev.poster_url && (
-            <div className="overflow-hidden rounded-2xl border border-sol-border bg-sol-bg">
+            <div className="overflow-hidden rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={ev.poster_url} alt={ev.title} className="max-h-[460px] w-full object-contain" />
             </div>
           )}
 
-          <dl className="grid gap-3 rounded-2xl border border-sol-border bg-sol-bg p-5 text-sm sm:grid-cols-2">
+          <dl className="grid gap-4 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6 text-[16px] sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-semibold text-sol-muted">신청 기간</dt>
-              <dd className="mt-0.5 font-mono text-sol-deep tabular-nums">
+              <dt className="text-[14px] font-semibold text-[#555e59]">신청 기간</dt>
+              <dd className="mt-1 font-mono text-[#222222] tabular-nums">
                 {ev.apply_start} ~ {ev.apply_end}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold text-sol-muted">행사 일시</dt>
-              <dd className="mt-0.5 text-sol-deep">{ev.event_date || '추후 공지'}</dd>
+              <dt className="text-[14px] font-semibold text-[#555e59]">행사 일시</dt>
+              <dd className="mt-1 text-[#222222]">{ev.event_date || '추후 공지'}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold text-sol-muted">장소</dt>
-              <dd className="mt-0.5 text-sol-deep">{ev.location || '추후 공지'}</dd>
+              <dt className="text-[14px] font-semibold text-[#555e59]">장소</dt>
+              <dd className="mt-1 text-[#222222]">{ev.location || '추후 공지'}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold text-sol-muted">접수 인원 / 정원</dt>
-              <dd className="mt-0.5 font-mono font-semibold text-sol-forest tabular-nums">
+              <dt className="text-[14px] font-semibold text-[#555e59]">접수 인원 / 정원</dt>
+              <dd className="mt-1 font-mono font-semibold text-[#1b4d35] tabular-nums">
                 {activeCount}
                 {ev.capacity > 0 ? ` / ${ev.capacity}명` : '명 (제한 없음)'}
               </dd>
@@ -115,7 +121,7 @@ export default async function EventDetailPage({
           </dl>
 
           {ev.content && (
-            <div className="whitespace-pre-wrap text-[15px] leading-[1.8] text-sol-deep">
+            <div className="whitespace-pre-wrap text-[16px] leading-[1.8] text-[#222222]">
               {ev.content}
             </div>
           )}
