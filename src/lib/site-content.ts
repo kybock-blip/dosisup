@@ -1,8 +1,12 @@
 import { createClient, hasSupabaseEnv } from '@/lib/supabase-server';
 
 export interface CommonContent {
+  statusLabel: string;
   orgName: string;
   orgNameEn: string;
+  representative: string;
+  phone: string;
+  email: string;
   officeAddress: string;
   legalBasis: string;
   relatedLaw: string;
@@ -17,8 +21,9 @@ export interface HighlightItem {
 }
 
 export interface CoreProgramItem {
-  code: string;
-  tag: string;
+  code?: string;
+  tag?: string;
+  basis?: string;
   title: string;
   desc: string;
 }
@@ -27,11 +32,8 @@ export interface HomeContent {
   badge: string;
   heroTitleLine1: string;
   heroTitleLine2: string;
-  heroTitleHighlight: string;
-  heroTitleSuffix: string;
   heroDesc: string;
   heroImageUrl: string;
-  impactBadge: string;
   highlights: HighlightItem[];
   programsHeading: string;
   programsSubheading: string;
@@ -60,6 +62,7 @@ export interface AboutContent {
 
 export interface AnnualProgramItem {
   name: string;
+  basis?: string;
   detail: string;
   method: string;
 }
@@ -115,8 +118,12 @@ export type SiteSectionKey = keyof SiteContent;
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   common: {
+    statusLabel: '비영리 사단법인 설립 추진 중',
     orgName: '사단법인 한국도시숲진흥협회',
     orgNameEn: 'Korea Urban Forest Promotion Association',
+    representative: '설립 추진 중 (창립총회 후 확정)',
+    phone: '설립 허가 후 공지 예정',
+    email: '설립 허가 후 공지 예정',
     officeAddress: '경기도 수원시 (법인 설립 허가 후 상세 도로명주소 공지)',
     legalBasis: '「민법」 제32조에 따른 비영리 사단법인 (산림청 소관)',
     relatedLaw: '「도시숲 등의 조성 및 관리에 관한 법률」',
@@ -128,54 +135,44 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     badge: '비영리 사단법인 설립 추진 중 · 산림청 소관',
     heroTitleLine1: '도시숲과 가로수를 지키는',
     heroTitleLine2: '산림 전문가들의 협회',
-    heroTitleHighlight: '',
-    heroTitleSuffix: '',
     heroDesc:
       '사단법인 한국도시숲진흥협회는 나무의사, 수목치료기술자, 숲해설가, 산림치유지도사, 유아숲지도사 등 산림 분야 전문가들이 협력하여 도시숲·생활숲·가로수의 보전과 산림복지 증진을 실현하기 위해 설립을 추진 중인 비영리 사단법인입니다.',
     heroImageUrl: '',
-    impactBadge: '설립 추진 중',
     highlights: [
-      { label: '설립 근거', value: '민법 제32조', desc: '산림청 소관 비영리 사단법인' },
-      { label: '전문 인력', value: '5대 분야', desc: '나무의사·수목치료·숲해설·산림치유·유아숲' },
-      { label: '설립 현황', value: '설립 추진 중', desc: '창립총회 및 주무관청 허가 준비' },
-      { label: '운영 원칙', value: '공익 환원', desc: '총회·이사회·회계감사 체계' },
+      { label: '설립 근거', value: '「민법」 제32조 · 산림청 소관 비영리 사단법인', desc: '' },
+      { label: '참여 전문가', value: '나무의사 · 수목치료기술자 · 숲해설가 · 산림치유지도사 · 유아숲지도사', desc: '' },
+      { label: '설립 현황', value: '설립 추진 중 (창립총회 및 주무관청 허가 준비)', desc: '' },
     ],
     programsHeading: '주요 목적사업',
     programsSubheading: '정관 제4조 목적사업 중 2027년 6대 중점 공익사업을 추진합니다.',
     corePrograms: [
       {
-        code: '01',
-        tag: 'NETWORK',
+        basis: '정관 제4조',
         title: '산림전문가 네트워크',
         desc: '나무의사·수목치료기술자·숲해설가 등 분야별 분과 구성 및 정기 교류',
       },
       {
-        code: '02',
-        tag: 'RESEARCH',
+        basis: '정관 제4조',
         title: '생활권 수목·도시숲 조사연구',
         desc: '도시숲·가로수·생활권 수목 관리 현황 조사 및 정책 개선과제 도출',
       },
       {
-        code: '03',
-        tag: 'TRAINING',
+        basis: '정관 제4조',
         title: '전문인력 역량강화 교육',
         desc: '수목관리·산림교육 기술 세미나, 역량강화 교육 및 현장 사례 워크숍 (관계 법령 허용 범위)',
       },
       {
-        code: '04',
-        tag: 'EDUCATION',
+        basis: '정관 제4조',
         title: '숲해설·시민 산림교육',
         desc: '시민·학생 대상 생태교육·체험 프로그램 및 교재·콘텐츠 개발',
       },
       {
-        code: '05',
-        tag: 'CLIMATE',
+        basis: '정관 제4조',
         title: '기후변화·탄소중립 사업',
         desc: '도시숲 탄소흡수원 확대 및 기후적응 교육자료 발간·정책 제안',
       },
       {
-        code: '06',
-        tag: 'COOPERATION',
+        basis: '정관 제4조',
         title: '공공협력 및 위탁사업',
         desc: '산림청·지자체·학교·기업 연계 자문, 컨설팅 및 공익 공모사업',
       },
@@ -237,31 +234,37 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     annualPrograms: [
       {
         name: '산림전문가 네트워크 구축',
+        basis: '정관 제4조',
         detail: '회원 50명 기반 산림 전문인력 교류 및 분야별 분과 구성',
         method: '정기회의, 수목관리·도시숲·산림교육 분과 운영',
       },
       {
         name: '생활권 수목·도시숲 조사연구',
+        basis: '정관 제4조',
         detail: '도시숲·가로수·생활권 수목 관리 현황 및 개선과제 조사·연구',
         method: '지자체·학교·공공기관 협력, 관련 자격·법령 준수',
       },
       {
         name: '산림 전문인력 역량강화',
+        basis: '정관 제4조',
         detail: '나무의사·수목치료기술자·숲해설가 등 대상 수목관리·산림교육 세미나 및 워크숍',
         method: '전문가 강의, 현장 사례 공유 (관계 법령 및 자격 요건 준수 범위)',
       },
       {
         name: '숲해설·시민 산림교육',
+        basis: '정관 제4조',
         detail: '시민·학생 대상 숲해설·생태교육 콘텐츠 개발 및 체험 프로그램 운영',
         method: '학교·지역기관 연계 교육 및 교재 보급',
       },
       {
         name: '기후변화·탄소중립 산림사업',
+        basis: '정관 제4조',
         detail: '산림의 탄소흡수·기후적응 관련 교육자료 개발 및 정책 제안',
         method: '전문가 자문, 자료 발간 및 학술활동',
       },
       {
         name: '공공협력 및 위탁·공모사업',
+        basis: '정관 제4조',
         detail: '국가·지자체·공공기관·학교·기업 대상 도시숲 조사·자문·컨설팅 발굴',
         method: '공모·위탁사업 참여 및 민관 협력 추진',
       },

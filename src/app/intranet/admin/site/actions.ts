@@ -10,6 +10,7 @@ export type UploadImageResult = { ok: boolean; url?: string; message: string };
 const PUBLIC_PATHS = ['/', '/about', '/programs', '/membership', '/ci', '/intranet/admin/site'];
 
 function revalidateAllPublic() {
+  revalidatePath('/', 'layout');
   for (const p of PUBLIC_PATHS) revalidatePath(p);
 }
 

@@ -27,7 +27,7 @@ export default async function AdminSitePage() {
         <div>
           <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222]">홈페이지 내용·이미지 관리</h1>
           <p className="mt-1.5 text-[15px] text-[#555e59]">
-            공개 홈페이지(메인·협회소개·주요사업·회원안내·공통 푸터)의 문구와 이미지를 수정하고 즉시 반영합니다.
+            공개 홈페이지(첫 화면·협회소개·목적사업·회원·문의·공통 푸터)의 문구와 이미지를 수정하고 즉시 반영합니다.
           </p>
         </div>
         <Link

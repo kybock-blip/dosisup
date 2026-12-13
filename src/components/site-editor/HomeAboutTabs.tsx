@@ -26,7 +26,7 @@ export function HomeTab({
     <div className="space-y-6">
       <ImageUploadField
         id="home-hero-img"
-        label="히어로 배너 배경 이미지 (선택)"
+        label="첫 화면 우측 대표 이미지 (선택)"
         slot="home-hero"
         url={data.heroImageUrl}
         disabled={!cmsTableReady}
@@ -34,85 +34,83 @@ export function HomeTab({
         onFeedback={onFeedback}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <TextField
-          id="home-badge"
-          label="상단 배지 문구"
-          value={data.badge}
-          onChange={(badge) => updateSection('home', { badge })}
-        />
-        <TextField
-          id="home-impact-badge"
-          label="지표 카드 우측 배지"
-          value={data.impactBadge}
-          onChange={(impactBadge) => updateSection('home', { impactBadge })}
-        />
-      </div>
+      <TextField
+        id="home-badge"
+        label="상단 상태 안내 문구"
+        value={data.badge}
+        onChange={(badge) => updateSection('home', { badge })}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField
           id="home-title-1"
-          label="메인 제목 1줄"
+          label="첫 화면 제목 1줄"
           value={data.heroTitleLine1}
           onChange={(heroTitleLine1) => updateSection('home', { heroTitleLine1 })}
         />
         <TextField
           id="home-title-2"
-          label="메인 제목 2줄 (앞부분)"
+          label="첫 화면 제목 2줄"
           value={data.heroTitleLine2}
           onChange={(heroTitleLine2) => updateSection('home', { heroTitleLine2 })}
-        />
-        <TextField
-          id="home-title-hi"
-          label="메인 제목 강조 문구 (노란색)"
-          value={data.heroTitleHighlight}
-          onChange={(heroTitleHighlight) => updateSection('home', { heroTitleHighlight })}
-        />
-        <TextField
-          id="home-title-suf"
-          label="메인 제목 마무리"
-          value={data.heroTitleSuffix}
-          onChange={(heroTitleSuffix) => updateSection('home', { heroTitleSuffix })}
         />
       </div>
 
       <TextAreaField
         id="home-desc"
-        label="메인 소개 본문"
+        label="첫 화면 소개 본문"
         value={data.heroDesc}
         onChange={(heroDesc) => updateSection('home', { heroDesc })}
         rows={3}
       />
 
       <div className="space-y-3 border-t border-[#d8ddd9] pt-5">
-        <span className="block text-[14px] font-bold text-[#1b4d35]">핵심 현황 지표 (4개)</span>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="flex items-center justify-between">
+          <span className="text-[14px] font-bold text-[#1b4d35]">첫 화면 하단 협회 핵심 안내</span>
+          <button
+            type="button"
+            onClick={() =>
+              updateSection('home', {
+                highlights: [...data.highlights, { label: '', value: '', desc: '' }],
+              })
+            }
+            className="min-h-[44px] text-[14px] font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
+          >
+            + 항목 추가
+          </button>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
           {data.highlights.map((h, idx) => (
-            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5">
-              <div className="grid grid-cols-2 gap-2">
-                <TextField
-                  id={`hi-label-${idx}`}
-                  label={`지표 ${idx + 1} 라벨`}
-                  value={h.label}
-                  onChange={(label) =>
-                    updateSection('home', { highlights: replaceAt(data.highlights, idx, { label }) })
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-white p-4">
+              <div className="flex items-center justify-between">
+                <span className="text-[14px] font-bold text-[#1b4d35]">항목 {idx + 1}</span>
+                <button
+                  type="button"
+                  disabled={data.highlights.length <= 1}
+                  onClick={() =>
+                    updateSection('home', {
+                      highlights: data.highlights.filter((_, i) => i !== idx),
+                    })
                   }
-                />
-                <TextField
-                  id={`hi-val-${idx}`}
-                  label="값"
-                  value={h.value}
-                  onChange={(value) =>
-                    updateSection('home', { highlights: replaceAt(data.highlights, idx, { value }) })
-                  }
-                />
+                  className="min-h-[44px] text-[14px] font-semibold text-[#9e2a2b] hover:underline disabled:opacity-30"
+                >
+                  삭제
+                </button>
               </div>
               <TextField
-                id={`hi-desc-${idx}`}
-                label="설명"
-                value={h.desc}
-                onChange={(desc) =>
-                  updateSection('home', { highlights: replaceAt(data.highlights, idx, { desc }) })
+                id={`hi-label-${idx}`}
+                label="항목명"
+                value={h.label}
+                onChange={(label) =>
+                  updateSection('home', { highlights: replaceAt(data.highlights, idx, { label }) })
+                }
+              />
+              <TextField
+                id={`hi-val-${idx}`}
+                label="내용"
+                value={h.value}
+                onChange={(value) =>
+                  updateSection('home', { highlights: replaceAt(data.highlights, idx, { value }) })
                 }
               />
             </div>
@@ -124,56 +122,81 @@ export function HomeTab({
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField
             id="home-prog-h"
-            label="주요사업 섹션 제목"
+            label="목적사업 섹션 제목"
             value={data.programsHeading}
             onChange={(programsHeading) => updateSection('home', { programsHeading })}
           />
           <TextField
             id="home-prog-sub"
-            label="주요사업 섹션 부제"
+            label="목적사업 섹션 부제"
             value={data.programsSubheading}
             onChange={(programsSubheading) => updateSection('home', { programsSubheading })}
           />
         </div>
 
+        <div className="flex items-center justify-between">
+          <span className="text-[14px] font-bold text-[#1b4d35]">주요 목적사업 목록</span>
+          <button
+            type="button"
+            onClick={() =>
+              updateSection('home', {
+                corePrograms: [
+                  ...data.corePrograms,
+                  { title: '', basis: '정관 제4조', desc: '' },
+                ],
+              })
+            }
+            className="min-h-[44px] text-[14px] font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
+          >
+            + 사업 추가
+          </button>
+        </div>
+
         <div className="grid gap-3 sm:grid-cols-2">
           {data.corePrograms.map((p, idx) => (
-            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-4">
-              <div className="grid grid-cols-3 gap-2">
-                <TextField
-                  id={`cp-code-${idx}`}
-                  label="번호"
-                  value={p.code}
-                  onChange={(code) =>
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-white p-4">
+              <div className="flex items-center justify-between">
+                <span className="text-[14px] font-bold text-[#1b4d35]">사업 {idx + 1}</span>
+                <button
+                  type="button"
+                  disabled={data.corePrograms.length <= 1}
+                  onClick={() =>
                     updateSection('home', {
-                      corePrograms: replaceAt(data.corePrograms, idx, { code }),
+                      corePrograms: data.corePrograms.filter((_, i) => i !== idx),
                     })
                   }
-                />
+                  className="min-h-[44px] text-[14px] font-semibold text-[#9e2a2b] hover:underline disabled:opacity-30"
+                >
+                  삭제
+                </button>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-3">
+                <div className="sm:col-span-2">
+                  <TextField
+                    id={`cp-title-${idx}`}
+                    label="사업명"
+                    value={p.title}
+                    onChange={(title) =>
+                      updateSection('home', {
+                        corePrograms: replaceAt(data.corePrograms, idx, { title }),
+                      })
+                    }
+                  />
+                </div>
                 <TextField
-                  id={`cp-tag-${idx}`}
-                  label="영문 태그"
-                  value={p.tag}
-                  onChange={(tag) =>
+                  id={`cp-basis-${idx}`}
+                  label="정관 근거"
+                  value={p.basis ?? '정관 제4조'}
+                  onChange={(basis) =>
                     updateSection('home', {
-                      corePrograms: replaceAt(data.corePrograms, idx, { tag }),
-                    })
-                  }
-                />
-                <TextField
-                  id={`cp-title-${idx}`}
-                  label="사업명"
-                  value={p.title}
-                  onChange={(title) =>
-                    updateSection('home', {
-                      corePrograms: replaceAt(data.corePrograms, idx, { title }),
+                      corePrograms: replaceAt(data.corePrograms, idx, { basis }),
                     })
                   }
                 />
               </div>
               <TextAreaField
                 id={`cp-desc-${idx}`}
-                label="설명"
+                label="주요 추진 내용"
                 rows={2}
                 value={p.desc}
                 onChange={(desc) =>
@@ -190,13 +213,13 @@ export function HomeTab({
       <div className="grid gap-4 border-t border-[#d8ddd9] pt-5 sm:grid-cols-2">
         <TextField
           id="home-join-title"
-          label="우측 회원 참여 박스 제목"
+          label="하단 회원 참여 박스 제목"
           value={data.joinTitle}
           onChange={(joinTitle) => updateSection('home', { joinTitle })}
         />
         <TextAreaField
           id="home-join-desc"
-          label="우측 회원 참여 박스 설명"
+          label="하단 회원 참여 박스 설명"
           rows={2}
           value={data.joinDesc}
           onChange={(joinDesc) => updateSection('home', { joinDesc })}
@@ -286,7 +309,7 @@ export function AboutTab({
         </div>
         <div className="space-y-3">
           {data.orgUnits.map((u, idx) => (
-            <div key={idx} className="grid gap-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5 sm:grid-cols-12">
+            <div key={idx} className="grid gap-2 rounded-[4px] border border-[#d8ddd9] bg-white p-3.5 sm:grid-cols-12">
               <div className="sm:col-span-2">
                 <TextField
                   id={`org-name-${idx}`}

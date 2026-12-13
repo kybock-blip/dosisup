@@ -55,7 +55,7 @@ export default async function PublicShell({
         {/* 데스크톱 유틸리티 바 */}
         <div className="hidden border-b border-[#d8ddd9] bg-[#f6f7f6] md:block">
           <div className="mx-auto flex max-w-[1200px] items-center justify-between px-8 py-1.5 text-[14px] text-[#555e59]">
-            <span>비영리 사단법인 설립 추진 중</span>
+            <span>{c.statusLabel}</span>
             <div className="flex items-center gap-4">
               {isLoggedIn ? (
                 <>
@@ -201,15 +201,15 @@ export default async function PublicShell({
               <dl className="space-y-1.5 leading-relaxed">
                 <div className="flex flex-wrap gap-x-3">
                   <dt className="font-semibold text-[#222222]">대표자</dt>
-                  <dd>설립 추진 중 (창립총회 후 확정)</dd>
+                  <dd>{c.representative}</dd>
                 </div>
                 <div className="flex flex-wrap gap-x-3">
                   <dt className="font-semibold text-[#222222]">연락처</dt>
-                  <dd>설립 허가 후 공지 예정</dd>
+                  <dd>{c.phone}</dd>
                 </div>
                 <div className="flex flex-wrap gap-x-3">
                   <dt className="font-semibold text-[#222222]">이메일</dt>
-                  <dd>설립 허가 후 공지 예정</dd>
+                  <dd>{c.email}</dd>
                 </div>
                 <div className="flex flex-wrap gap-x-3">
                   <dt className="font-semibold text-[#222222]">주사무소</dt>

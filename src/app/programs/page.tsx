@@ -69,7 +69,9 @@ export default async function ProgramsPage() {
                       </th>
                       <td className="px-6 py-5 align-top leading-[1.7] text-[#222222]">{p.detail}</td>
                       <td className="px-6 py-5 align-top leading-[1.7] text-[#555e59]">{p.method}</td>
-                      <td className="px-6 py-5 align-top text-[14px] text-[#555e59]">정관 제4조</td>
+                      <td className="px-6 py-5 align-top text-[14px] text-[#555e59]">
+                        {p.basis || '정관 제4조'}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -82,7 +84,9 @@ export default async function ProgramsPage() {
                 <li key={p.name + idx} className="px-4 py-5">
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="text-[17px] font-bold text-[#222222]">{p.name}</h3>
-                    <span className="shrink-0 text-[14px] text-[#555e59]">정관 제4조</span>
+                    <span className="shrink-0 text-[14px] text-[#555e59]">
+                      {p.basis || '정관 제4조'}
+                    </span>
                   </div>
                   <p className="mt-2 text-[16px] leading-[1.7] text-[#222222]">{p.detail}</p>
                   <p className="mt-2 text-[14px] leading-[1.6] text-[#555e59]">
@@ -114,8 +118,8 @@ export default async function ProgramsPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#d8ddd9]">
-                  {programs.quarters.map((item) => (
-                    <tr key={item.code} className="hover:bg-[#f6f7f6]">
+                  {programs.quarters.map((item, idx) => (
+                    <tr key={item.code || idx} className="hover:bg-[#f6f7f6]">
                       <th scope="row" className="px-6 py-4 font-bold text-[#1b4d35]">
                         {item.q}
                       </th>
@@ -127,8 +131,8 @@ export default async function ProgramsPage() {
             </div>
 
             <ul className="divide-y divide-[#d8ddd9] border-b border-[#d8ddd9] md:hidden">
-              {programs.quarters.map((item) => (
-                <li key={item.code} className="py-4">
+              {programs.quarters.map((item, idx) => (
+                <li key={item.code || idx} className="py-4">
                   <h3 className="text-[16px] font-bold text-[#1b4d35]">{item.q}</h3>
                   <p className="mt-1.5 text-[16px] leading-[1.7] text-[#222222]">{item.plan}</p>
                 </li>

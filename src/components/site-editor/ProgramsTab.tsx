@@ -54,7 +54,10 @@ export function ProgramsTab({
             type="button"
             onClick={() =>
               updateSection('programs', {
-                annualPrograms: [...data.annualPrograms, { name: '', detail: '', method: '' }],
+                annualPrograms: [
+                  ...data.annualPrograms,
+                  { name: '', basis: '정관 제4조', detail: '', method: '' },
+                ],
               })
             }
             className="min-h-[44px] text-[14px] font-semibold text-[#1b4d35] underline-offset-4 hover:underline"
@@ -64,7 +67,7 @@ export function ProgramsTab({
         </div>
         <div className="grid gap-3 md:grid-cols-2">
           {data.annualPrograms.map((p, idx) => (
-            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-4">
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-white p-4">
               <div className="flex items-center justify-between">
                 <span className="text-[14px] font-bold text-[#1b4d35]">사업 {idx + 1}</span>
                 <button
@@ -80,16 +83,30 @@ export function ProgramsTab({
                   삭제
                 </button>
               </div>
-              <TextField
-                id={`ap-name-${idx}`}
-                label="사업명"
-                value={p.name}
-                onChange={(name) =>
-                  updateSection('programs', {
-                    annualPrograms: replaceAt(data.annualPrograms, idx, { name }),
-                  })
-                }
-              />
+              <div className="grid gap-2 sm:grid-cols-3">
+                <div className="sm:col-span-2">
+                  <TextField
+                    id={`ap-name-${idx}`}
+                    label="사업명"
+                    value={p.name}
+                    onChange={(name) =>
+                      updateSection('programs', {
+                        annualPrograms: replaceAt(data.annualPrograms, idx, { name }),
+                      })
+                    }
+                  />
+                </div>
+                <TextField
+                  id={`ap-basis-${idx}`}
+                  label="정관 근거"
+                  value={p.basis ?? '정관 제4조'}
+                  onChange={(basis) =>
+                    updateSection('programs', {
+                      annualPrograms: replaceAt(data.annualPrograms, idx, { basis }),
+                    })
+                  }
+                />
+              </div>
               <TextAreaField
                 id={`ap-detail-${idx}`}
                 label="내용"
@@ -126,25 +143,15 @@ export function ProgramsTab({
         <span className="block text-[14px] font-bold text-[#1b4d35]">연간 분기별 추진 일정</span>
         <div className="grid gap-3 sm:grid-cols-2">
           {data.quarters.map((q, idx) => (
-            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5">
-              <div className="grid grid-cols-2 gap-2">
-                <TextField
-                  id={`q-code-${idx}`}
-                  label="코드"
-                  value={q.code}
-                  onChange={(code) =>
-                    updateSection('programs', { quarters: replaceAt(data.quarters, idx, { code }) })
-                  }
-                />
-                <TextField
-                  id={`q-label-${idx}`}
-                  label="분기명"
-                  value={q.q}
-                  onChange={(qv) =>
-                    updateSection('programs', { quarters: replaceAt(data.quarters, idx, { q: qv }) })
-                  }
-                />
-              </div>
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-white p-3.5">
+              <TextField
+                id={`q-label-${idx}`}
+                label="분기명"
+                value={q.q}
+                onChange={(qv) =>
+                  updateSection('programs', { quarters: replaceAt(data.quarters, idx, { q: qv }) })
+                }
+              />
               <TextAreaField
                 id={`q-plan-${idx}`}
                 label="추진 내용"
@@ -163,7 +170,7 @@ export function ProgramsTab({
         <span className="block text-[14px] font-bold text-[#1b4d35]">중기 발전 로드맵</span>
         <div className="grid gap-3 md:grid-cols-3">
           {data.roadmap.map((r, idx) => (
-            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5">
+            <div key={idx} className="space-y-2 rounded-[4px] border border-[#d8ddd9] bg-white p-3.5">
               <TextField
                 id={`rm-year-${idx}`}
                 label="연도"

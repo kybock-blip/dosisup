@@ -19,10 +19,10 @@ interface Props {
 }
 
 const TABS: { key: SiteSectionKey; label: string; previewHref: string }[] = [
-  { key: 'home', label: '메인 화면', previewHref: '/' },
+  { key: 'home', label: '첫 화면(메인)', previewHref: '/' },
   { key: 'about', label: '협회소개', previewHref: '/about' },
-  { key: 'programs', label: '주요사업', previewHref: '/programs' },
-  { key: 'membership', label: '회원 안내', previewHref: '/membership' },
+  { key: 'programs', label: '목적사업', previewHref: '/programs' },
+  { key: 'membership', label: '회원·문의', previewHref: '/membership' },
   { key: 'common', label: '공통·푸터', previewHref: '/' },
 ];
 

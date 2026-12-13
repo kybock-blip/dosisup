@@ -72,7 +72,7 @@ export function MembershipTab({
         </div>
         <div className="space-y-2.5">
           {data.memberTypes.map((m, idx) => (
-            <div key={idx} className="grid gap-2 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-3.5 sm:grid-cols-12">
+            <div key={idx} className="grid gap-2 rounded-[4px] border border-[#d8ddd9] bg-white p-3.5 sm:grid-cols-12">
               <div className="sm:col-span-3">
                 <TextField
                   id={`mt-name-${idx}`}
@@ -154,6 +154,12 @@ export function CommonTab({
 }) {
   return (
     <div className="space-y-4">
+      <TextField
+        id="com-status"
+        label="상단 유틸리티 바 상태 문구"
+        value={data.statusLabel}
+        onChange={(statusLabel) => updateSection('common', { statusLabel })}
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField
           id="com-name"
@@ -166,6 +172,26 @@ export function CommonTab({
           label="협회 영문명"
           value={data.orgNameEn}
           onChange={(orgNameEn) => updateSection('common', { orgNameEn })}
+        />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <TextField
+          id="com-rep"
+          label="푸터 대표자"
+          value={data.representative}
+          onChange={(representative) => updateSection('common', { representative })}
+        />
+        <TextField
+          id="com-phone"
+          label="푸터 연락처"
+          value={data.phone}
+          onChange={(phone) => updateSection('common', { phone })}
+        />
+        <TextField
+          id="com-email"
+          label="푸터 이메일"
+          value={data.email}
+          onChange={(email) => updateSection('common', { email })}
         />
       </div>
       <TextField

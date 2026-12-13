@@ -54,8 +54,6 @@ export default async function HomePage() {
                       {home.heroTitleLine2}
                     </>
                   )}
-                  {home.heroTitleHighlight}
-                  {home.heroTitleSuffix}
                 </h1>
 
                 <p className="mt-6 max-w-[720px] text-[16px] leading-[1.75] text-[#555e59]">
@@ -93,24 +91,15 @@ export default async function HomePage() {
             </div>
 
             <dl className="mt-12 grid gap-6 border-t border-[#d8ddd9] pt-8 sm:grid-cols-3">
-              <div>
-                <dt className="text-[14px] font-semibold text-[#555e59]">설립 근거</dt>
-                <dd className="mt-1 text-[16px] font-medium text-[#222222]">
-                  「민법」 제32조 · 산림청 소관 비영리 사단법인
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[14px] font-semibold text-[#555e59]">참여 전문가</dt>
-                <dd className="mt-1 text-[16px] font-medium text-[#222222]">
-                  나무의사 · 수목치료기술자 · 숲해설가 · 산림치유지도사 · 유아숲지도사
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[14px] font-semibold text-[#555e59]">설립 현황</dt>
-                <dd className="mt-1 text-[16px] font-medium text-[#222222]">
-                  설립 추진 중 (창립총회 및 주무관청 허가 준비)
-                </dd>
-              </div>
+              {home.highlights.map((h, idx) => (
+                <div key={`${h.label}-${idx}`}>
+                  <dt className="text-[14px] font-semibold text-[#555e59]">{h.label}</dt>
+                  <dd className="mt-1 text-[16px] font-medium text-[#222222]">{h.value}</dd>
+                  {h.desc && (
+                    <dd className="mt-0.5 text-[14px] text-[#555e59]">{h.desc}</dd>
+                  )}
+                </div>
+              ))}
             </dl>
           </div>
         </section>
@@ -144,13 +133,15 @@ export default async function HomePage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#d8ddd9] text-[16px]">
-                  {home.corePrograms.map((p) => (
-                    <tr key={p.code + p.title} className="hover:bg-[#f6f7f6]">
+                  {home.corePrograms.map((p, idx) => (
+                    <tr key={`${p.title}-${idx}`} className="hover:bg-[#f6f7f6]">
                       <th scope="row" className="px-6 py-5 align-top font-bold text-[#222222]">
                         {p.title}
                       </th>
                       <td className="px-6 py-5 align-top leading-[1.7] text-[#555e59]">{p.desc}</td>
-                      <td className="px-6 py-5 align-top text-[14px] text-[#555e59]">정관 제4조</td>
+                      <td className="px-6 py-5 align-top text-[14px] text-[#555e59]">
+                        {p.basis || '정관 제4조'}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -159,11 +150,13 @@ export default async function HomePage() {
 
             {/* 모바일: 목록 형태 */}
             <ul className="divide-y divide-[#d8ddd9] border-b border-[#d8ddd9] bg-white md:hidden">
-              {home.corePrograms.map((p) => (
-                <li key={p.code + p.title} className="px-4 py-5">
+              {home.corePrograms.map((p, idx) => (
+                <li key={`${p.title}-${idx}`} className="px-4 py-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-[17px] font-bold text-[#222222]">{p.title}</h3>
-                    <span className="shrink-0 text-[14px] text-[#555e59]">정관 제4조</span>
+                    <span className="shrink-0 text-[14px] text-[#555e59]">
+                      {p.basis || '정관 제4조'}
+                    </span>
                   </div>
                   <p className="mt-2 text-[16px] leading-[1.7] text-[#555e59]">{p.desc}</p>
                 </li>
