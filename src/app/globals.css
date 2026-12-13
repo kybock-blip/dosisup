@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  /* #34 Solarpunk — design-isms official palette + AA-safe ink extensions */
-  --color-sol-bg: #f0f4ef;
-  --color-sol-surface: #fafdf9;
-  --color-sol-recess: #e0e9e2;
-  --color-sol-forest: #2d6a4f;
-  --color-sol-deep: #1b4332;
-  --color-sol-mint: #95d5b2;
-  --color-sol-sun: #ffd60a;
-  --color-sol-sun-soft: #fff6cc;
-  --color-sol-muted: #4d6b5d;
-  --color-sol-border: #c5d6cc;
-  --color-sol-amber: #8a5a10;
+  /* 공공·전문협회 디자인 시스템 (흰색/연회색 배경, 본문 #222, 단일 강조 짙은 초록 #1B4D35) */
+  --color-sol-bg: #ffffff;
+  --color-sol-surface: #f6f7f6;
+  --color-sol-recess: #ecefed;
+  --color-sol-forest: #1b4d35;
+  --color-sol-deep: #222222;
+  --color-sol-mint: #edf4f0;
+  --color-sol-sun: #edf4f0;
+  --color-sol-sun-soft: #fbf6ec;
+  --color-sol-muted: #555e59;
+  --color-sol-border: #d8ddd9;
+  --color-sol-amber: #7a4f0b;
   --color-sol-crimson: #9e2a2b;
   --color-sol-crimson-soft: #fbeaea;
 
   --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
-  --font-display: "Outfit", "Pretendard Variable", "Pretendard", sans-serif;
+  --font-display: var(--font-sans);
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --ease-sol: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -28,6 +28,8 @@
     background-color: var(--color-sol-bg);
     color: var(--color-sol-deep);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
     letter-spacing: -0.01em;
     word-break: keep-all;
     overflow-wrap: break-word;
@@ -36,10 +38,6 @@
   body {
     background-color: var(--color-sol-bg);
     color: var(--color-sol-deep);
-    background-image:
-      radial-gradient(circle at 12% 0%, rgba(149, 213, 178, 0.26) 0%, transparent 42%),
-      radial-gradient(circle at 88% 8%, rgba(255, 214, 10, 0.14) 0%, transparent 36%);
-    background-attachment: fixed;
   }
 
   a:focus-visible,

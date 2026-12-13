@@ -31,10 +31,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
         />
       </head>
-      <body className="min-h-screen antialiased selection:bg-sol-mint/50 selection:text-sol-deep">
+      <body className="min-h-screen bg-[#ffffff] text-[16px] leading-[1.7] text-[#222222] antialiased selection:bg-[#edf4f0] selection:text-[#1b4d35]">
         {children}
       </body>
     </html>
