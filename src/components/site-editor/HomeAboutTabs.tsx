@@ -26,7 +26,7 @@ export function HomeTab({
     <div className="space-y-6">
       <ImageUploadField
         id="home-hero-img"
-        label="첫 화면 우측 대표 이미지 (선택)"
+        label="첫 화면 배경 이미지 (선택)"
         slot="home-hero"
         url={data.heroImageUrl}
         disabled={!cmsTableReady}

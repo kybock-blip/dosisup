@@ -40,69 +40,72 @@ export default async function HomePage() {
     <PublicShell active="/" common={common}>
       <main>
         {/* 1. 첫 화면 */}
-        <section className="border-b border-[#d8ddd9] bg-[#ffffff] py-12 sm:py-20">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-              <div className={home.heroImageUrl ? 'lg:col-span-7' : 'lg:col-span-10'}>
-                <p className="text-[14px] font-semibold text-[#1b4d35]">{home.badge}</p>
+        <section className="relative overflow-hidden border-b border-[#d8ddd9] bg-[#ffffff]">
+          {home.heroImageUrl && (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={home.heroImageUrl}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_42%] select-none"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-white/82 md:bg-transparent md:[background:linear-gradient(90deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.88)_45%,rgba(255,255,255,0.52)_74%,rgba(255,255,255,0.24)_100%)]"
+              />
+            </>
+          )}
 
-                <h1 className="mt-4 max-w-3xl text-[32px] leading-[1.3] font-bold tracking-tight text-[#222222] sm:text-[40px]">
-                  {home.heroTitleLine1}
-                  {home.heroTitleLine2 && (
-                    <>
-                      <br />
-                      {home.heroTitleLine2}
-                    </>
-                  )}
-                </h1>
+          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-14 sm:px-8 sm:py-24">
+            <div className="max-w-3xl">
+              <p className="text-[14px] font-semibold text-[#1b4d35]">{home.badge}</p>
 
-                <p className="mt-6 max-w-[720px] text-[16px] leading-[1.75] text-[#555e59]">
-                  {home.heroDesc}
-                </p>
+              <h1 className="mt-4 max-w-3xl text-[32px] leading-[1.3] font-bold tracking-tight text-[#222222] sm:text-[40px]">
+                {home.heroTitleLine1}
+                {home.heroTitleLine2 && (
+                  <>
+                    <br />
+                    {home.heroTitleLine2}
+                  </>
+                )}
+              </h1>
 
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    href="/events"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#143b28]"
-                  >
-                    교육·행사 신청
-                  </Link>
-                  <Link
-                    href="/about"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-6 text-[16px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
-                  >
-                    협회 소개
-                  </Link>
-                </div>
+              <p className="mt-6 max-w-[720px] text-[16px] leading-[1.75] text-[#363d39]">
+                {home.heroDesc}
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/events"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#143b28]"
+                >
+                  교육·행사 신청
+                </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white/95 px-6 text-[16px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
+                >
+                  협회 소개
+                </Link>
               </div>
-
-              {home.heroImageUrl && (
-                <div className="lg:col-span-5">
-                  <div className="overflow-hidden rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={home.heroImageUrl}
-                      alt="사단법인 한국도시숲진흥협회 도시숲 활동 사진"
-                      className="h-64 w-full object-cover sm:h-72"
-                    />
-                  </div>
-                </div>
-              )}
             </div>
-
-            <dl className="mt-12 grid gap-6 border-t border-[#d8ddd9] pt-8 sm:grid-cols-3">
-              {home.highlights.map((h, idx) => (
-                <div key={`${h.label}-${idx}`}>
-                  <dt className="text-[14px] font-semibold text-[#555e59]">{h.label}</dt>
-                  <dd className="mt-1 text-[16px] font-medium text-[#222222]">{h.value}</dd>
-                  {h.desc && (
-                    <dd className="mt-0.5 text-[14px] text-[#555e59]">{h.desc}</dd>
-                  )}
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
+
+        <div className="border-b border-[#d8ddd9] bg-[#ffffff]">
+          <dl className="mx-auto grid max-w-[1200px] gap-6 px-4 py-8 sm:grid-cols-3 sm:px-8">
+            {home.highlights.map((h, idx) => (
+              <div key={`${h.label}-${idx}`}>
+                <dt className="text-[14px] font-semibold text-[#555e59]">{h.label}</dt>
+                <dd className="mt-1 text-[16px] font-medium text-[#222222]">{h.value}</dd>
+                {h.desc && (
+                  <dd className="mt-0.5 text-[14px] text-[#555e59]">{h.desc}</dd>
+                )}
+              </div>
+            ))}
+          </dl>
+        </div>
 
         {/* 2. 주요 목적사업 (표/목록 형태, 번호·영어 제거) */}
         <section className="border-b border-[#d8ddd9] bg-[#f6f7f6] py-16 sm:py-20">
