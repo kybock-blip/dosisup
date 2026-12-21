@@ -5,7 +5,7 @@ import { uploadSiteImageAction, type CmsActionResult } from '@/app/intranet/admi
 import type { SiteContent, SiteSectionKey } from '@/lib/site-content';
 
 interface SeasonalImagePreset {
-  season: '봄' | '여름·녹음' | '가을';
+  season: '봄' | '여름·녹음' | '가을' | '겨울';
   label: string;
   url: string;
 }
@@ -22,9 +22,15 @@ const SEASONAL_IMAGE_PRESETS: SeasonalImagePreset[] = [
   { season: '여름·녹음', label: '여름·녹음 · 하천변 버드나무 숲 (세로)', url: '/images/summer-wetland-willow.webp' },
   { season: '가을', label: '가을 · 메타세쿼이아 가로수길', url: '/images/autumn-metasequoia-road.webp' },
   { season: '가을', label: '가을 · 단풍 낙엽 숲길', url: '/images/autumn-maple-trail.webp' },
+  { season: '겨울', label: '겨울 · 설경 공원과 나무다리', url: '/images/winter-snow-park-bridge.webp' },
+  { season: '겨울', label: '겨울 · 설경 연못과 정자', url: '/images/winter-snow-pond-pavilion.webp' },
+  { season: '겨울', label: '겨울 · 설경 하천과 숲', url: '/images/winter-snow-stream-forest.webp' },
+  { season: '겨울', label: '겨울 · 설경 수목원 산책길', url: '/images/winter-snow-forest-path.webp' },
+  { season: '겨울', label: '겨울 · 상고대 메타세쿼이아', url: '/images/winter-snow-metasequoia.webp' },
+  { season: '겨울', label: '겨울 · 설경 침엽수림', url: '/images/winter-snow-conifer-forest.webp' },
 ];
 
-const SEASON_FILTERS: ('전체' | SeasonalImagePreset['season'])[] = ['전체', '봄', '여름·녹음', '가을'];
+const SEASON_FILTERS: ('전체' | SeasonalImagePreset['season'])[] = ['전체', '봄', '여름·녹음', '가을', '겨울'];
 
 export const INPUT_CLS =
   'mt-1 min-h-[44px] w-full rounded-[6px] border border-[#d8ddd9] bg-white px-3.5 py-2 text-[15px] text-[#222222] focus:border-[#1b4d35] focus:outline-none';
