@@ -137,7 +137,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     heroTitleLine2: '산림 전문가들의 협회',
     heroDesc:
       '사단법인 한국도시숲진흥협회는 나무의사, 수목치료기술자, 숲해설가, 산림치유지도사, 유아숲지도사 등 산림 분야 전문가들이 협력하여 도시숲·생활숲·가로수의 보전과 산림복지 증진을 실현하기 위해 설립을 추진 중인 비영리 사단법인입니다.',
-    heroImageUrl: '/images/hero-urban-forest.webp',
+    heroImageUrl: '/images/summer-hangang-forest.webp',
     highlights: [
       { label: '설립 근거', value: '「민법」 제32조 · 산림청 소관 비영리 사단법인', desc: '' },
       { label: '참여 전문가', value: '나무의사 · 수목치료기술자 · 숲해설가 · 산림치유지도사 · 유아숲지도사', desc: '' },

@@ -30,6 +30,7 @@ export function HomeTab({
         slot="home-hero"
         url={data.heroImageUrl}
         disabled={!cmsTableReady}
+        defaultOpenPresets
         onChange={(heroImageUrl) => updateSection('home', { heroImageUrl })}
         onFeedback={onFeedback}
       />
