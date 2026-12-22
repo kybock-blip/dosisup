@@ -246,7 +246,7 @@ export function ImageUploadField({
                     src={preset.url}
                     alt={preset.label}
                     loading="lazy"
-                    className="aspect-[16/10] w-full object-cover"
+                    className="aspect-[2/1] w-full object-cover"
                   />
                   <span className="p-2.5 text-[13px] leading-[1.4] font-medium text-[#222222]">
                     {preset.label}

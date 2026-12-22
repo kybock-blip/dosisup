@@ -42,26 +42,26 @@ export default async function HomePage() {
         {/* 1. 첫 화면 */}
         <section className="relative overflow-hidden border-b border-[#d8ddd9] bg-[#ffffff]">
           {home.heroImageUrl && (
-            <>
+            <div className="pointer-events-none absolute inset-y-0 right-0 left-0 md:left-[26%] lg:left-[34%]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={home.heroImageUrl}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_42%] select-none"
+                className="h-full w-full object-cover object-center select-none"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-white/82 md:bg-transparent md:[background:linear-gradient(90deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.88)_45%,rgba(255,255,255,0.52)_74%,rgba(255,255,255,0.24)_100%)]"
+                className="absolute inset-0 bg-white/78 md:bg-transparent md:[background:linear-gradient(90deg,#ffffff_0%,rgba(255,255,255,0.92)_18%,rgba(255,255,255,0.42)_44%,rgba(255,255,255,0.06)_74%,rgba(255,255,255,0)_100%)]"
               />
-            </>
+            </div>
           )}
 
-          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-14 sm:px-8 sm:py-24">
-            <div className="max-w-3xl">
+          <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-14 sm:px-8 sm:py-20 lg:flex lg:min-h-[480px] lg:items-center">
+            <div className="max-w-[600px]">
               <p className="text-[14px] font-semibold text-[#1b4d35]">{home.badge}</p>
 
-              <h1 className="mt-4 max-w-3xl text-[32px] leading-[1.3] font-bold tracking-tight text-[#222222] sm:text-[40px]">
+              <h1 className="mt-4 text-[32px] leading-[1.3] font-bold tracking-tight text-[#222222] sm:text-[40px]">
                 {home.heroTitleLine1}
                 {home.heroTitleLine2 && (
                   <>
@@ -71,7 +71,7 @@ export default async function HomePage() {
                 )}
               </h1>
 
-              <p className="mt-6 max-w-[720px] text-[16px] leading-[1.75] text-[#363d39]">
+              <p className="mt-6 text-[16px] leading-[1.75] text-[#363d39]">
                 {home.heroDesc}
               </p>
 
