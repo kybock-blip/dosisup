@@ -17,6 +17,8 @@ import {
   type BudgetRow,
   type MergedCategoryRow,
 } from './intranet/AccountingExpenseDetail';
+import { AccountingLedgerTab } from './intranet/AccountingLedgerTab';
+import type { FinanceTransactionRow } from '@/lib/npo-erp';
 
 export type { ApprovedExpenseSummary, BudgetRow };
 
@@ -25,6 +27,8 @@ interface Props {
   availableYears: number[];
   budgets: BudgetRow[];
   expenses: ApprovedExpenseSummary[];
+  transactions: FinanceTransactionRow[];
+  carryoverAmount: number;
   budgetsTableReady: boolean;
 }
 
@@ -36,9 +40,12 @@ export default function AdminAccountingManager({
   availableYears,
   budgets,
   expenses,
+  transactions,
+  carryoverAmount,
   budgetsTableReady,
 }: Props) {
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState<'ledger' | 'budget'>('ledger');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [newCategory, setNewCategory] = useState('');
   const [newAmount, setNewAmount] = useState('');
@@ -133,20 +140,24 @@ export default function AdminAccountingManager({
     runAction(() => deleteBudgetAction(id));
   }
 
+  const syncedDocIds = new Set(transactions.map((t) => t.doc_id).filter(Boolean));
+  const unsyncedExpenseCount = expenses.filter((ex) => !syncedDocIds.has(ex.id)).length;
+  const budgetCategoryOptions = budgets.map((b) => b.category);
+
   return (
     <div className="space-y-6">
       {!budgetsTableReady && (
         <div
           role="status"
-          className="rounded-[4px] border border-[#7a4f0b]/30 bg-[#fbf6ec] p-4 text-[14px] leading-relaxed text-[#7a4f0b]"
+          className="no-print rounded-[4px] border border-[#7a4f0b]/30 bg-[#fbf6ec] p-4 text-[14px] leading-relaxed text-[#7a4f0b]"
         >
           <strong>초기 DB 마이그레이션 필요:</strong> Supabase SQL Editor에서{' '}
           <code>supabase/migrations/004_budgets.sql</code>을 실행하면 연도별 예산 편성 및 기본 8개 항목 시드가 생성됩니다.
         </div>
       )}
 
-      {/* 회계연도 선택 + 액션 */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* 회계연도 선택 + 탭 */}
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#d8ddd9] pb-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[14px] font-bold text-[#555e59]">회계연도:</span>
           {availableYears.map((y) => (
@@ -164,22 +175,38 @@ export default function AdminAccountingManager({
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="회계 관리 탭">
           <button
             type="button"
-            disabled={isPending || !budgetsTableReady}
-            onClick={() => runAction(() => seedYearBudgetsAction(selectedYear))}
-            className="min-h-[44px] rounded-[6px] border border-[#1b4d35] bg-white px-4 py-2 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] disabled:opacity-50"
+            role="tab"
+            aria-selected={activeTab === 'ledger'}
+            onClick={() => {
+              setActiveTab('ledger');
+              setFeedback(null);
+            }}
+            className={`inline-flex min-h-[44px] items-center rounded-[6px] px-4 text-[15px] transition-colors ${
+              activeTab === 'ledger'
+                ? 'bg-[#1b4d35] font-semibold text-white'
+                : 'border border-[#d8ddd9] bg-white text-[#222222] hover:border-[#1b4d35]'
+            }`}
           >
-            기본 8개 항목 생성
+            수입·지출 출납부 · 결산
           </button>
           <button
             type="button"
-            disabled={rows.length === 0}
-            onClick={() => downloadSummaryCsv(selectedYear, rows)}
-            className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-[#f6f7f6] px-4 py-2 text-[14px] font-semibold text-[#222222] transition-colors hover:border-[#1b4d35] disabled:opacity-40"
+            role="tab"
+            aria-selected={activeTab === 'budget'}
+            onClick={() => {
+              setActiveTab('budget');
+              setFeedback(null);
+            }}
+            className={`inline-flex min-h-[44px] items-center rounded-[6px] px-4 text-[15px] transition-colors ${
+              activeTab === 'budget'
+                ? 'bg-[#1b4d35] font-semibold text-white'
+                : 'border border-[#d8ddd9] bg-white text-[#222222] hover:border-[#1b4d35]'
+            }`}
           >
-            집행 요약 CSV ↓
+            예산 대비 집행 현황
           </button>
         </div>
       </div>
@@ -187,7 +214,7 @@ export default function AdminAccountingManager({
       {feedback && (
         <p
           role={feedback.ok ? 'status' : 'alert'}
-          className={`rounded-[4px] border px-4 py-3 text-[15px] ${
+          className={`no-print rounded-[4px] border px-4 py-3 text-[15px] ${
             feedback.ok
               ? 'border-[#1b4d35]/30 bg-[#edf4f0] text-[#143b28]'
               : 'border-[#9e2a2b]/30 bg-[#fbeaea] text-[#9e2a2b]'
@@ -197,7 +224,40 @@ export default function AdminAccountingManager({
         </p>
       )}
 
-      {/* KPI 카드 4종 */}
+      {activeTab === 'ledger' && (
+        <AccountingLedgerTab
+          selectedYear={selectedYear}
+          transactions={transactions}
+          unsyncedExpenseCount={unsyncedExpenseCount}
+          carryoverAmount={carryoverAmount}
+          budgetCategoryOptions={budgetCategoryOptions}
+          isPending={isPending}
+          runAction={runAction}
+        />
+      )}
+
+      {activeTab === 'budget' && (
+        <div className="no-print space-y-6">
+          <div className="flex flex-wrap justify-end gap-2">
+            <button
+              type="button"
+              disabled={isPending || !budgetsTableReady}
+              onClick={() => runAction(() => seedYearBudgetsAction(selectedYear))}
+              className="min-h-[44px] rounded-[6px] border border-[#1b4d35] bg-white px-4 py-2 text-[14px] font-semibold text-[#1b4d35] transition-colors hover:bg-[#edf4f0] disabled:opacity-50"
+            >
+              기본 8개 항목 생성
+            </button>
+            <button
+              type="button"
+              disabled={rows.length === 0}
+              onClick={() => downloadSummaryCsv(selectedYear, rows)}
+              className="min-h-[44px] rounded-[6px] border border-[#d8ddd9] bg-[#f6f7f6] px-4 py-2 text-[14px] font-semibold text-[#222222] transition-colors hover:border-[#1b4d35] disabled:opacity-40"
+            >
+              집행 요약 CSV ↓
+            </button>
+          </div>
+
+          {/* KPI 카드 4종 */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-[4px] border border-[#d8ddd9] bg-white p-5">
           <p className="text-[14px] font-semibold text-[#555e59]">{selectedYear}년 편성 예산</p>
@@ -418,6 +478,8 @@ export default function AdminAccountingManager({
 
       {activeCategoryRow && (
         <AccountingExpenseDetail selectedYear={selectedYear} row={activeCategoryRow} />
+      )}
+        </div>
       )}
     </div>
   );

@@ -6,6 +6,7 @@ import AdminAccountingManager, {
   type BudgetRow,
 } from '@/components/AdminAccountingManager';
 import type { ExpenseItem } from '@/lib/types';
+import type { FinanceTransactionRow } from '@/lib/npo-erp';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,30 +32,55 @@ export default async function AdminAccountingPage({
   const { data: me } = await supabase.from('profiles').select('role').eq('id', user.id).single();
   if (me?.role !== 'admin') redirect('/intranet');
 
-  const [{ data: budgetRows, error: budgetErr }, { data: yearRows }, { data: expenseRows }] =
-    await Promise.all([
-      supabase
-        .from('budgets')
-        .select('id, fiscal_year, category, budget_amount, note, sort_order')
-        .eq('fiscal_year', selectedYear)
-        .order('sort_order', { ascending: true })
-        .order('category', { ascending: true }),
-      supabase.from('budgets').select('fiscal_year'),
-      supabase
-        .from('documents')
-        .select(
-          '*, author:profiles!documents_author_id_fkey(name, position)'
-        )
-        .eq('type', 'expense')
-        .eq('status', 'approved')
-        .order('created_at', { ascending: false }),
-    ]);
+  const [
+    { data: budgetRows, error: budgetErr },
+    { data: yearRows },
+    { data: expenseRows },
+    { data: txRows },
+    { data: txYears },
+    { data: priorTxRows },
+  ] = await Promise.all([
+    supabase
+      .from('budgets')
+      .select('id, fiscal_year, category, budget_amount, note, sort_order')
+      .eq('fiscal_year', selectedYear)
+      .order('sort_order', { ascending: true })
+      .order('category', { ascending: true }),
+    supabase.from('budgets').select('fiscal_year'),
+    supabase
+      .from('documents')
+      .select('*, author:profiles!documents_author_id_fkey(name, position)')
+      .eq('type', 'expense')
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('finance_transactions')
+      .select('*')
+      .eq('fiscal_year', selectedYear)
+      .order('tx_date', { ascending: false })
+      .order('created_at', { ascending: false }),
+    supabase.from('finance_transactions').select('fiscal_year'),
+    supabase
+      .from('finance_transactions')
+      .select('tx_type, amount')
+      .lt('fiscal_year', selectedYear),
+  ]);
 
   const budgetsTableReady = !budgetErr;
   const budgets = (budgetRows ?? []) as BudgetRow[];
+  const transactions = (txRows ?? []) as FinanceTransactionRow[];
+
+  let carryoverAmount = 0;
+  for (const r of priorTxRows ?? []) {
+    const amt = Number(r.amount) || 0;
+    carryoverAmount += r.tx_type === 'income' ? amt : -amt;
+  }
 
   const yearSet = new Set<number>([2026, 2027, 2028, currentYear, selectedYear]);
   for (const r of yearRows ?? []) {
+    if (typeof r.fiscal_year === 'number') yearSet.add(r.fiscal_year);
+  }
+  for (const r of txYears ?? []) {
     if (typeof r.fiscal_year === 'number') yearSet.add(r.fiscal_year);
   }
 
@@ -100,11 +126,11 @@ export default async function AdminAccountingPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#d8ddd9] pb-4">
+      <div className="no-print flex flex-wrap items-end justify-between gap-4 border-b border-[#d8ddd9] pb-4">
         <div>
-          <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222]">법인 회계 · 사업비 집행 요약</h1>
+          <h1 className="text-[28px] leading-[1.3] font-bold text-[#222222]">법인 회계 · 출납부 · 결산</h1>
           <p className="mt-1.5 text-[15px] text-[#555e59]">
-            연도별 사업 예산 편성과 전자결재에서 최종 승인된 지출결의서 집행 현황을 실시간으로 집계합니다.
+            회비·후원금·보조금 단식부기 출납부, 승인 지출결의서 이관 및 연도별 예산·수지결산서를 관리합니다.
           </p>
         </div>
         <Link
@@ -120,6 +146,8 @@ export default async function AdminAccountingPage({
         availableYears={availableYears}
         budgets={budgets}
         expenses={expenses}
+        transactions={transactions}
+        carryoverAmount={carryoverAmount}
         budgetsTableReady={budgetsTableReady}
       />
     </div>

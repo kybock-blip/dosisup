@@ -117,9 +117,9 @@ export default async function AdminPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6">
           <div>
-            <h2 className="text-[18px] font-bold text-[#222222]">법인 회계 · 사업비 집행 요약</h2>
+            <h2 className="text-[18px] font-bold text-[#222222]">법인 회계 · 출납부 · 결산</h2>
             <p className="mt-1 text-[14px] text-[#555e59]">
-              연도별 예산 편성과 승인 완료된 지출결의서의 사업 카테고리별 집행액 집계
+              회비·후원금·보조금 출납부, 전자결재 지출결의서 이관 및 연간 수지결산서 CSV/A4 출력
             </p>
           </div>
           <Link
