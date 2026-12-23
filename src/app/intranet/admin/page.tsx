@@ -70,6 +70,21 @@ export default async function AdminPage() {
       </div>
 
       <section className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#1b4d35]/30 bg-[#edf4f0] p-6 sm:col-span-2">
+          <div>
+            <h2 className="text-[18px] font-bold text-[#222222]">법인 행정관리 (회원명부·임원·회의록·정관)</h2>
+            <p className="mt-1 text-[14px] text-[#555e59]">
+              비영리민간단체 등록 대비 온라인+오프라인 100인+ 회원명부, 임원 임기, 총회·이사회 회의록 및 정관 이력 관리
+            </p>
+          </div>
+          <Link
+            href="/intranet/admin/governance"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28]"
+          >
+            법인 행정관리 →
+          </Link>
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-[#f6f7f6] p-6">
           <div>
             <h2 className="text-[18px] font-bold text-[#222222]">교육·행사 접수 관리</h2>

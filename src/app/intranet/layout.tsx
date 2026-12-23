@@ -44,6 +44,7 @@ export default async function IntranetLayout({ children }: { children: React.Rea
     ...(profile?.role === 'admin'
       ? [
           { href: '/intranet/admin', label: '관리자' },
+          { href: '/intranet/admin/governance', label: '법인 행정' },
           { href: '/intranet/admin/boards', label: '게시판 관리' },
           { href: '/intranet/admin/events', label: '교육·행사' },
           { href: '/intranet/admin/members', label: '회원 관리' },
@@ -115,6 +116,12 @@ export default async function IntranetLayout({ children }: { children: React.Rea
                   className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
                 >
                   관리자
+                </Link>
+                <Link
+                  href="/intranet/admin/governance"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
+                >
+                  법인 행정
                 </Link>
                 <Link
                   href="/intranet/admin/boards"

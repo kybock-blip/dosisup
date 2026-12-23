@@ -50,12 +50,20 @@ export default async function AdminMembersDirectoryPage() {
             홈페이지 가입 신청 승인, 회원 등급(정·준·후원·명예), 5대 분과 배정, 연회비 납부 상태 및 임직원 권한을 관리합니다.
           </p>
         </div>
-        <Link
-          href="/intranet/admin"
-          className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#222222] hover:border-[#1b4d35]"
-        >
-          ← 관리자 홈으로
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/intranet/admin/governance"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-4 text-[14px] font-semibold text-white hover:bg-[#143b28]"
+          >
+            법인 행정·100인 명부 →
+          </Link>
+          <Link
+            href="/intranet/admin"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#d8ddd9] bg-white px-4 text-[14px] font-semibold text-[#222222] hover:border-[#1b4d35]"
+          >
+            ← 관리자 홈으로
+          </Link>
+        </div>
       </div>
 
       <AdminMembersDirectory
