@@ -49,6 +49,7 @@ export default async function IntranetLayout({ children }: { children: React.Rea
           { href: '/intranet/admin/events', label: '교육·행사' },
           { href: '/intranet/admin/members', label: '회원 관리' },
           { href: '/intranet/admin/accounting', label: '회계·예산' },
+          { href: '/intranet/admin/activities', label: '공익활동' },
           { href: '/intranet/admin/site', label: '홈페이지 편집' },
         ]
       : []),
@@ -96,7 +97,7 @@ export default async function IntranetLayout({ children }: { children: React.Rea
             <span className="text-[17px] font-bold tracking-tight text-[#222222]">전자결재</span>
           </Link>
 
-          <nav aria-label="전자결재 메뉴" className="hidden items-center gap-5 text-[15px] lg:flex">
+          <nav aria-label="전자결재 메뉴" className="hidden items-center gap-4 text-[14px] lg:flex">
             <Link
               href="/intranet"
               className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
@@ -143,13 +144,19 @@ export default async function IntranetLayout({ children }: { children: React.Rea
                 </Link>
                 <Link
                   href="/intranet/admin/accounting"
-                  className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
+                  className="inline-flex min-h-[44px] items-center whitespace-nowrap font-medium text-[#222222] hover:text-[#1b4d35]"
                 >
                   회계·예산
                 </Link>
                 <Link
+                  href="/intranet/admin/activities"
+                  className="inline-flex min-h-[44px] items-center whitespace-nowrap font-medium text-[#222222] hover:text-[#1b4d35]"
+                >
+                  공익활동
+                </Link>
+                <Link
                   href="/intranet/admin/site"
-                  className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#1b4d35]"
+                  className="inline-flex min-h-[44px] items-center whitespace-nowrap font-medium text-[#222222] hover:text-[#1b4d35]"
                 >
                   홈페이지 편집
                 </Link>

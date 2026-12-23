@@ -130,6 +130,21 @@ export default async function AdminPage() {
           </Link>
         </div>
 
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#1b4d35]/30 bg-[#edf4f0] p-6">
+          <div>
+            <h2 className="text-[18px] font-bold text-[#222222]">공익활동 실적관리 (1년 실적서 · 등록 체크리스트)</h2>
+            <p className="mt-1 text-[14px] text-[#555e59]">
+              교육·캠페인·연구·봉사 실적, 행사 원클릭 연동, 1년 실적서 CSV/A4 및 등록 구비서류 점검
+            </p>
+          </div>
+          <Link
+            href="/intranet/admin/activities"
+            className="inline-flex min-h-[44px] items-center rounded-[6px] bg-[#1b4d35] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#143b28]"
+          >
+            공익활동 관리 →
+          </Link>
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6">
           <div>
             <h2 className="text-[18px] font-bold text-[#222222]">동적 게시판 관리</h2>
@@ -145,7 +160,7 @@ export default async function AdminPage() {
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6 sm:col-span-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#d8ddd9] bg-white p-6">
           <div>
             <h2 className="text-[18px] font-bold text-[#222222]">홈페이지 내용·이미지 편집</h2>
             <p className="mt-1 text-[14px] text-[#555e59]">
