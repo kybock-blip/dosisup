@@ -34,7 +34,7 @@ export default async function DocumentDetailPage({
       )
       .eq('id', id)
       .single(),
-    supabase.from('profiles').select('id, name, position'),
+    supabase.from('profiles').select('id, name, position, role'),
     supabase
       .from('approval_logs')
       .select('id, doc_id, actor_id, action, comment, created_at')
@@ -60,6 +60,14 @@ export default async function DocumentDetailPage({
     currentWaiting && currentWaiting.approver_id !== user!.id && doc.author_id !== user!.id,
   );
   const canEditRevision = doc.status === 'revision' && doc.author_id === user!.id;
+  const meProfile = (profileRows ?? []).find((pr) => pr.id === user!.id) as
+    | { id: string; name: string; position: string; role?: string }
+    | undefined;
+  const isUnactedAuthor =
+    doc.author_id === user!.id &&
+    doc.status === 'pending' &&
+    lines.every((l) => l.status === 'waiting');
+  const canDelete = meProfile?.role === 'admin' || isUnactedAuthor;
 
   const rawAttachments = sanitizeDocAttachments(doc.attachments);
   const attachmentList: DocAttachment[] =
@@ -107,10 +115,12 @@ export default async function DocumentDetailPage({
 
       <ApprovalActions
         docId={doc.id}
+        docLabel={`${doc.doc_no} "${doc.title}"`}
         canAct={canAct}
         currentLineType={currentWaiting?.line_type ?? 'approve'}
         canDelegate={canDelegate}
         canEditRevision={canEditRevision}
+        canDelete={canDelete}
       />
 
       <div className="overflow-x-auto pb-1 print:overflow-visible print:pb-0">

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase-browser';
-import { notifyApprovalAction } from '@/app/intranet/actions';
+import { deleteDocumentAction, notifyApprovalAction } from '@/app/intranet/actions';
 import type { LineType } from '@/lib/types';
 
 type ApprovalRpcAction =
@@ -17,23 +17,45 @@ type ApprovalRpcAction =
 
 interface Props {
   docId: string;
+  docLabel?: string;
   canAct: boolean;
   currentLineType?: LineType;
   canDelegate: boolean;
   canEditRevision: boolean;
+  canDelete?: boolean;
 }
 
 export default function ApprovalActions({
   docId,
+  docLabel,
   canAct,
   currentLineType = 'approve',
   canDelegate,
   canEditRevision,
+  canDelete = false,
 }: Props) {
   const router = useRouter();
   const [comment, setComment] = useState('');
   const [loading, setLoading] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState('');
+
+  async function handleDelete() {
+    const promptMsg = `${docLabel ? `${docLabel}\n` : ''}이 결재 문서를 삭제하시겠습니까? 삭제된 문서와 결재 이력은 복구할 수 없습니다.`;
+    if (!window.confirm(promptMsg)) return;
+
+    setError('');
+    setDeleting(true);
+    const res = await deleteDocumentAction(docId);
+    if (!res.ok) {
+      setDeleting(false);
+      setError(res.message ?? '삭제에 실패했습니다.');
+      return;
+    }
+
+    router.push('/intranet');
+    router.refresh();
+  }
 
   async function act(action: ApprovalRpcAction) {
     if (action === 'delegated' && !window.confirm('현재 결재자 대신 대결 승인을 진행하시겠습니까?')) {
@@ -74,14 +96,34 @@ export default function ApprovalActions({
             수정 후 재상신 →
           </Link>
         )}
+        {canDelete && (
+          <button
+            type="button"
+            disabled={loading || deleting}
+            onClick={handleDelete}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#9e2a2b]/40 bg-white px-4 text-[14px] font-semibold text-[#9e2a2b] transition-colors hover:border-[#9e2a2b] hover:bg-[#fbeaea] disabled:opacity-50"
+          >
+            {deleting ? '삭제 중...' : '문서 삭제'}
+          </button>
+        )}
         <button
           type="button"
+          disabled={loading || deleting}
           onClick={() => window.print()}
-          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6]"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-[#222222] bg-white px-5 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f6f7f6] disabled:opacity-50"
         >
           A4 인쇄 / PDF 저장
         </button>
       </div>
+
+      {error && !canAct && !canDelegate && (
+        <p
+          role="alert"
+          className="rounded-[4px] border border-[#9e2a2b]/30 bg-[#fbeaea] px-4 py-2.5 text-[14px] font-medium text-[#9e2a2b]"
+        >
+          {error}
+        </p>
+      )}
 
       {canAct && (
         <div className="rounded-[4px] border border-[#1b4d35]/40 bg-[#edf4f0] p-5">
