@@ -8,7 +8,7 @@ import { IntranetMobileMenu, type IntranetNavLink } from '@/components/intranet/
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: '임직원 전자결재',
+  title: '전자결재',
   robots: { index: false, follow: false },
 };
 
@@ -63,7 +63,7 @@ export default async function IntranetLayout({ children }: { children: React.Rea
         {/* 데스크톱 유틸리티 바 */}
         <div className="hidden border-b border-[#d8ddd9] bg-[#f6f7f6] lg:block">
           <div className="mx-auto flex max-w-[1200px] items-center justify-between px-8 py-1.5 text-[14px] text-[#555e59]">
-            <span>사단법인 한국도시숲진흥협회 · 임직원 전자결재 시스템</span>
+            <span>사단법인 한국도시숲진흥협회 · 전자결재 시스템</span>
             <div className="flex items-center gap-4">
               <span className="font-medium text-[#222222]">{userLabel}</span>
               <span aria-hidden="true" className="text-[#d8ddd9]">|</span>

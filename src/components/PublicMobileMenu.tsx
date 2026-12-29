@@ -106,7 +106,7 @@ export function PublicMobileMenu({
                     onClick={() => setOpen(false)}
                     className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-4 text-[15px] font-semibold text-white hover:bg-[#143b28]"
                   >
-                    임직원 전자결재
+                    전자결재
                   </Link>
                 )}
               </>
@@ -133,7 +133,7 @@ export function PublicMobileMenu({
                   onClick={() => setOpen(false)}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#1b4d35] px-4 text-[15px] font-semibold text-white hover:bg-[#143b28]"
                 >
-                  임직원 전자결재
+                  전자결재
                 </Link>
               </>
             )}

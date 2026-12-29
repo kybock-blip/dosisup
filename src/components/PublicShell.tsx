@@ -74,7 +74,7 @@ export default async function PublicShell({
                         href="/intranet"
                         className="font-semibold text-[#1b4d35] hover:underline underline-offset-4"
                       >
-                        임직원 전자결재
+                        전자결재
                       </Link>
                     </>
                   )}
@@ -93,7 +93,7 @@ export default async function PublicShell({
                     href="/intranet"
                     className="font-semibold text-[#1b4d35] hover:underline underline-offset-4"
                   >
-                    임직원 전자결재
+                    전자결재
                   </Link>
                 </>
               )}
@@ -191,7 +191,7 @@ export default async function PublicShell({
               href="/intranet"
               className="inline-flex min-h-[44px] items-center text-[#222222] hover:text-[#1b4d35] hover:underline underline-offset-4"
             >
-              임직원 전자결재
+              전자결재
             </Link>
           </div>
 
